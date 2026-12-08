@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "date": "2026-11-26",
+  "status": "Student-approved 2026-11-26; 45 exact candidates, 450 training-only CV fits; execution gated by synthetic tests",
+  "baseline": "results/cv/per_family_cv_candidates.json",
+  "baseline_source_commit": "ee35be35862d9a327922a7ff031e1bdcaf6d7780",
+  "scope": "QSAR training pool only; exact same frozen ten stratified CV folds seed 42; no external validation/test for tuning",
+  "rules": {
+    "candidate_identity": "full effective params and transform recipe, baseline CV keys remain immutable; compare against all baseline candidates; no duplicate fits",
+    "ranking": "existing approved CV mean accuracy descending then sample SD ascending then stable ID; report train/CV gap, macro F1, balanced accuracy, per-class metrics and warnings; no post-hoc threshold or automatic scientific interpretation",
+    "compute": "CPU-only, max two workers, fit cap 9000, no pruning, no retries without review",
+    "preprocessing": "learn every transform and supervised feature filter exclusively on training-fold rows; unchanged baseline defaults unless explicit candidate override; for Yeo-Johnson, scaler is replaced rather than stacked; separate identity including recipe",
+    "scientific_boundary": "student authors scientific justification and interpretations; no candidate freeze or final selection",
+    "knn": "K=6 vs existing K=5 same mean normalization and uniform weights; report default binary tie behavior",
+    "logistic": "degree-2 basis has 902 columns for 41 descriptors, including originals, squares and pairwise interactions; no intercept column. Logistic regression itself remains linear in expanded features. SAGA elastic net uses locked seed and fixed max_iter/tol; warnings recorded",
+    "regression": "reuse existing CV MSE for baseline comparison; 5 training-only refits and fixed validation evaluation already inside 13 planned refits. Report MSE in MW^2 and RMSE in MW, plus MAE/R2. For MLP loss curve compare train and CV MSE after inverse target scaling; do not pretend epoch validation curve exists from prior checkpoints; any later per-epoch eval must not drive stopping or selection."
+  },
+  "budget": {
+    "completed_attempts": 8240,
+    "prior_projected_total": 8398,
+    "prior_remaining_planned": 158,
+    "additional_candidates": 45,
+    "additional_cv_fits": 450,
+    "proposed_total": 8848,
+    "proposed_remaining_planned": 608,
+    "headroom_after_projected": 152,
+    "cap": 9000,
+    "approved": true
+  },
+  "families": {
+    "logistic_regression": [
+      {
+        "id": "C_0.03",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.03,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        }
+      },
+      {
+        "id": "C_0.3",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.3,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        }
+      },
+      {
+        "id": "C_3",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 3,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        }
+      },
+      {
+        "id": "C_30",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 30,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        }
+      },
+      {
+        "id": "elastic_C0.3_ratio0.25",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.3,
+          "solver_regularization": {
+            "solver": "saga",
+            "l1_ratio": 0.25
+          }
+        }
+      },
+      {
+        "id": "elastic_C0.3_ratio0.75",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.3,
+          "solver_regularization": {
+            "solver": "saga",
+            "l1_ratio": 0.75
+          }
+        }
+      },
+      {
+        "id": "elastic_C1_ratio0.25",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 1,
+          "solver_regularization": {
+            "solver": "saga",
+            "l1_ratio": 0.25
+          }
+        }
+      },
+      {
+        "id": "elastic_C1_ratio0.75",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 1,
+          "solver_regularization": {
+            "solver": "saga",
+            "l1_ratio": 0.75
+          }
+        }
+      },
+      {
+        "id": "poly2_C0.01",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.01,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_C0.1",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.1,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_C1",
+        "baseline_id": "669da4f080cde67ceb6419385a92d563a2469ce82e6837e770d750cbc0533c66",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 1,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      }
+    ],
+    "gaussian_nb": [
+      {
+        "id": "smoothing_0.00001",
+        "baseline_id": "742c7d5fe78c731c81c26e69bd2a7cfc5a593fe974dd90a442a312766006e4dd",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.00001
+        }
+      },
+      {
+        "id": "smoothing_0.001",
+        "baseline_id": "742c7d5fe78c731c81c26e69bd2a7cfc5a593fe974dd90a442a312766006e4dd",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.001
+        }
+      },
+      {
+        "id": "yeo_johnson_1e-7",
+        "baseline_id": "742c7d5fe78c731c81c26e69bd2a7cfc5a593fe974dd90a442a312766006e4dd",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 1e-7
+        },
+        "preprocessing": {
+          "kind": "yeo_johnson",
+          "replace_baseline_scaler": true,
+          "standardize": true,
+          "constant_feature_policy": "leave_constant_columns_as_zero"
+        }
+      },
+      {
+        "id": "yeo_johnson_0.00001",
+        "baseline_id": "742c7d5fe78c731c81c26e69bd2a7cfc5a593fe974dd90a442a312766006e4dd",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.00001
+        },
+        "preprocessing": {
+          "kind": "yeo_johnson",
+          "replace_baseline_scaler": true,
+          "standardize": true,
+          "constant_feature_policy": "leave_constant_columns_as_zero"
+        }
+      },
+      {
+        "id": "correlation_0.85",
+        "baseline_id": "742c7d5fe78c731c81c26e69bd2a7cfc5a593fe974dd90a442a312766006e4dd",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 1e-7
+        },
+        "preprocessing": {
+          "kind": "class_conditional_pearson_filter",
+          "threshold": 0.85,
+          "order": "filter_then_baseline_scaler",
+          "feature_policy": "greedy in original input column order; drop later column if absolute Pearson exceeds threshold in either training class; ignore undefined correlations; no validation labels"
+        }
+      },
+      {
+        "id": "correlation_0.95",
+        "baseline_id": "742c7d5fe78c731c81c26e69bd2a7cfc5a593fe974dd90a442a312766006e4dd",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 1e-7
+        },
+        "preprocessing": {
+          "kind": "class_conditional_pearson_filter",
+          "threshold": 0.95,
+          "order": "filter_then_baseline_scaler",
+          "feature_policy": "greedy in original input column order; drop later column if absolute Pearson exceeds threshold in either training class; ignore undefined correlations; no validation labels"
+        }
+      }
+    ],
+    "knn": [
+      {
+        "id": "k6",
+        "baseline_id": "93db952a080b13eee5929a3adb017ff44f1df621beb69544c424329940bcb803",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 6,
+          "weights": "uniform"
+        }
+      }
+    ],
+    "decision_tree": [
+      {
+        "id": "depth_4",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 4,
+          "min_samples_leaf": 1,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "depth_6",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 6,
+          "min_samples_leaf": 1,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "depth_8",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 8,
+          "min_samples_leaf": 1,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "leaf_3",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "leaf_10",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 10,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "prune_0.001",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 1,
+          "min_samples_split": 10,
+          "ccp_alpha": 0.001
+        }
+      },
+      {
+        "id": "prune_0.005",
+        "baseline_id": "0f34d3982a496d87c7ac59b660fc61a8b87d2d7865cc8b2550dbe45daae8d06b",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 1,
+          "min_samples_split": 10,
+          "ccp_alpha": 0.005
+        }
+      }
+    ],
+    "random_forest": [
+      {
+        "id": "trees_25",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": null,
+          "max_features": 0.5,
+          "n_estimators": 25
+        }
+      },
+      {
+        "id": "trees_75",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": null,
+          "max_features": 0.5,
+          "n_estimators": 75
+        }
+      },
+      {
+        "id": "depth_7",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 7,
+          "max_features": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "depth_9",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "leaf_3",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": null,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 3
+        }
+      },
+      {
+        "id": "leaf_5",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": null,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 5
+        }
+      },
+      {
+        "id": "depth7_leaf3",
+        "baseline_id": "13cb7ec0962ecf9f21c8209744179b6354db1ef3e679211821d49b0838c77ea4",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 7,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 3
+        }
+      }
+    ],
+    "adaboost": [
+      {
+        "id": "rate_0.25",
+        "baseline_id": "36ebdb234825225a02c012c88818e4215524c730b961e2a1145652baf49d3769",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 1,
+          "learning_rate": 0.25,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "rate_0.5",
+        "baseline_id": "36ebdb234825225a02c012c88818e4215524c730b961e2a1145652baf49d3769",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 1,
+          "learning_rate": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "rate_0.75",
+        "baseline_id": "36ebdb234825225a02c012c88818e4215524c730b961e2a1145652baf49d3769",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 1,
+          "learning_rate": 0.75,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "trees_150",
+        "baseline_id": "36ebdb234825225a02c012c88818e4215524c730b961e2a1145652baf49d3769",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 1,
+          "learning_rate": 1,
+          "n_estimators": 150
+        }
+      },
+      {
+        "id": "trees_200",
+        "baseline_id": "36ebdb234825225a02c012c88818e4215524c730b961e2a1145652baf49d3769",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 1,
+          "learning_rate": 1,
+          "n_estimators": 200
+        }
+      },
+      {
+        "id": "depth2_rate05",
+        "baseline_id": "36ebdb234825225a02c012c88818e4215524c730b961e2a1145652baf49d3769",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.5,
+          "n_estimators": 100
+        }
+      }
+    ],
+    "gradient_boosting": [
+      {
+        "id": "depth_2",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "n_estimators": 100,
+          "subsample": 1
+        }
+      },
+      {
+        "id": "rate_0.01",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.01,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 1
+        }
+      },
+      {
+        "id": "rate_0.025",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.025,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 1
+        }
+      },
+      {
+        "id": "leaf_3",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 1,
+          "min_samples_leaf": 3
+        }
+      },
+      {
+        "id": "leaf_5",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 1,
+          "min_samples_leaf": 5
+        }
+      },
+      {
+        "id": "subsample_0.7",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.7
+        }
+      },
+      {
+        "id": "subsample_0.85",
+        "baseline_id": "007f96bdeb3e4919282326159627f545f545d632f7bec385faac7e8e3d78f801",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.85
+        }
+      }
+    ]
+  },
+  "approval": {
+    "prompt": "bu fitleri de yapalım betiği verebilirsin",
+    "date": "2026-11-26"
+  }
+}

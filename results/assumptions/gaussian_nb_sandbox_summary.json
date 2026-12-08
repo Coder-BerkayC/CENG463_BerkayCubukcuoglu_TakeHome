@@ -1,0 +1,143 @@
+{
+  "scope": "QSAR fixed training only",
+  "manifest_sha256": "33dbf9c1e0a65dfa0d898fa9665671433ceec1d9b67c97737e06314378691310",
+  "train_rows": 736,
+  "alpha": 0.05,
+  "bonferroni_scope": "nonconstant features within class",
+  "absolute_correlation_threshold": 0.8,
+  "model_fits": 0,
+  "by_class": {
+    "NRB": {
+      "n": 488,
+      "features": 41,
+      "constant_features": [],
+      "shapiro_tested": 41,
+      "raw_p_lt_0_05": 41,
+      "bonferroni_p_lt_0_05": 40,
+      "correlations": {
+        "pearson": {
+          "pairs_tested": 820,
+          "abs_ge_0_8": 11,
+          "top_3": [
+            {
+              "label": "NRB",
+              "method": "pearson",
+              "feature_a": "SpMax_B(m)",
+              "feature_b": "SM6_B(m)",
+              "correlation": 0.9259099335073029
+            },
+            {
+              "label": "NRB",
+              "method": "pearson",
+              "feature_a": "SM6_L",
+              "feature_b": "SpMax_A",
+              "correlation": 0.9211590575341113
+            },
+            {
+              "label": "NRB",
+              "method": "pearson",
+              "feature_a": "SpMax_L",
+              "feature_b": "SM6_L",
+              "correlation": 0.9055794238302636
+            }
+          ]
+        },
+        "spearman": {
+          "pairs_tested": 820,
+          "abs_ge_0_8": 17,
+          "top_3": [
+            {
+              "label": "NRB",
+              "method": "spearman",
+              "feature_a": "nO",
+              "feature_b": "F03[C-O]",
+              "correlation": 0.9111007679589288
+            },
+            {
+              "label": "NRB",
+              "method": "spearman",
+              "feature_a": "SM6_L",
+              "feature_b": "SpMax_A",
+              "correlation": 0.8994666359133872
+            },
+            {
+              "label": "NRB",
+              "method": "spearman",
+              "feature_a": "SpMax_B(m)",
+              "feature_b": "SM6_B(m)",
+              "correlation": 0.8969973383577595
+            }
+          ]
+        }
+      }
+    },
+    "RB": {
+      "n": 248,
+      "features": 41,
+      "constant_features": [
+        "F01[N-N]",
+        "nN-N",
+        "nCRX3"
+      ],
+      "shapiro_tested": 38,
+      "raw_p_lt_0_05": 36,
+      "bonferroni_p_lt_0_05": 34,
+      "correlations": {
+        "pearson": {
+          "pairs_tested": 703,
+          "abs_ge_0_8": 14,
+          "top_3": [
+            {
+              "label": "RB",
+              "method": "pearson",
+              "feature_a": "B01[C-Br]",
+              "feature_b": "B04[C-Br]",
+              "correlation": 1
+            },
+            {
+              "label": "RB",
+              "method": "pearson",
+              "feature_a": "C%",
+              "feature_b": "Mi",
+              "correlation": -0.9568093294015149
+            },
+            {
+              "label": "RB",
+              "method": "pearson",
+              "feature_a": "SpMax_L",
+              "feature_b": "SpMax_A",
+              "correlation": 0.9294988006767456
+            }
+          ]
+        },
+        "spearman": {
+          "pairs_tested": 703,
+          "abs_ge_0_8": 17,
+          "top_3": [
+            {
+              "label": "RB",
+              "method": "spearman",
+              "feature_a": "B01[C-Br]",
+              "feature_b": "B04[C-Br]",
+              "correlation": 1
+            },
+            {
+              "label": "RB",
+              "method": "spearman",
+              "feature_a": "F02[C-N]",
+              "feature_b": "nN",
+              "correlation": 0.982065725610684
+            },
+            {
+              "label": "RB",
+              "method": "spearman",
+              "feature_a": "C%",
+              "feature_b": "Mi",
+              "correlation": -0.9636515655183727
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "rows": 9568,
+  "features": 4,
+  "target": "PE",
+  "missing_cells": 0,
+  "target_missing": 0,
+  "exact_duplicate_extra_rows": 41,
+  "rows_in_duplicate_feature_groups": 82,
+  "feature_groups_with_multiple_target_values": 0,
+  "numeric_parse_failures": 0,
+  "infinite_feature_values": 0,
+  "nonfinite_feature_values_including_missing": 0,
+  "target_parse_failures": 0,
+  "target_infinite": 0,
+  "RH_outside_0_100_count": 55,
+  "source_url": "https://archive.ics.uci.edu/static/public/294/combined+cycle+power+plant.zip",
+  "archive_sha256": "cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a",
+  "provenance": {
+    "member": "Folds5x2_pp.xlsx",
+    "member_sha256": "ccd490981db2a2f079963b3d9f0aea30d9d338900a0285428dfc6385396f4651",
+    "sheets": [
+      "Sheet1",
+      "Sheet2",
+      "Sheet3",
+      "Sheet4",
+      "Sheet5"
+    ],
+    "selected_sheet": "Sheet1",
+    "policy": "first supplied ordering only; other sheets not concatenated"
+  },
+  "stage": "pre-split structural audit only; no row removal or fitted transforms"
+}

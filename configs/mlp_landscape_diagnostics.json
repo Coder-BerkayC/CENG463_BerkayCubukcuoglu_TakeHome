@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-30",
+  "approval": {
+    "prompt": "önerdiğin testleri de yapıp son modeli seçelim ve test datasına geçelim artık",
+    "approved": true,
+    "scope": "diagnostics only; final candidate freeze and separate final test authorization required"
+  },
+  "source_commit": "686d5780d58682126f2dc2b47b3cfe0215771bdb",
+  "anchors": [
+    "TRADE_05",
+    "SENS_11"
+  ],
+  "folds": 10,
+  "checkpoint_steps": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000,
+    2100,
+    2200,
+    2300,
+    2400,
+    2500,
+    2600,
+    2700,
+    2800,
+    2900,
+    3000
+  ],
+  "interpolation_alphas": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1
+  ],
+  "perturbation": {
+    "steps": [
+      0,
+      3000
+    ],
+    "directions": 3,
+    "relative_layer_norms": [
+      0.001,
+      0.01
+    ],
+    "signs": [
+      -1,
+      1
+    ],
+    "seed": 42
+  },
+  "hessian": {
+    "steps": [
+      0,
+      3000
+    ],
+    "lanczos_iterations": 12,
+    "seed": 42,
+    "objective": "original train-only normalized smoothmax; approximate Ritz extremes, not global certificate"
+  },
+  "selection": {
+    "eligible": "actual saved checkpoints only, same step across all ten folds of each anchor; all 62 candidates reported, no automatic selection",
+    "metric": "previous fixed 50/50 unclipped validation RMSE and validation-minus-train gap distance",
+    "validation": "development only, all actual checkpoints; no gradients, no final test",
+    "interpolation_perturbation": "train and CV only, diagnostic not eligible"
+  },
+  "accounting": {
+    "historical_completed": 10840,
+    "new_fits": 0,
+    "checkpoint_evaluations": 620,
+    "interpolation_interior_evaluations": 180,
+    "perturbation_evaluations": 480,
+    "train_cv_evaluations": 1280,
+    "validation_evaluations": 620,
+    "hessian_sites": 40,
+    "max_hvp": 480,
+    "final_test": "LOCKED",
+    "prior_downstream": 158
+  },
+  "execution": {
+    "threads": 4,
+    "workers": 1,
+    "save_aggregate_only": true
+  }
+}

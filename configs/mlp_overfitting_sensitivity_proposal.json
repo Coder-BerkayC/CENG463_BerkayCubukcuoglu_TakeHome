@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "status": "Student approved 2026-11-26; synthetic gate and local execution required",
+  "student_request": "Independently assess slide-recommended overfitting interventions; investigate split and model capacity; run sensitivity analysis",
+  "sources": [
+    {
+      "title": "Lecture 02",
+      "url": "https://drive.google.com/file/d/1qXWRQyTaH9BkOjrx-O7Qh6H1R3ssdw_Y/view",
+      "pages": "29–33",
+      "methods": "overfitting, train/test and ten-fold CV",
+      "verification": "repository full transcript"
+    },
+    {
+      "title": "Lecture 08 ANN",
+      "url": "https://drive.google.com/file/d/1NjcULQ9C_CGsIWaoFO5ZCyxnXCZ5AUK0/view",
+      "pages": "26–30, 48–49, 83",
+      "methods": "explicit squared weight penalty, not bias; verified original PDF text through Drive and slide guide"
+    },
+    {
+      "title": "Lecture 09 Deep Learning",
+      "url": "https://drive.google.com/file/d/14RPZ8riXp6-jZdyJ-t5MPuL4HMC7nFNp/view",
+      "methods": "pooling to reduce parameters and overfitting in image CNNs; not directly appropriate for four tabular physical features",
+      "verification": "original PDF text via Drive; outside previous written midterm scope"
+    },
+    {
+      "title": "Sample midterm Q14 key",
+      "path": "Machine_Learning/exam_preparation/SAMPLE_MIDTERM_OFFICIAL_KEY.md",
+      "methods": "early stopping, regularization/dropout, stronger augmentation, reduced capacity; do not misattribute dropout to Lecture 08"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "ES_06",
+      "architecture": [
+        96,
+        48
+      ],
+      "cv_rmse": 3.814793691534759,
+      "reason": "best existing early-stopped CV RMSE"
+    },
+    {
+      "id": "ES_12",
+      "architecture": [
+        64,
+        32
+      ],
+      "cv_rmse": 3.9099470830293948,
+      "reason": "same common learning rate, batch and scaler; architecture of historical overall winner, corresponding early-stopped control"
+    }
+  ],
+  "common": {
+    "optimizer": "AdamW",
+    "activation": "ReLU",
+    "lr": 0.003,
+    "batch_size": 64,
+    "scaler": "mean_normalization",
+    "seed": 42,
+    "outer_seed": 42,
+    "inner_seed": 42,
+    "inner_monitor_fraction": 0.15,
+    "max_epochs": 1000,
+    "patience": 50,
+    "min_delta_MW2": 0.001,
+    "weight_decay": 0,
+    "l2_lambda": 0,
+    "dropout": 0,
+    "precision": "CPU float64, four threads per fit, up to two workers",
+    "evaluation": "Use frozen outer CV scoring rows, independent inner monitor, new full outer refit for selected epoch; no independent validation/test access. Never measure stochastic dropout training mode as training loss; score all unpenalized predictive MSE with model.eval()."
+  },
+  "split_audit": {
+    "new_fits": 0,
+    "checks": [
+      "verify manifest hashes, unique IDs, disjointness and complete coverage, exact existing outer and inner indices; only training pool predictors and targets, no independent holdout access",
+      "per fold inner fit, inner monitor and outer scoring distribution: sizes, means, SDs, min/max, fixed train-derived quantile bin proportions, standardized mean differences for AT,V,AP,RH,PE; report pairwise differences and per-fold RMSE; no automatic dataset exclusion",
+      "exact duplicate predictor vectors and conflicting PE values within training pool; cross-fold duplicate checks; near duplicates descriptive using train-only scaled distance if needed, no inferential grouping from row order",
+      "audit feature/target scaler statistics and train-only fitting; preserve test lock",
+      "no group or timestamp assumptions without documented metadata; do not modify frozen splits"
+    ],
+    "interpretation": "Gap alone not evidence of split defect; separate distribution/partition audit from training effects"
+  },
+  "reuse": {
+    "early_stopping": "existing matched 300/450 vs adaptive results; no repeats",
+    "capacity": "reuse same settings ES_01 ES_02 ES_03 ES_04 ES_05 ES_06 ES_07 ES_12 ES_20 ES_21 ES_22 ES_23 ES_24 ES_25 ES_26 ES_27; additional historical configurations with distinct scalers/activations clearly marked",
+    "weight_decay_64_32": "ES_08 ES_09 ES_10 ES_11 vs ES_12; no repeats"
+  },
+  "new_experiments": [
+    {
+      "axis": "explicit_L2",
+      "anchors": [
+        "ES_06",
+        "ES_12"
+      ],
+      "values": [
+        0.000001,
+        0.00001,
+        0.0001,
+        0.001
+      ],
+      "loss": "standardized target MSE + lambda * sum(W^2), all linear layer weight matrices only; biases excluded; AdamW weight_decay=0; log raw predictive train and monitor MSE separately from penalty",
+      "recipes": 8,
+      "fits": 160
+    },
+    {
+      "axis": "dropout",
+      "anchors": [
+        "ES_06",
+        "ES_12"
+      ],
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "implementation": "after each hidden ReLU only; training-mode stochastic dropout, evaluation-mode deterministic unpenalized MSE; no output dropout; weight decay and L2 zero",
+      "recipes": 8,
+      "fits": 160
+    },
+    {
+      "axis": "AdamW_weight_decay",
+      "anchors": [
+        "ES_06"
+      ],
+      "values": [
+        0.00001,
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "implementation": "original AdamW decay convention unchanged, explicit L2 and dropout zero; ES_12 levels already available",
+      "recipes": 4,
+      "fits": 80
+    },
+    {
+      "axis": "available_training_data",
+      "anchors": [
+        "ES_06",
+        "ES_12"
+      ],
+      "values": [
+        0.5,
+        0.75
+      ],
+      "implementation": "take deterministic nested subsets of each outer training fold (same subset IDs across anchors), split subset 85/15 for epoch search, then full subset refit; identical outer scoring rows; 100% existing anchors reused; no synthetic labels or access to held-out data",
+      "recipes": 4,
+      "fits": 80
+    },
+    {
+      "axis": "split_seed_diagnostic",
+      "anchors": [
+        "ES_06",
+        "ES_12"
+      ],
+      "values": [
+        {
+          "outer_seed": 123,
+          "inner_seed": 42
+        },
+        {
+          "outer_seed": 42,
+          "inner_seed": 123
+        }
+      ],
+      "implementation": "vary one seed at a time; original training pool only; report outer-seed comparison separately, not eligible to replace original fold CV rankings; inner-seed results are sensitivity diagnostic, not tune seeds",
+      "recipes": 4,
+      "fits": 80
+    }
+  ],
+  "augmentation": {
+    "status": "deferred",
+    "reason": "Four CCPP physical variables and measured PE; arbitrary noise/rotation or interpolation may change target or create invalid thermodynamic combinations. Only evaluate a separately student-approved physically justified transformation with valid target labels. Data-volume diagnostic substitutes for an invented augmentation result."
+  },
+  "metrics": {
+    "primary": "unrounded mean outer CV RMSE, then lower fold SD, consistent with evaluation_metrics.json",
+    "descriptive": [
+      "outer CV/train MSE and RMSE, gap, MAE, R2, fold SD",
+      "inner predictive train and monitor MSE (unpenalized, original MW^2), epoch best/stop, number of active folds",
+      "penalty objective separately, training time, weight norm, parameter count",
+      "paired fold differences against matching anchor only for identical outer fold assignment; per-row or paired statistical analysis where supported; no claim that narrower gap alone improves generalization",
+      "one-factor sensitivity tables/plots, CV RMSE vs gap scatter and Pareto nondominated set as diagnostic; student decides tradeoff, no metric weights or tolerance invented"
+    ]
+  },
+  "accounting": {
+    "verified_completed": 10120,
+    "proposed_new_recipes": 28,
+    "monitor_fits": 280,
+    "outer_refits": 280,
+    "new_fits": 560,
+    "after_study": 10680,
+    "prior_downstream_planned": 158,
+    "conditional_total": 10838,
+    "cumulative_cap": null
+  },
+  "gate": "Student review exact bounded settings before implementation; independent synthetic tests; immutable new phase, existing ledger and provenance preserved; no automatic combined grid or final test; no scientific conclusions generated by assistant",
+  "approval": {
+    "approved": true,
+    "prompt": "tamamdır deney kodunu hazırla başlatayım ben"
+  }
+}

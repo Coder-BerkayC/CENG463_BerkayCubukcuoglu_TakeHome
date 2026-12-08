@@ -1,0 +1,18 @@
+# Provisional environment input, not a tested or locked requirements file.
+# Finalize exact compatible versions after datasets and implementation are approved.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+joblib
+pytest
+jupyter
+openpyxl # read official CCPP workbook
+
+# Provisional PyTorch dependency for hybrid MLP; exact version/CPU or CUDA build must be verified before installation.
+torch
+
+# Student-approved exhaustive search engine; verify compatible version before installation.
+optuna

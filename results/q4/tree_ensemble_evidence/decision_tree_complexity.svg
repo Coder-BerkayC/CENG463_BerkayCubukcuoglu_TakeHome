@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1345" height="440" viewBox="0 0 1345 440">
+<rect width="1345" height="440" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#222">
+<text x="672.50" y="30.00" font-size="18" text-anchor="middle" fill="#222">Decision Tree | matched baseline CV comparisons</text>
+<line x1="65.00" y1="360.00" x2="310.00" y2="360.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.00" y="364.00" font-size="11" text-anchor="end" fill="#222">0.0</text>
+<line x1="65.00" y1="310.48" x2="310.00" y2="310.48" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.00" y="314.48" font-size="11" text-anchor="end" fill="#222">0.2</text>
+<line x1="65.00" y1="260.95" x2="310.00" y2="260.95" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.00" y="264.95" font-size="11" text-anchor="end" fill="#222">0.4</text>
+<line x1="65.00" y1="211.43" x2="310.00" y2="211.43" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.00" y="215.43" font-size="11" text-anchor="end" fill="#222">0.6</text>
+<line x1="65.00" y1="161.90" x2="310.00" y2="161.90" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.00" y="165.90" font-size="11" text-anchor="end" fill="#222">0.8</text>
+<line x1="65.00" y1="112.38" x2="310.00" y2="112.38" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.00" y="116.38" font-size="11" text-anchor="end" fill="#222">1.0</text>
+<line x1="65.00" y1="100.00" x2="65.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<line x1="65.00" y1="360.00" x2="310.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<polyline points="95.000,124.941 270.000,125.352" fill="none" stroke="#3b6490" stroke-width="2" stroke-linejoin="round"/>
+<rect x="92.00" y="121.94" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<rect x="267.00" y="122.35" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<polyline points="105.000,155.753 280.000,154.085" fill="none" stroke="#ca842d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="105.00" y1="144.83" x2="105.00" y2="166.68" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="101.00" y1="144.83" x2="109.00" y2="144.83" stroke="#ca842d" stroke-width="1"/>
+<line x1="101.00" y1="166.68" x2="109.00" y2="166.68" stroke="#ca842d" stroke-width="1"/>
+<rect x="102.00" y="152.75" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<line x1="280.00" y1="141.48" x2="280.00" y2="166.69" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="276.00" y1="141.48" x2="284.00" y2="141.48" stroke="#ca842d" stroke-width="1"/>
+<line x1="276.00" y1="166.69" x2="284.00" y2="166.69" stroke="#ca842d" stroke-width="1"/>
+<rect x="277.00" y="151.08" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="100.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">entropy</text>
+<text x="275.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">gini</text>
+<text x="187.50" y="403.00" font-size="12" text-anchor="middle" fill="#222">criterion</text>
+<line x1="385.00" y1="360.00" x2="630.00" y2="360.00" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="385.00" y1="310.48" x2="630.00" y2="310.48" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="385.00" y1="260.95" x2="630.00" y2="260.95" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="385.00" y1="211.43" x2="630.00" y2="211.43" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="385.00" y1="161.90" x2="630.00" y2="161.90" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="385.00" y1="112.38" x2="630.00" y2="112.38" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="385.00" y1="100.00" x2="385.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<line x1="385.00" y1="360.00" x2="630.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<polyline points="415.000,160.941 590.000,125.352" fill="none" stroke="#3b6490" stroke-width="2" stroke-linejoin="round"/>
+<rect x="412.00" y="157.94" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<rect x="587.00" y="122.35" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<polyline points="425.000,167.511 600.000,154.085" fill="none" stroke="#ca842d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="425.00" y1="154.32" x2="425.00" y2="180.70" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="421.00" y1="154.32" x2="429.00" y2="154.32" stroke="#ca842d" stroke-width="1"/>
+<line x1="421.00" y1="180.70" x2="429.00" y2="180.70" stroke="#ca842d" stroke-width="1"/>
+<rect x="422.00" y="164.51" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<line x1="600.00" y1="141.48" x2="600.00" y2="166.69" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="596.00" y1="141.48" x2="604.00" y2="141.48" stroke="#ca842d" stroke-width="1"/>
+<line x1="596.00" y1="166.69" x2="604.00" y2="166.69" stroke="#ca842d" stroke-width="1"/>
+<rect x="597.00" y="151.08" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="420.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">3</text>
+<text x="595.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">10</text>
+<text x="507.50" y="403.00" font-size="12" text-anchor="middle" fill="#222">max depth</text>
+<line x1="705.00" y1="360.00" x2="950.00" y2="360.00" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="705.00" y1="310.48" x2="950.00" y2="310.48" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="705.00" y1="260.95" x2="950.00" y2="260.95" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="705.00" y1="211.43" x2="950.00" y2="211.43" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="705.00" y1="161.90" x2="950.00" y2="161.90" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="705.00" y1="112.38" x2="950.00" y2="112.38" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="705.00" y1="100.00" x2="705.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<line x1="705.00" y1="360.00" x2="950.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<polyline points="735.000,125.352 910.000,131.669" fill="none" stroke="#3b6490" stroke-width="2" stroke-linejoin="round"/>
+<rect x="732.00" y="122.35" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<rect x="907.00" y="128.67" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<polyline points="745.000,154.085 920.000,155.781" fill="none" stroke="#ca842d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="745.00" y1="141.48" x2="745.00" y2="166.69" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="741.00" y1="141.48" x2="749.00" y2="141.48" stroke="#ca842d" stroke-width="1"/>
+<line x1="741.00" y1="166.69" x2="749.00" y2="166.69" stroke="#ca842d" stroke-width="1"/>
+<rect x="742.00" y="151.08" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<line x1="920.00" y1="145.55" x2="920.00" y2="166.01" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="916.00" y1="145.55" x2="924.00" y2="145.55" stroke="#ca842d" stroke-width="1"/>
+<line x1="916.00" y1="166.01" x2="924.00" y2="166.01" stroke="#ca842d" stroke-width="1"/>
+<rect x="917.00" y="152.78" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="740.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">1</text>
+<text x="915.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">5</text>
+<text x="827.50" y="403.00" font-size="12" text-anchor="middle" fill="#222">min samples leaf</text>
+<line x1="1025.00" y1="360.00" x2="1270.00" y2="360.00" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1025.00" y1="310.48" x2="1270.00" y2="310.48" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1025.00" y1="260.95" x2="1270.00" y2="260.95" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1025.00" y1="211.43" x2="1270.00" y2="211.43" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1025.00" y1="161.90" x2="1270.00" y2="161.90" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1025.00" y1="112.38" x2="1270.00" y2="112.38" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1025.00" y1="100.00" x2="1025.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<line x1="1025.00" y1="360.00" x2="1270.00" y2="360.00" stroke="#555" stroke-width="1"/>
+<polyline points="1055.000,118.325 1230.000,125.352" fill="none" stroke="#3b6490" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1052.00" y="115.32" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<rect x="1227.00" y="122.35" width="6.00" height="6.00" fill="#3b6490" stroke="none"/>
+<polyline points="1065.000,156.074 1240.000,154.085" fill="none" stroke="#ca842d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1065.00" y1="145.30" x2="1065.00" y2="166.85" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="1061.00" y1="145.30" x2="1069.00" y2="145.30" stroke="#ca842d" stroke-width="1"/>
+<line x1="1061.00" y1="166.85" x2="1069.00" y2="166.85" stroke="#ca842d" stroke-width="1"/>
+<rect x="1062.00" y="153.07" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<line x1="1240.00" y1="141.48" x2="1240.00" y2="166.69" stroke="#ca842d" stroke-width="1.3"/>
+<line x1="1236.00" y1="141.48" x2="1244.00" y2="141.48" stroke="#ca842d" stroke-width="1"/>
+<line x1="1236.00" y1="166.69" x2="1244.00" y2="166.69" stroke="#ca842d" stroke-width="1"/>
+<rect x="1237.00" y="151.08" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="1060.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">2</text>
+<text x="1235.00" y="381.00" font-size="11" text-anchor="middle" fill="#222">10</text>
+<text x="1147.50" y="403.00" font-size="12" text-anchor="middle" fill="#222">min samples split</text>
+<text x="65.00" y="62.00" font-size="13" text-anchor="start" fill="#3b6490">Fold train</text>
+<text x="200.00" y="62.00" font-size="13" text-anchor="start" fill="#ca842d">CV ± fold SD</text>
+<text x="672.50" y="429.00" font-size="11" text-anchor="middle" fill="#222">Other parameters and scaler fixed to historical baseline CV winner.</text>
+</g>
+</svg>

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "approved_on": "2026-11-20",
+  "status": "student-approved batch 2; not executed",
+  "shared": {
+    "search": "Optuna BruteForceSampler",
+    "scalers": 6,
+    "folds": 10,
+    "seed": 42,
+    "scope": "QSAR training only",
+    "reference": "reuse best Q2 non-tree fit/predictions only if compatible; no duplicate grid",
+    "parallelism": "pending environment pilot"
+  },
+  "models": {
+    "decision_tree": {
+      "estimator": "sklearn.tree.DecisionTreeClassifier",
+      "grid": {
+        "criterion": [
+          "gini",
+          "entropy"
+        ],
+        "max_depth": [
+          3,
+          10
+        ],
+        "min_samples_leaf": [
+          1,
+          5
+        ],
+        "min_samples_split": [
+          2,
+          10
+        ]
+      },
+      "fixed": {
+        "splitter": "best",
+        "max_features": null,
+        "ccp_alpha": 0,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "configurations": 16,
+      "cv_fits": 960
+    },
+    "random_forest": {
+      "estimator": "sklearn.ensemble.RandomForestClassifier",
+      "grid": {
+        "n_estimators": [
+          50,
+          100
+        ],
+        "max_depth": [
+          5,
+          null
+        ],
+        "max_features": [
+          "sqrt",
+          0.5
+        ]
+      },
+      "fixed": {
+        "criterion": "gini",
+        "bootstrap": true,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "oob_score": false,
+        "warm_start": false,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "configurations": 8,
+      "cv_fits": 480
+    },
+    "adaboost": {
+      "estimator": "sklearn.ensemble.AdaBoostClassifier",
+      "grid": {
+        "n_estimators": [
+          50,
+          100
+        ],
+        "learning_rate": [
+          0.1,
+          1
+        ],
+        "estimator__max_depth": [
+          1
+        ]
+      },
+      "fixed": {
+        "random_state": 42
+      },
+      "base_estimator": {
+        "estimator": "sklearn.tree.DecisionTreeClassifier",
+        "fixed": {
+          "criterion": "gini",
+          "random_state": 42,
+          "class_weight": null
+        }
+      },
+      "configurations": 4,
+      "cv_fits": 240
+    },
+    "gradient_boosting": {
+      "estimator": "sklearn.ensemble.GradientBoostingClassifier",
+      "grid": {
+        "n_estimators": [
+          50,
+          100
+        ],
+        "learning_rate": [
+          0.05,
+          0.1
+        ],
+        "max_depth": [
+          1,
+          3
+        ],
+        "subsample": [
+          1
+        ]
+      },
+      "fixed": {
+        "loss": "log_loss",
+        "criterion": "friedman_mse",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "warm_start": false,
+        "n_iter_no_change": null,
+        "random_state": 42
+      },
+      "compatibility_note": "criterion deprecated in sklearn 1.9; preserve approved value, verify behavior and warnings in locked environment before training; do not silently substitute. See sklearn 1.9.1 GradientBoostingClassifier API.",
+      "configurations": 8,
+      "cv_fits": 480
+    }
+  },
+  "counts": {
+    "batch_cv_fits": 2160,
+    "project_forecast": 3532,
+    "actual_model_fits": 0
+  }
+}

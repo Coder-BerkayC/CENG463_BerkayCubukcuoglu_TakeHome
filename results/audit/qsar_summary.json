@@ -1,0 +1,28 @@
+{
+  "rows": 1055,
+  "features": 41,
+  "target": "class",
+  "missing_cells": 0,
+  "target_missing": 0,
+  "exact_duplicate_extra_rows": 3,
+  "rows_in_duplicate_feature_groups": 6,
+  "feature_groups_with_multiple_target_values": 0,
+  "numeric_parse_failures": 0,
+  "infinite_feature_values": 0,
+  "nonfinite_feature_values_including_missing": 0,
+  "class_counts": {
+    "NRB": 699,
+    "RB": 356
+  },
+  "class_proportions": {
+    "NRB": 0.6625592417061611,
+    "RB": 0.33744075829383885
+  },
+  "source_url": "https://archive.ics.uci.edu/static/public/254/qsar+biodegradation.zip",
+  "archive_sha256": "b5f7cf1b05564d94d65265a9a4aeae5fffcd15b8d3bcafe4225a8827d7ae08ac",
+  "provenance": {
+    "member": "biodeg.csv",
+    "member_sha256": "c66ac1a23aba11fb166fd5054fea14ac97b8e4f7e4940ae679dc863d1cc4b3c9"
+  },
+  "stage": "pre-split structural audit only; no row removal or fitted transforms"
+}

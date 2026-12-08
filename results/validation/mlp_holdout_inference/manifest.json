@@ -1,0 +1,62 @@
+{
+  "source_commit": "c1c70fb818df68875c185a8afec858b47976e104",
+  "sources": {
+    "logs/mlp_epoch_20261126T141326Z.txt": {
+      "commit": "fc91df0056dc229d5406e421ce4824652795cbf8",
+      "sha256": "793d3ff619dbac2ca731dfd2c8c5cbb319f2052a9af6ade751f33232da45ca51"
+    },
+    "logs/mlp_sensitivity_20261126T174915Z.txt": {
+      "commit": "5bd215095ae582ab4c9e42dbb28d215aa3dccabb",
+      "sha256": "c149743c90423220266d8c7c037c00a4ff92700be5a3daf702431c20f44a63cf"
+    }
+  },
+  "plan_sha256": "ccd216ec89047666fdf98d85c85c51ce7e04b7e2901e5db9368270a16e453e5f",
+  "train_sha256": "9ec9d95be907be72ef704017c8874a15f2c7542667ddf54497ee2ed0413a3d55",
+  "validation_sha256": "dc84c1d0ca338227afb00f1ee8f47f39d81e3b5bd6df3189dd1a59cc674e6169",
+  "validation_ids_sha256": "f4f6e9ea1a67e462f0876380506e39204eec28e00152ddbb67bbc59985e1e860",
+  "validation_rows": 1421,
+  "recipes": [
+    "SENS_19",
+    "ES_06",
+    "SENS_02",
+    "SENS_10",
+    "SENS_11",
+    "SENS_07",
+    "SENS_03",
+    "SENS_16",
+    "SENS_08"
+  ],
+  "snapshot_evaluations": 90,
+  "predictions": 127890,
+  "new_fits": 0,
+  "ledger_sha256": "4b67f23a79a0afd8e23646715aa36f50da51808d170b1cba22e2180ec0417445",
+  "historical_fits": 10680,
+  "final_test": "LOCKED",
+  "ensemble": false,
+  "training_target": {
+    "mean": 454.30808597285073,
+    "sd": 17.04923174010348,
+    "min": 420.26,
+    "max": 495.76
+  },
+  "validation_target": {
+    "mean": 453.9563687543983,
+    "sd": 17.181936861184777,
+    "min": 421.57,
+    "max": 495.24
+  },
+  "files": {
+    "ES_06.svg": "fd45a6341b8b4b10dba1070d2911601ba4a59a470778c979f30081f536b43ca3",
+    "SENS_02.svg": "c1a0015397900fc5a5bf895fe8f6d051e0c99aebf0c9996041f80c4f7ae7d262",
+    "SENS_03.svg": "dafe2823f8558110d8b5494e9836252134b8f64763c9aae340976ff9f672b183",
+    "SENS_07.svg": "a23b7bea09731123e8a4a271155a4f8f81beb9b5b633a6fd15815ab224b183b2",
+    "SENS_08.svg": "a81a8d1e2ed41fda8ae35e156bfd09b0aea54c9036b9e3533f76474d70052185",
+    "SENS_10.svg": "009c1d80569ee8dcf68decf84e08e797fc1ef62e8084a704c040f70045af42b2",
+    "SENS_11.svg": "a475d572eb4216840160eaf7da3ed1183bf70832a8ded6a1d2bb0902b68ff855",
+    "SENS_16.svg": "5e31a52f41bfcf086a68625d6e9a188fa8d1a22c0d1e487df86015bbbc1a6d6b",
+    "SENS_19.svg": "0f41f365abdf63a8f9703db1d1fe00693baf6e17e6160df5b5bc892cc40e78ea",
+    "fold_metrics.csv": "19d39e4c72c1f006c2e5f7485c7a6e276e74e667e17dd0d5bd7641e3c872eaf8",
+    "summary.csv": "53ed9e7c30bb5e4db45a5569958fd9814dec58ee520870dc642d57ff613159af"
+  },
+  "sd_note": "Sample SD across ten snapshots on the same validation rows; not independent uncertainty."
+}

@@ -1,0 +1,116 @@
+{
+  "version": 3,
+  "recorded_on": "2026-11-22",
+  "status": "student approved all robustness scope, relative score and G1.13 corruption application settings; implementation still pending",
+  "dataset": "qsar",
+  "partition": "fixed validation only",
+  "validation_rows": 158,
+  "seed": 42,
+  "metric": "macro_f1",
+  "comparison_metrics": [
+    "accuracy",
+    "per_class_precision",
+    "per_class_recall",
+    "per_class_f1",
+    "confusion_matrix"
+  ],
+  "models": [
+    "logistic_regression",
+    "gaussian_nb",
+    "knn",
+    "decision_tree",
+    "random_forest",
+    "adaboost",
+    "gradient_boosting",
+    "dummy_classifier"
+  ],
+  "scenarios": {
+    "factorial": "all three corruption axes include zero for absence",
+    "levels": {
+      "noise_sigma": [
+        0,
+        0.01,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1
+      ],
+      "missing_pct": [
+        0,
+        1,
+        5,
+        10,
+        20,
+        30,
+        50
+      ],
+      "outlier_sigma": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    "groups": {
+      "clean": 1,
+      "single": 17,
+      "pair": 96,
+      "triple": 180
+    },
+    "total": 294,
+    "manifest": "configs/robustness_scenario_manifest.csv",
+    "evaluation_calls": 2352,
+    "validation_prediction_rows": 371616
+  },
+  "student_approved": {
+    "all_methods": true,
+    "all_severities": true,
+    "all_subset_combinations": true,
+    "all_classifiers": true,
+    "relative_overall_robustness_summary": true,
+    "relative_score_formula": "R(m,s)=100*MacroF1(model m, corrupted scenario s)/MacroF1(model m, clean), if clean MacroF1>0",
+    "overall_relative_score_formula": "(R_single + R_pair + R_triple)/3",
+    "aggregation_detail": "within single groups, average three corruption family means; within pairs average three pair type means; triple all combinations average; equal weight to three interaction orders",
+    "corruption_settings": {
+      "gaussian_noise_feature_scope": "float_only_17",
+      "missing_feature_scope": "all_41",
+      "missing_imputer": "type_aware",
+      "missing_float_imputer": "training_median",
+      "missing_integer_imputer": "training_mode",
+      "outlier_feature_scope": "float_only_17",
+      "outlier_affected_cell_fraction": 0.05,
+      "corruption_order": "noise_outlier_missing",
+      "range_policy": "leave_and_log",
+      "seed": 42,
+      "shared_random_draws_for_all_models": true,
+      "validation_only": true,
+      "all_294_scenarios_preserved": true,
+      "relative_macro_f1_score_preserved": true
+    }
+  },
+  "technical_proposal": {
+    "noise": "Add alpha times training-only feature SD times shared standard normal deviate to float-valued predictors only (17 columns), before fitted scaler",
+    "missing": "Mask selected proportion of validation feature cells across all 41 descriptors; fill float with training-only median, integer with training-only mode (ties deterministic)",
+    "outliers": "Apply random signed alpha times training-only feature SD to exactly 5% eligible float feature cells, with shared seeded mask",
+    "application_order": "noise (float only), outliers (float only), missing cell mask and type-aware training-only imputation; invalid ranges logged without clipping",
+    "randomness": "deterministic random draws and nested masks shared across model families for each scenario, preserving same 158 validation examples; seed 42; no resampling or target changes",
+    "models": "use one CV-selected hyperparameter and scaler configuration per algorithm refitted on training-only data if not already cached; all models evaluate the same scenarios; dummy retained as sanity baseline",
+    "fit_budget": "no extra estimator fits for corruption-only predictions, assuming 8 training-only validation finalist refits from G1.11 available (their costs already budgeted)",
+    "no_test_access": true,
+    "no_training_on_corrupted_inputs": true,
+    "score_formula_status": "approved by student 2026-11-23; numeric implementation and zero-clean handling remain technical",
+    "score_formula": {
+      "clean": "F0 = MacroF1(model, uncorrupted validation)",
+      "retention": "100 * Fscenario / F0; report absolute MacroF1 alongside, no cap at 100%; handle F0=0 separately",
+      "grouping": "R_single = mean(mean(noise_only), mean(missing_only), mean(outlier_only)); R_pair = mean(mean(noise+missing),mean(noise+outlier),mean(missing+outlier)); R_triple = mean(all three active scenario retentions)",
+      "aggregate": "R_overall=(R_single+R_pair+R_triple)/3",
+      "notes": "relative score is main robustness ranking metric; preserve absolute clean and corrupt macro-F1 for diagnostics, not necessarily separate composite scoring; dummy and F0=0 limitations recorded",
+      "zero_clean_f1": "undefined score, flag and exclude from relative ranking; never divide by zero or fabricate a value"
+    },
+    "range_handling": "leave_and_log"
+  },
+  "implementation": "scenario planning manifest and generator only; data corruption implementation, model predictions, confidence intervals and results pending"
+}

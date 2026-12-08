@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-28",
+  "approval": {
+    "approved": true,
+    "prompt": "bitti olduysa artık şu 3k apochluk şeyi çalıştırsak mı ?",
+    "condition": "verified 100 active updates, gradient check passed, CV endpoint improved"
+  },
+  "benchmark_commit": "7bc3858a08ace1d03f8e269f14c4a0f85d42b410",
+  "benchmark_plan": "configs/mlp_lbfgs_smoothmax_proposal.json",
+  "benchmark_plan_sha256": "69d16e721d0077cac7d17642a16504018f273cbf381233efcba80b13b193576c",
+  "anchors": [
+    "TRADE_05",
+    "SENS_11"
+  ],
+  "folds": 10,
+  "steps_per_snapshot": 3000,
+  "resume": {
+    "recipe": "TRADE_05",
+    "fold": 0,
+    "step": 100,
+    "checkpoint_sha256": "e50941c18ef0e463d59810c4fa3306703c22eb0419a2f4b17218bb78c34b9b9b",
+    "path": "scratch/real_cv/mlp_lbfgs_smoothmax/TRADE_05_fold00/checkpoint_0100.pt"
+  },
+  "execution": {
+    "workers": 1,
+    "threads": 4,
+    "checkpoint_interval": 100,
+    "early_stopping": false,
+    "technical_fail_stop": true,
+    "dropout": "deterministic eval throughout, unchanged from benchmark",
+    "same_objective_and_scheduler": true
+  },
+  "evaluation": {
+    "outer_cv": "initial replay and terminal only, no gradients or scheduler",
+    "development_validation": "evaluate all 20 terminal snapshots after all training is complete; same 1421 rows and hash as original validation; no selection of intermediate weights",
+    "final_test": "LOCKED"
+  },
+  "accounting": {
+    "historical_cv_completed": 10820,
+    "continuation_fits": 20,
+    "external_steps_total": 60000,
+    "benchmark_steps_reused": 100,
+    "new_external_steps": 59900,
+    "conditional_completed_total": 10840,
+    "prior_downstream": 158,
+    "conditional_projection": 10998,
+    "ledger": "separate continuation ledger; original CV ledger immutable; combined cumulative fit accounting, no new original fold checkpoint files"
+  },
+  "evidence": "all fold histories and optimizer checkpoints local; publish fold/summary CSV, mean trajectory CSV and manifest, no raw predictions or weights; no automatic winner or test run"
+}

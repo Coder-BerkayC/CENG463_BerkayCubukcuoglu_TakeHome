@@ -1,0 +1,1 @@
+Compiled with XeLaTeX. Liberation Serif/Sans/Mono used in place of unavailable TeX Gyre and Latin Modern fonts. Figure PDFs converted from verified original SVGs. Layout adjustments only. Author review draft; not final submission. Student ID, scientific discussion and disclosure remain pending.

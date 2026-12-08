@@ -1,0 +1,2 @@
+partition,n,mse_mean,mse_sd,rmse_mean,rmse_sd,mae_mean,mae_sd,r2_mean,r2_sd,normalized_mse_mean,normalized_mse_sd,mean_signed_error_mean,mean_signed_error_sd,model,aggregation
+final_test,10,15.232462139863333,0.5420066380753057,3.9023243395073584,0.06933725270804456,2.9352176570072035,0.05877421781155429,0.9477266578932607,0.0018600078015022958,0.05240588976148577,0.0019020898004506958,0.2818190357640142,0.47272118175242644,TRADE_05 AdamW,mean and sample SD of ten frozen snapshots

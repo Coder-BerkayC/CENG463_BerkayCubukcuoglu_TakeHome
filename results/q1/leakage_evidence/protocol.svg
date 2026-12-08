@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="900" height="500" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#222">
+<text x="450" y="25" text-anchor="middle" font-size="18">Q1 | fixed partitions and controlled leakage</text>
+<rect x="315" y="43" width="270" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="450.0" y="63" text-anchor="middle">Structural audit and fixed exclusions</text>
+<text x="450.0" y="82" text-anchor="middle" font-size="11">QSAR 1,052 | CCPP 9,472</text>
+<rect x="315" y="111" width="270" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="450.0" y="131" text-anchor="middle">Fixed split | seed 42</text>
+<text x="450.0" y="150" text-anchor="middle" font-size="11">QSAR stratified | CCPP random</text>
+<path d="M450 93 L450 111" stroke="#555" fill="none"/>
+<rect x="50" y="185" width="210" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="155.0" y="205" text-anchor="middle">Training</text>
+<text x="155.0" y="224" text-anchor="middle" font-size="11">QSAR 736 | CCPP 6,630</text>
+<path d="M450 161 L155 185" stroke="#555" fill="none"/>
+<rect x="345" y="185" width="210" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="450.0" y="205" text-anchor="middle">Development validation</text>
+<text x="450.0" y="224" text-anchor="middle" font-size="11">QSAR 158 | CCPP 1,421</text>
+<path d="M450 161 L450 185" stroke="#555" fill="none"/>
+<rect x="640" y="185" width="210" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="745.0" y="205" text-anchor="middle">Final test</text>
+<text x="745.0" y="224" text-anchor="middle" font-size="11">Excluded from Q1 experiment</text>
+<path d="M450 161 L745 185" stroke="#555" fill="none"/>
+<rect x="50" y="270" width="330" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="215.0" y="290" text-anchor="middle">Valid: first scaler fit on train X</text>
+<text x="215.0" y="309" text-anchor="middle" font-size="11">Then polynomial, second scaler and Ridge on train</text>
+<rect x="520" y="270" width="330" height="50" rx="4" fill="white" stroke="#b35806"/>
+<text x="685.0" y="290" text-anchor="middle">INVALID: first scaler fit on train + val X</text>
+<text x="685.0" y="309" text-anchor="middle" font-size="11">Then polynomial, second scaler and Ridge on train</text>
+<path d="M155 235 L215 270" stroke="#555" fill="none"/>
+<path d="M155 235 L685 270" stroke="#555" fill="none"/>
+<path d="M450 235 L685 270" stroke="#b35806" fill="none"/>
+<rect x="285" y="355" width="330" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="450.0" y="375" text-anchor="middle">Same fixed development validation</text>
+<text x="450.0" y="394" text-anchor="middle" font-size="11">RMSE, MAE, MSE, R squared</text>
+<path d="M215 320 L450 355" stroke="#555" fill="none"/>
+<path d="M685 320 L450 355" stroke="#555" fill="none"/>
+<rect x="285" y="430" width="330" height="50" rx="4" fill="white" stroke="#555"/>
+<text x="450.0" y="450" text-anchor="middle">Compare measured results</text>
+<text x="450.0" y="469" text-anchor="middle" font-size="11">Invalid arm excluded from model selection</text>
+<path d="M450 405 L450 430" stroke="#555" fill="none"/>
+</g></svg>

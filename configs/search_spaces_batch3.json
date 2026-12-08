@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "approved_on": "2026-11-20",
+  "status": "student-approved batch 3; not executed",
+  "shared": {
+    "search": "Optuna BruteForceSampler",
+    "scalers": 6,
+    "folds": 10,
+    "seed": 42,
+    "scope": "CCPP training only",
+    "dummy_scaling": "passthrough"
+  },
+  "models": {
+    "ordinary_least_squares": {
+      "estimator": "sklearn.linear_model.LinearRegression",
+      "grid": {},
+      "fixed": {
+        "fit_intercept": true,
+        "positive": false,
+        "copy_X": true,
+        "tol": 0.000001
+      },
+      "configurations": 1,
+      "cv_fits": 60
+    },
+    "ridge": {
+      "estimator": "sklearn.linear_model.Ridge",
+      "grid": {
+        "alpha": [
+          0.01,
+          0.1,
+          1,
+          10,
+          100
+        ]
+      },
+      "fixed": {
+        "solver": "auto",
+        "fit_intercept": true,
+        "positive": false,
+        "copy_X": true,
+        "tol": 0.0001,
+        "max_iter": null
+      },
+      "configurations": 5,
+      "cv_fits": 300
+    },
+    "lasso": {
+      "estimator": "sklearn.linear_model.Lasso",
+      "grid": {
+        "alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1
+        ]
+      },
+      "fixed": {
+        "selection": "cyclic",
+        "max_iter": 5000,
+        "tol": 0.00001,
+        "fit_intercept": true,
+        "positive": false,
+        "warm_start": false,
+        "random_state": 42,
+        "precompute": false,
+        "copy_X": true
+      },
+      "configurations": 5,
+      "cv_fits": 300
+    },
+    "dummy_regressor": {
+      "estimator": "sklearn.dummy.DummyRegressor",
+      "grid": {},
+      "fixed": {
+        "strategy": "median"
+      },
+      "scaling": "passthrough",
+      "configurations": 1,
+      "cv_fits": 10
+    }
+  },
+  "compatibility_note": "Verify installed sklearn signatures and effective tol/solver behavior before execution. Ridge solver auto is deliberately selected; record resolved solver if exposed. Do not silently alter values. Dummy median is the approved baseline; document distinction from mean baseline.",
+  "counts": {
+    "batch_cv_fits": 670,
+    "project_forecast": 4012,
+    "actual_model_fits": 0
+  }
+}

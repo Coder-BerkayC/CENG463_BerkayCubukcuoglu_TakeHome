@@ -1,0 +1,395 @@
+[
+  {
+    "filename": "README.md",
+    "sha256_original": "1dd8633fad88851c91ad802190ffa777ad46c18c91dc736ea2ff8fe6eb1520d3",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "audit_execution_20261118.md",
+    "sha256_original": "d0430ef9c089fb4b1c009110bd65c1a7f454a285e2772b00c5dbbf20d65a046b",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "audit_tests.txt",
+    "sha256_original": "f4c61c0ac8f55c6c9a2d6c593731bf5f8c4a6c5bebbe514284fd4f899818f9e0",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "cv_grid_20261125T093720Z.txt",
+    "sha256_original": "a8a8b1e02f4bfbfd7fa36067c7987c2d0507f5b818857a34630e7dedf0d7c656",
+    "selected_status_lines": [
+      "source=e3de00d5d330ae77c086367cd7714d4be82575b5",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "cv_pilot_20261125T092636Z.txt",
+    "sha256_original": "264586dc03137999ea3b9f6c488ae84780c75b39ca92f913b8e3b45e6bfa8274",
+    "selected_status_lines": [
+      "source=394081a5b4cf872e1b90842663e778e41fac5780",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "cv_refinement_20261126T095603Z.txt",
+    "sha256_original": "c2c3e1c27c39d42c7802d24007356bc1275ab76b756096d1e6ee5160725dbd86",
+    "selected_status_lines": [
+      "source=4c7a3cba0de8ad72128fa474db554ffa0771e66d",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "cv_round2_20261126T101932Z.txt",
+    "sha256_original": "6008993cefec41f51b2941d7045eba050fad83577c71b2344eab135c95ee4a97",
+    "selected_status_lines": [
+      "source=8d292b08db91237f973c1149644513ccbfd92f8f",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g114_synthetic_tests_20261123.md",
+    "sha256_original": "585ef5bba0e30b728989cb0ff9e7c2537a5ee1a4346dad5c65ca5afc78e6f521",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "g2_local_20261124T162320Z.txt",
+    "sha256_original": "526fb5b28cd9e381058e8277a59be79a57256b1ca2e95a6e8fe8ebb7c99740a0",
+    "selected_status_lines": [
+      "source=a28d4b81475b140fe9eb6ed57ec7aabf25a1dbf8",
+      "environment_EXIT=1",
+      "RUN_STATUS=1"
+    ]
+  },
+  {
+    "filename": "g2_local_20261124T163233Z.txt",
+    "sha256_original": "32345f3c1a9a9a129caa162dc34936025564e019f67a44237d67def9ee3f8dbf",
+    "selected_status_lines": [
+      "source=0fa510ddadd535352e3ee85cf4eb5766df589251",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261125T090220Z.txt",
+    "sha256_original": "af46d6c670a009821b0f71e1373b5fa8a80b82cc41b1cbe6dc9330f22062e9cd",
+    "selected_status_lines": [
+      "source=9abf84eb91051c1c098f4aad1697dd7a9c34b30e",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261125T092606Z.txt",
+    "sha256_original": "b139c5d9041cc903b64d0c0f4b6a11d01762fc42a1b6992e7babe5c65d87d1a1",
+    "selected_status_lines": [
+      "source=b9f6cf0373cba800b721a19d49601fa6fa497279",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261125T093701Z.txt",
+    "sha256_original": "d8343bc9f797082440b8d081781ef48a1a026b0afdef7ba5a75147f919bc0259",
+    "selected_status_lines": [
+      "source=9c02118937ddda3143086fb04c849ae4516dd88f",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "73 passed, 2 warnings in 10.13s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261126T095544Z.txt",
+    "sha256_original": "42871c472d5581579c68f1c2500a1ebfcc65930f837b5ecff5ab6434d0d1dba3",
+    "selected_status_lines": [
+      "source=b3213f8c8dcc31782a772ed4c1760a82083247e0",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "78 passed, 10 warnings in 14.33s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261126T101904Z.txt",
+    "sha256_original": "3bd2ca0405e2b612e93ecc677b63762ca74ec9bc4a74cb8c125d703b4a59dac5",
+    "selected_status_lines": [
+      "source=05f391b64a7406ec5b533006f317086f13d0a709",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "92 passed, 20 warnings in 23.04s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261126T141252Z.txt",
+    "sha256_original": "2e7dc990154036478c2e47d786ce887bcdcc1e4e0aecce5bb1590f34002dd5ff",
+    "selected_status_lines": [
+      "source=915b23cefff3410b3e45224757cb0782335622c5",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "98 passed, 20 warnings in 29.36s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_local_20261126T174506Z.txt",
+    "sha256_original": "6a701373132926122ef2711ecc3539318a4a3c71896e5f46bf1d256c84daf00f",
+    "selected_status_lines": [
+      "source=7508413fd48a5ab6be08f7c23a7cba6022afb4a8",
+      "environment_EXIT=0",
+      "config_EXIT=0",
+      "104 passed, 20 warnings in 40.12s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "g2_synthetic_adapter_optuna_20261124.md",
+    "sha256_original": "a2fc3259c578962c077e4030dbd2be5a3b3764cb7f2e009ed389f58ed1c0b14e",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "holdout_20261128T121826Z.txt",
+    "sha256_original": "880ed998280f7d347cffab3ccc4834ff592b0b84bb7f8b08ceb5ff2ed65ae947",
+    "selected_status_lines": [
+      "source=c1c70fb818df68875c185a8afec858b47976e104",
+      "utc=20261128T121826Z",
+      "environment_EXIT=0",
+      "107 passed, 20 warnings in 42.25s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "lbfgs_benchmark_20261128T160840Z.txt",
+    "sha256_original": "5b006963c5b591c1784ef83a922a79684cf9994a91b445c14bea02032bb9148c",
+    "selected_status_lines": [
+      "source=3114ef0ab8c09b78f90c638da97670ef0e3e730a",
+      "utc=20261128T160840Z",
+      "environment_EXIT=0",
+      "114 passed, 20 warnings in 38.08s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "lbfgs_smoothmax_20261128T161945Z.txt",
+    "sha256_original": "0a27edcf8952d1b619d4cf112dbc5dc9654b0ae6efec8ae6b0dac616789ffe9a",
+    "selected_status_lines": [
+      "source=eb55c99648d92a39b3b93ef9389cb7350f6898ae",
+      "utc=20261128T161945Z",
+      "environment_EXIT=0",
+      "117 passed, 20 warnings in 37.90s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "lbfgs_smoothmax_full_20261128T162625Z.txt",
+    "sha256_original": "aea7ea410917a4692589eaf73f32e3e04885a7ce758889cbab4871fa88e8591d",
+    "selected_status_lines": [
+      "source=04b5e43dd79c409d10caffda33f58a75e4570c27",
+      "utc=20261128T162625Z",
+      "environment_EXIT=0",
+      "119 passed, 20 warnings in 39.04s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "local_audit_report_20261118.txt",
+    "sha256_original": "4dbc6c483fc56b8045ec25d69f1fb5c26366413c5fba7866012e371c167b3a3e",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "mlp_epoch_20261126T141326Z.txt",
+    "sha256_original": "793d3ff619dbac2ca731dfd2c8c5cbb319f2052a9af6ade751f33232da45ca51",
+    "selected_status_lines": [
+      "source=08003ce20c07ba45500ce05b37024537a12446b8",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "mlp_landscape_20261202T174023Z.txt",
+    "sha256_original": "3619879bea2834a54d74058237410b16ab906ff2cb38b507a90f3334ab86bbd1",
+    "selected_status_lines": [
+      "source=faad651675d34e32234979086870ab4a76d4257e",
+      "utc=20261202T174023Z",
+      "environment_EXIT=0",
+      "122 passed, 20 warnings in 40.71s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "mlp_sensitivity_20261126T174915Z.txt",
+    "sha256_original": "c149743c90423220266d8c7c037c00a4ff92700be5a3daf702431c20f44a63cf",
+    "selected_status_lines": [
+      "source=b38dfe32a02520945086ea48f9ff1112ae0ff02e",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "q1_leakage_20261203T150624Z.txt",
+    "sha256_original": "dd9a989cc2fd7feac0c5f218c5eeee701a5c5d782f0ad50676884f868fa1fdd7",
+    "selected_status_lines": [
+      "source=2a380f775bb0b240137edb267a90a3247bf66f12",
+      "utc=20261203T150624Z",
+      "environment_EXIT=0",
+      "130 passed, 20 warnings in 40.27s",
+      "tests_EXIT=0",
+      "q1_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "q2_evidence_20261206T140613Z.txt",
+    "sha256_original": "ae903d89610170dbbb47b7f70584c963074592a8da5858ac9ce014b43c1fa6da",
+    "selected_status_lines": [
+      "source=eb35da5c55118439eb9897364ed0c50b70312ad8",
+      "utc=20261206T140613Z",
+      "environment_EXIT=0",
+      "135 passed, 20 warnings in 40.75s",
+      "tests_EXIT=0",
+      "Q2_EVIDENCE_PASS; 8 VALIDATION FITS; 10 ROS FITS; 10860 CUMULATIVE; NO TEST ACCESS",
+      "q2_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "q3_evidence_20261207T173207Z.txt",
+    "sha256_original": "3a97142819b615fbb89d0764933608d50f1b650c1a80f5f4633b214228fe6a8e",
+    "selected_status_lines": [
+      "source=26a0881c683fd4c2e751ac3a81a483fa5251f0e6",
+      "utc=20261207T173207Z",
+      "environment_EXIT=0",
+      "139 passed, 20 warnings in 44.49s",
+      "tests_EXIT=0",
+      "Q3_EVIDENCE_PASS; 3 VALIDATION FITS; 6 COEFFICIENT FITS; 10869 CUMULATIVE; NO TEST ACCESS",
+      "q3_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "q4_evidence_20261208T160403Z.txt",
+    "sha256_original": "336389635876b39bdb689b1c7e124cfbef7e846b54f68149916a41499728362a",
+    "selected_status_lines": [
+      "source=f70203468737a7e022acb78af597461a539d5749",
+      "utc=20261208T160403Z",
+      "environment_EXIT=0",
+      "tests_EXIT=1",
+      "RUN_STATUS=1"
+    ]
+  },
+  {
+    "filename": "q4_evidence_20261208T160732Z.txt",
+    "sha256_original": "f6c48e6d8e17d16b0158e0f413f4bc953feaa4b936b3b2f29fcc2bfdc317411e",
+    "selected_status_lines": [
+      "source=ac92e24881234b8ed99f5192f0eda991fd459b84",
+      "utc=20261208T160732Z",
+      "environment_EXIT=0",
+      "142 passed, 20 warnings in 41.75s",
+      "tests_EXIT=0",
+      "Q4_EVIDENCE_PASS; 0 NEW FITS; 10869 CUMULATIVE; NO TEST ACCESS",
+      "q4_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "q5_evidence_20261208T170035Z.txt",
+    "sha256_original": "3082a4b852405e2deca31be5b6b9d084c0d3ee203bfbe93c41e047e3d9616fa6",
+    "selected_status_lines": [
+      "source=c02fade43c19ccc76623418ee7d0083d0dead3fd",
+      "utc=20261208T170035Z",
+      "environment_EXIT=0",
+      "146 passed, 20 warnings in 40.25s",
+      "tests_EXIT=0",
+      "Q5_EVIDENCE_PASS; 0 NEW FITS; 10869 CUMULATIVE; NO TEST ACCESS",
+      "q5_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "qsar_final_test_20261208T172005Z.txt",
+    "sha256_original": "d107a99193cf50d74b7e8fe406e19b2c27ceb9b67d7d09b8c66ff2d2d25e85c5",
+    "selected_status_lines": [
+      "source=5b88d35cfb60638d1c9ddc97066dadf70ec59b1b",
+      "utc=20261208T172005Z",
+      "environment_EXIT=0",
+      "149 passed, 20 warnings in 41.96s",
+      "tests_EXIT=0",
+      "QSAR_FINAL_TEST_PASS; 158 ROWS; 8 FROZEN MODELS; ZERO FITS; TEST CONSUMED",
+      "final_test_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "source_verification.txt",
+    "sha256_original": "c64bcfc25970627678afacea7bdc06344d2c2655115624269201690d19875316",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "split_20261119_160508.txt",
+    "sha256_original": "b4889f53d83922037c18e87aeac5a642492d1f4ed0671c661ef2d06d81432ec5",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "trade05_final_test_20261203T134542Z.txt",
+    "sha256_original": "54ab549ba562bd607f8cf3ff4c22147f347f69c922689d305e4b3a8185f21315",
+    "selected_status_lines": [
+      "source=2d30ffbd192b633a65872d95ba8683ceae33060a",
+      "utc=20261203T134542Z",
+      "environment_EXIT=0",
+      "127 passed, 20 warnings in 39.47s",
+      "tests_EXIT=0",
+      "TRADE05_FINAL_TEST_PASS; 1421 ROWS; 10 FROZEN SNAPSHOTS; ZERO FITS; TEST CONSUMED",
+      "final_test_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "trade05_report_20261203T133253Z.txt",
+    "sha256_original": "193772695dd99dfdaf6f0759dbbef1aeee8ce17b29e1f897e2fb821f5dcff672",
+    "selected_status_lines": [
+      "source=03dd60ad61d94e0c4d9b5b05268eaa9dc94d6363",
+      "utc=20261203T133253Z",
+      "environment_EXIT=0",
+      "124 passed, 20 warnings in 40.61s",
+      "tests_EXIT=0",
+      "TRADE05_REPORT_PASS; 10 TRAINED REFITS; ZERO FITS; FINAL TEST LOCKED",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "tradeoff_20261128T145712Z.txt",
+    "sha256_original": "dcb1280908b9c46a3ea1f11d1d77ae9e779ef0bbbe40679b139ad5ea3cdb0e83",
+    "selected_status_lines": [
+      "source=94a2caa58aff584507d6e2dde8e6589aa5c4a5b6",
+      "utc=20261128T145712Z",
+      "environment_EXIT=0",
+      "111 passed, 20 warnings in 38.20s",
+      "tests_EXIT=0",
+      "RUN_STATUS=0"
+    ]
+  },
+  {
+    "filename": "treatment_20261119_154752.txt",
+    "sha256_original": "5033a15f32b4cdf2f9ba0a7958528dd3073bff5b31f7010d3d1ba6f93e6c3404",
+    "selected_status_lines": []
+  },
+  {
+    "filename": "treatment_sandbox_check_20261118.txt",
+    "sha256_original": "f2ae0c891c1b4c5551100204c998b296098ac90e09c458bcddcd83366ace20dc",
+    "selected_status_lines": []
+  }
+]

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+<rect width="1120" height="600" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#222">
+<text x="560.00" y="30.00" font-size="18" text-anchor="middle" fill="#222">Test confusion matrices | rows actual, columns predicted</text>
+<text x="155.00" y="70.00" font-size="16" text-anchor="middle" fill="#222">Dummy</text>
+<text x="125.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="195.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="75.00" y="138.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="90.00" y="99.00" width="70.00" height="70.00" fill="#2f6499" stroke="white"/>
+<text x="125.00" y="141.00" font-size="16" text-anchor="middle" fill="white">105</text>
+<rect x="160.00" y="99.00" width="70.00" height="70.00" fill="#f8f8f8" stroke="white"/>
+<text x="195.00" y="141.00" font-size="16" text-anchor="middle" fill="#222">0</text>
+<text x="75.00" y="208.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="90.00" y="169.00" width="70.00" height="70.00" fill="#93adc8" stroke="white"/>
+<text x="125.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">53</text>
+<rect x="160.00" y="169.00" width="70.00" height="70.00" fill="#f8f8f8" stroke="white"/>
+<text x="195.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">0</text>
+<text x="160.00" y="260.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="435.00" y="70.00" font-size="16" text-anchor="middle" fill="#222">LR</text>
+<text x="405.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="475.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="355.00" y="138.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="370.00" y="99.00" width="70.00" height="70.00" fill="#4474a3" stroke="white"/>
+<text x="405.00" y="141.00" font-size="16" text-anchor="middle" fill="white">94</text>
+<rect x="440.00" y="99.00" width="70.00" height="70.00" fill="#e3e8ee" stroke="white"/>
+<text x="475.00" y="141.00" font-size="16" text-anchor="middle" fill="#222">11</text>
+<text x="355.00" y="208.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="370.00" y="169.00" width="70.00" height="70.00" fill="#e5eaef" stroke="white"/>
+<text x="405.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">10</text>
+<rect x="440.00" y="169.00" width="70.00" height="70.00" fill="#a6bbd1" stroke="white"/>
+<text x="475.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">43</text>
+<text x="440.00" y="260.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="715.00" y="70.00" font-size="16" text-anchor="middle" fill="#222">GNB</text>
+<text x="685.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="755.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="635.00" y="138.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="650.00" y="99.00" width="70.00" height="70.00" fill="#7295b9" stroke="white"/>
+<text x="685.00" y="141.00" font-size="16" text-anchor="middle" fill="white">70</text>
+<rect x="720.00" y="99.00" width="70.00" height="70.00" fill="#b5c7d8" stroke="white"/>
+<text x="755.00" y="141.00" font-size="16" text-anchor="middle" fill="#222">35</text>
+<text x="635.00" y="208.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="650.00" y="169.00" width="70.00" height="70.00" fill="#f2f4f5" stroke="white"/>
+<text x="685.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">3</text>
+<rect x="720.00" y="169.00" width="70.00" height="70.00" fill="#98b2cb" stroke="white"/>
+<text x="755.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">50</text>
+<text x="720.00" y="260.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="995.00" y="70.00" font-size="16" text-anchor="middle" fill="#222">KNN</text>
+<text x="965.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="1035.00" y="95.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="915.00" y="138.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="930.00" y="99.00" width="70.00" height="70.00" fill="#3a6c9e" stroke="white"/>
+<text x="965.00" y="141.00" font-size="16" text-anchor="middle" fill="white">99</text>
+<rect x="1000.00" y="99.00" width="70.00" height="70.00" fill="#edf0f3" stroke="white"/>
+<text x="1035.00" y="141.00" font-size="16" text-anchor="middle" fill="#222">6</text>
+<text x="915.00" y="208.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="930.00" y="169.00" width="70.00" height="70.00" fill="#e3e8ee" stroke="white"/>
+<text x="965.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">11</text>
+<rect x="1000.00" y="169.00" width="70.00" height="70.00" fill="#a8bdd2" stroke="white"/>
+<text x="1035.00" y="211.00" font-size="16" text-anchor="middle" fill="#222">42</text>
+<text x="1000.00" y="260.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="155.00" y="330.00" font-size="16" text-anchor="middle" fill="#222">DT</text>
+<text x="125.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="195.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="75.00" y="398.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="90.00" y="359.00" width="70.00" height="70.00" fill="#517da9" stroke="white"/>
+<text x="125.00" y="401.00" font-size="16" text-anchor="middle" fill="white">87</text>
+<rect x="160.00" y="359.00" width="70.00" height="70.00" fill="#d6dfe8" stroke="white"/>
+<text x="195.00" y="401.00" font-size="16" text-anchor="middle" fill="#222">18</text>
+<text x="75.00" y="468.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="90.00" y="429.00" width="70.00" height="70.00" fill="#d7e0e9" stroke="white"/>
+<text x="125.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">17</text>
+<rect x="160.00" y="429.00" width="70.00" height="70.00" fill="#b3c5d7" stroke="white"/>
+<text x="195.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">36</text>
+<text x="160.00" y="520.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="435.00" y="330.00" font-size="16" text-anchor="middle" fill="#222">RF</text>
+<text x="405.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="475.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="355.00" y="398.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="370.00" y="359.00" width="70.00" height="70.00" fill="#3e6fa0" stroke="white"/>
+<text x="405.00" y="401.00" font-size="16" text-anchor="middle" fill="white">97</text>
+<rect x="440.00" y="359.00" width="70.00" height="70.00" fill="#e9edf1" stroke="white"/>
+<text x="475.00" y="401.00" font-size="16" text-anchor="middle" fill="#222">8</text>
+<text x="355.00" y="468.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="370.00" y="429.00" width="70.00" height="70.00" fill="#e1e7ed" stroke="white"/>
+<text x="405.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">12</text>
+<rect x="440.00" y="429.00" width="70.00" height="70.00" fill="#aabed3" stroke="white"/>
+<text x="475.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">41</text>
+<text x="440.00" y="520.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="715.00" y="330.00" font-size="16" text-anchor="middle" fill="#222">AdaBoost</text>
+<text x="685.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="755.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="635.00" y="398.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="650.00" y="359.00" width="70.00" height="70.00" fill="#3a6c9e" stroke="white"/>
+<text x="685.00" y="401.00" font-size="16" text-anchor="middle" fill="white">99</text>
+<rect x="720.00" y="359.00" width="70.00" height="70.00" fill="#edf0f3" stroke="white"/>
+<text x="755.00" y="401.00" font-size="16" text-anchor="middle" fill="#222">6</text>
+<text x="635.00" y="468.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="650.00" y="429.00" width="70.00" height="70.00" fill="#dbe3ea" stroke="white"/>
+<text x="685.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">15</text>
+<rect x="720.00" y="429.00" width="70.00" height="70.00" fill="#afc2d6" stroke="white"/>
+<text x="755.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">38</text>
+<text x="720.00" y="520.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+<text x="995.00" y="330.00" font-size="16" text-anchor="middle" fill="#222">GB</text>
+<text x="965.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">NRB</text>
+<text x="1035.00" y="355.00" font-size="11" text-anchor="middle" fill="#222">RB</text>
+<text x="915.00" y="398.00" font-size="11" text-anchor="end" fill="#222">NRB</text>
+<rect x="930.00" y="359.00" width="70.00" height="70.00" fill="#4071a1" stroke="white"/>
+<text x="965.00" y="401.00" font-size="16" text-anchor="middle" fill="white">96</text>
+<rect x="1000.00" y="359.00" width="70.00" height="70.00" fill="#e7ebf0" stroke="white"/>
+<text x="1035.00" y="401.00" font-size="16" text-anchor="middle" fill="#222">9</text>
+<text x="915.00" y="468.00" font-size="11" text-anchor="end" fill="#222">RB</text>
+<rect x="930.00" y="429.00" width="70.00" height="70.00" fill="#dbe3ea" stroke="white"/>
+<text x="965.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">15</text>
+<rect x="1000.00" y="429.00" width="70.00" height="70.00" fill="#afc2d6" stroke="white"/>
+<text x="1035.00" y="471.00" font-size="16" text-anchor="middle" fill="#222">38</text>
+<text x="1000.00" y="520.00" font-size="11" text-anchor="middle" fill="#222">Predicted class</text>
+</g>
+</svg>

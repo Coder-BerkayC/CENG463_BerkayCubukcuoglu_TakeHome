@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-28",
+  "status": "approved revised 100-step benchmark only; full continuation pending",
+  "approval": {
+    "approved": true,
+    "prompt": "doğru data leakage yapmamak lazım xd hazırla bakalım deneyi",
+    "full_run_approved": false
+  },
+  "previous_benchmark": "98a9c2583c1101d6ab6b6ef488443f6e225e43d2",
+  "benchmark": {
+    "recipe": "TRADE_05",
+    "fold": 0,
+    "steps": 100,
+    "checkpoint_interval": 10
+  },
+  "groups": {
+    "count": 3,
+    "seed": 42,
+    "method": "permute original outer-training indices with NumPy default_rng(seed), array_split into equal disjoint groups; no label-dependent assignment",
+    "normalizers": "fixed initial MSE for each group, strictly positive; original training-only scaler retained"
+  },
+  "loss": {
+    "method": "logmeanexp of beta times per-group MSE/initial MSE divided by beta",
+    "beta": 5,
+    "gradient_preflight": {
+      "min_norm": 1e-10,
+      "central_difference_steps": [
+        0.00001,
+        0.000001,
+        1e-7
+      ],
+      "relative_tolerance": 0.001,
+      "absolute_tolerance": 1e-7,
+      "direction": "normalized actual parameter gradient; restore exact original weights after each finite difference"
+    }
+  },
+  "optimizer": {
+    "name": "torch.optim.LBFGS",
+    "lr": 1,
+    "max_iter": 1,
+    "max_eval": 25,
+    "history_size": 50,
+    "line_search_fn": "strong_wolfe",
+    "tolerance_grad": 0,
+    "tolerance_change": 0,
+    "external_steps": 3000,
+    "early_stopping": false,
+    "precision": "CPU float64, four threads per fit, up to two workers",
+    "dropout": "disable stochastic masks with eval() throughout closure and evaluation; all parameters trainable, no randomization or reinitialization; new LBFGS optimizer state only",
+    "plateau": "all 100 benchmark external steps; no early stopping for convergence; fail closed on preflight mismatch, nonfinite values, or explicit STOP",
+    "adaptive_lr": {
+      "patience": 10,
+      "factor": 0.5,
+      "min_lr": 0.000001,
+      "relative_improvement": 0.000001,
+      "absolute_improvement": 1e-10,
+      "monitor": "best significant training-group logmeanexp objective only"
+    }
+  },
+  "partitions": {
+    "gradient": "original outer training rows only; all three groups used per closure; no scoring rows in loss or scheduler",
+    "outer_cv": "original prediction replay at initialization and endpoint-only inference; never used by optimizer or scheduler; development CV already used for model choices, not unbiased final estimate",
+    "development_validation": "NOT_ACCESSED",
+    "final_test": "LOCKED"
+  },
+  "accounting": {
+    "verified_completed": 10820,
+    "benchmark_partial_attempts": 1,
+    "benchmark_steps": 100,
+    "new_completed_fits": 0,
+    "conditional_full_continuation_fits": 20,
+    "conditional_full_steps": 60000,
+    "conditional_remaining_after_benchmark": 59900,
+    "previous_noop_attempt": "100 calls under old objective retained separately, no credit"
+  },
+  "artifacts": "new immutable scratch namespace, original snapshot warm start, fresh LBFGS and scheduler, full history and checkpoints every ten steps; published aggregate history, manifest and log only; no automatic continuation"
+}

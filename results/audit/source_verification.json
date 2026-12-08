@@ -1,0 +1,44 @@
+{
+  "archives": {
+    "qsar": {
+      "sha256": "b5f7cf1b05564d94d65265a9a4aeae5fffcd15b8d3bcafe4225a8827d7ae08ac",
+      "crc_ok": true
+    },
+    "ccpp": {
+      "sha256": "cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a",
+      "crc_ok": true
+    }
+  },
+  "ccpp_rh": {
+    "below_0": 0,
+    "above_100": 55,
+    "max": 100.16
+  },
+  "ccpp_sheets": [
+    {
+      "sheet": "Sheet1",
+      "rows": 9568,
+      "same_row_multiset_as_first": true
+    },
+    {
+      "sheet": "Sheet2",
+      "rows": 9568,
+      "same_row_multiset_as_first": true
+    },
+    {
+      "sheet": "Sheet3",
+      "rows": 9568,
+      "same_row_multiset_as_first": true
+    },
+    {
+      "sheet": "Sheet4",
+      "rows": 9568,
+      "same_row_multiset_as_first": true
+    },
+    {
+      "sheet": "Sheet5",
+      "rows": 9568,
+      "same_row_multiset_as_first": true
+    }
+  ]
+}

@@ -1,0 +1,1850 @@
+{
+  "version": 3,
+  "date": "2026-11-26",
+  "status": "Student authorized round 2 implementation and launch 2026-11-26; 103 candidate recipes maximum; no cumulative cap; local synthetic gate required",
+  "baseline": "results/cv/refinement_round1_comparison.json",
+  "baseline_commit": "a6476457c4306a3b7cd16d2fbe5ad7f7201b00cf",
+  "budget": {
+    "verified_completed": 8690,
+    "previous_approved_projection": 8848,
+    "previous_remaining": 158,
+    "active_approved_cap": null,
+    "classification_candidates": 60,
+    "regression_candidates": 43,
+    "new_candidates": 103,
+    "new_cv_fits": 1030,
+    "projected_if_approved": 9878,
+    "planned_remaining_if_approved": 1188,
+    "scope_approved": true,
+    "local_ledger_cap_migration": "pending; preserve all attempts and keys, audit under locks before atomic 9000->null migration",
+    "count_semantics": "1030 is the maximum for this specific planned round only, not a cumulative fit cap. Adaptive paths may skip suffixes without charging fits."
+  },
+  "rules": {
+    "scope": "Same frozen training-only ten CV folds; compare all 869 existing candidates plus up to 103 proposed; no independent validation/test tuning; preserve original checkpoints",
+    "selection": "Preserve global family CV ranking as a descriptive reference. For regularization paths, use student-directed joint decline stopping rule below, report selected path endpoints separately from CV maxima; no fixed acceptable accuracy loss threshold, no claim that equal train/CV scores prove generalization. Student decides final selection after reviewing results.",
+    "gap": "classification train accuracy minus CV accuracy; regression CV MSE minus training MSE plus RMSE gap, both report; do not equate gap alone with generalization or scientific diagnosis",
+    "preprocessing": "All transforms fit within training fold; polynomial classification interaction_only as specified; regression standardize then polynomial degree 2/3 then standardize, no bias column. Polynomial degree 2: 14 features; degree 3: 34 features for 4 inputs. Class correlation filter unchanged from round 1.",
+    "mlp": "Retain deterministic CPU, float64, target scaler, activation, initializers and no early stopping. AdamW baseline [64,32] ReLU, lr .003, batch64, 300 epochs. New epochs must be explicitly applied to adapter via separate factory; no change to historical factory/adapter hashes. LBFGS uses original fixed max_iter=200, no AdamW batch parameters. The historical adapter rejects nonzero weight_decay, so implement and test an isolated approved refinement adapter or compatible subclass with nonnegative finite AdamW decay while preserving original source/provenance. Do not silently ignore epoch or weight decay overrides. All fixed96 shapes use identical baseline AdamW/ReLU/lr/batch/epochs/scaler/seed; total hidden units fixed, trainable parameter count is not fixed. Record actual parameter counts and fit times.",
+    "runtime": "MLP dominates; prior timings approximate. Run bounded user-directed rounds after synthetic tests and local ledger migration audit. No project-wide cumulative fit cap. Do not expand individual rounds silently.",
+    "validation": "158 previously reserved fits untouched; fixed independent validation evaluation after CV candidate decisions, no final test access.",
+    "ordered_regularization": {
+      "student_direction": "Stop increasing regularization when both mean train accuracy and mean CV accuracy decrease from the previous completed step, before forcing equality.",
+      "comparison": "Unrounded 10-fold arithmetic means; strict decrease on both is the stopping event. Equal CV with falling training accuracy is not a joint decline. Evaluate the triggering candidate fully and preserve its result. Compare with immediately preceding completed step on same path. Retain preceding endpoint rather than promote the triggering step; if CV decreases alone or gap fails to narrow, report non-improving step and do not automatically promote it. Stop also at zero/negative signed train-minus-CV gap (report crossing, do not chase negative gap). No arbitrary numerical loss tolerance; small fluctuations can stop a path early.",
+      "execution": "Each path starts at its round-1 family winner, changes one regularization axis in the listed order, evaluates all ten folds per reached candidate. Once stopped, mark later candidates on that path NOT_RUN_STOP_RULE; no budget charge. Other paths are independent and remain eligible; never abort a fold. Any candidate outside the paths is evaluated as planned. This is adaptive between-candidate stopping, not Optuna fold pruning. Preserve all evaluated candidates and separately report highest CV, path endpoint, signed gap and paired fold differences. Do not call stop-rule outcome scientifically optimal.",
+      "paths": [
+        {
+          "family": "logistic_regression",
+          "axis": "stronger_L2_lower_C",
+          "steps": [
+            "poly_C0.07",
+            "poly_C0.05",
+            "poly_C0.03",
+            "poly_C0.02"
+          ]
+        },
+        {
+          "family": "decision_tree",
+          "axis": "decreasing_depth",
+          "steps": [
+            "depth_8",
+            "depth_7",
+            "depth_6",
+            "depth_5",
+            "depth_4"
+          ]
+        },
+        {
+          "family": "decision_tree",
+          "axis": "increasing_ccp_alpha",
+          "steps": [
+            "prune_0.0025",
+            "prune_0.005",
+            "prune_0.01",
+            "prune_0.02"
+          ]
+        },
+        {
+          "family": "decision_tree",
+          "axis": "increasing_min_samples_leaf",
+          "steps": [
+            "leaf_7"
+          ]
+        },
+        {
+          "family": "random_forest",
+          "axis": "decreasing_depth",
+          "steps": [
+            "depth_8",
+            "depth_6",
+            "depth_4",
+            "depth_3"
+          ]
+        },
+        {
+          "family": "random_forest",
+          "axis": "increasing_min_samples_leaf",
+          "steps": [
+            "leaf_2",
+            "leaf_4",
+            "leaf_6",
+            "leaf_8"
+          ]
+        },
+        {
+          "family": "random_forest",
+          "axis": "increasing_ccp_alpha",
+          "steps": [
+            "prune_0.002",
+            "prune_0.005",
+            "prune_0.01"
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "axis": "decreasing_learning_rate",
+          "steps": [
+            "rate_0.05",
+            "rate_0.025"
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "axis": "increasing_min_samples_leaf",
+          "steps": [
+            "leaf_3",
+            "leaf_5"
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "axis": "decreasing_depth",
+          "steps": [
+            "depth2"
+          ]
+        }
+      ],
+      "regression": "No adaptive stopping for MLP architecture experiments; report train and CV MSE/RMSE, gap and model size. Any analogous loss-based path rule requires explicit decision."
+    },
+    "iteration": "Student directs new experiments until changes no longer provide meaningful improvements, then proceed to existing question-specific controls and student report. Preserve prior results; separate authorization still required for final test."
+  },
+  "families": {
+    "logistic_regression": [
+      {
+        "id": "poly_C0.02",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.02,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly_C0.03",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.03,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly_C0.05",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.05,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly_C0.07",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.07,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly_C0.2",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.2,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly_C0.3",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.3,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "interaction_C0.03",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.03,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": true,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "interaction_C0.1",
+        "baseline_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "scaler": "standardization",
+        "params": {
+          "C": 0.1,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": true,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      }
+    ],
+    "gaussian_nb": [
+      {
+        "id": "smooth_0.000001",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.000001
+        }
+      },
+      {
+        "id": "smooth_0.000003",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.000003
+        }
+      },
+      {
+        "id": "smooth_0.00003",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.00003
+        }
+      },
+      {
+        "id": "smooth_0.0001",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.0001
+        }
+      },
+      {
+        "id": "smooth_0.0003",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.0003
+        }
+      },
+      {
+        "id": "smooth_filter_0.85",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.00001
+        },
+        "preprocessing": {
+          "kind": "class_conditional_pearson_filter",
+          "threshold": 0.85,
+          "order": "filter_then_baseline_scaler",
+          "feature_policy": "greedy in original input column order; drop later column if absolute Pearson exceeds threshold in either training class; ignore undefined correlations; no validation labels"
+        }
+      },
+      {
+        "id": "smooth_filter_0.95",
+        "baseline_id": "7600068fee98d9074570ecaa9cb6f51375c849814cd407717c562c0bdd418566",
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "scaler": "robust_iqr",
+        "params": {
+          "var_smoothing": 0.00001
+        },
+        "preprocessing": {
+          "kind": "class_conditional_pearson_filter",
+          "threshold": 0.95,
+          "order": "filter_then_baseline_scaler",
+          "feature_policy": "greedy in original input column order; drop later column if absolute Pearson exceeds threshold in either training class; ignore undefined correlations; no validation labels"
+        }
+      }
+    ],
+    "knn": [
+      {
+        "id": "k4",
+        "baseline_id": "c8286ff4330780eb47eae85e9f850b852c621c5bc3c2ffe98c6617033dd3103d",
+        "dataset": "qsar",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 4,
+          "weights": "uniform"
+        }
+      },
+      {
+        "id": "k7",
+        "baseline_id": "c8286ff4330780eb47eae85e9f850b852c621c5bc3c2ffe98c6617033dd3103d",
+        "dataset": "qsar",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 7,
+          "weights": "uniform"
+        }
+      },
+      {
+        "id": "k8",
+        "baseline_id": "c8286ff4330780eb47eae85e9f850b852c621c5bc3c2ffe98c6617033dd3103d",
+        "dataset": "qsar",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 8,
+          "weights": "uniform"
+        }
+      },
+      {
+        "id": "k10",
+        "baseline_id": "c8286ff4330780eb47eae85e9f850b852c621c5bc3c2ffe98c6617033dd3103d",
+        "dataset": "qsar",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 10,
+          "weights": "uniform"
+        }
+      },
+      {
+        "id": "k12",
+        "baseline_id": "c8286ff4330780eb47eae85e9f850b852c621c5bc3c2ffe98c6617033dd3103d",
+        "dataset": "qsar",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 12,
+          "weights": "uniform"
+        }
+      },
+      {
+        "id": "k6_manhattan",
+        "baseline_id": "c8286ff4330780eb47eae85e9f850b852c621c5bc3c2ffe98c6617033dd3103d",
+        "dataset": "qsar",
+        "model": "knn",
+        "scaler": "mean_normalization",
+        "params": {
+          "n_neighbors": 6,
+          "weights": "uniform",
+          "p": 1
+        }
+      }
+    ],
+    "decision_tree": [
+      {
+        "id": "depth_4",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 4,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "depth_5",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 5,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "depth_6",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 6,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "depth_7",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 7,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "depth_8",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 8,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        }
+      },
+      {
+        "id": "prune_0.0025",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10,
+          "ccp_alpha": 0.0025
+        }
+      },
+      {
+        "id": "prune_0.005",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10,
+          "ccp_alpha": 0.005
+        }
+      },
+      {
+        "id": "prune_0.01",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10,
+          "ccp_alpha": 0.01
+        }
+      },
+      {
+        "id": "prune_0.02",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10,
+          "ccp_alpha": 0.02
+        }
+      },
+      {
+        "id": "leaf_7",
+        "baseline_id": "6bc208ccdbc88aef5d5674b0b943f66df7a1dfe2f7d93487c4bf02ee3ec09c5e",
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_leaf": 7,
+          "min_samples_split": 10
+        }
+      }
+    ],
+    "random_forest": [
+      {
+        "id": "depth_3",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 3,
+          "max_features": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "depth_4",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 4,
+          "max_features": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "depth_6",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 6,
+          "max_features": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "depth_8",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 8,
+          "max_features": 0.5,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "leaf_2",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 2
+        }
+      },
+      {
+        "id": "leaf_4",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 4
+        }
+      },
+      {
+        "id": "leaf_6",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 6
+        }
+      },
+      {
+        "id": "leaf_8",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 8
+        }
+      },
+      {
+        "id": "prune_0.002",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "ccp_alpha": 0.002
+        }
+      },
+      {
+        "id": "prune_0.005",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "ccp_alpha": 0.005
+        }
+      },
+      {
+        "id": "prune_0.01",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "ccp_alpha": 0.01
+        }
+      },
+      {
+        "id": "depth6_leaf3",
+        "baseline_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+        "dataset": "qsar",
+        "model": "random_forest",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "max_depth": 6,
+          "max_features": 0.5,
+          "n_estimators": 100,
+          "min_samples_leaf": 3
+        }
+      }
+    ],
+    "adaboost": [
+      {
+        "id": "rate_0.25",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.25,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "rate_0.75",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.75,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "rate_1",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 1,
+          "n_estimators": 100
+        }
+      },
+      {
+        "id": "trees_50",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.5,
+          "n_estimators": 50
+        }
+      },
+      {
+        "id": "trees_150",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.5,
+          "n_estimators": 150
+        }
+      },
+      {
+        "id": "trees_200",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.5,
+          "n_estimators": 200
+        }
+      },
+      {
+        "id": "depth3_rate025",
+        "baseline_id": "d7d672e0155ef2221b105caa65dbfc25bc1c03e120c29c0c8cf1258f950c8701",
+        "dataset": "qsar",
+        "model": "adaboost",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "estimator__max_depth": 3,
+          "learning_rate": 0.25,
+          "n_estimators": 100
+        }
+      }
+    ],
+    "gradient_boosting": [
+      {
+        "id": "subsample_0.4",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.4
+        }
+      },
+      {
+        "id": "subsample_0.5",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.5
+        }
+      },
+      {
+        "id": "subsample_0.6",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.6
+        }
+      },
+      {
+        "id": "subsample_0.8",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.8
+        }
+      },
+      {
+        "id": "subsample_0.9",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.9
+        }
+      },
+      {
+        "id": "depth2",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "n_estimators": 100,
+          "subsample": 0.7
+        }
+      },
+      {
+        "id": "rate_0.025",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.025,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.7
+        }
+      },
+      {
+        "id": "rate_0.05",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.7
+        }
+      },
+      {
+        "id": "leaf_3",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.7,
+          "min_samples_leaf": 3
+        }
+      },
+      {
+        "id": "leaf_5",
+        "baseline_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "scaler": "unit_vector_l2",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.7,
+          "min_samples_leaf": 5
+        }
+      }
+    ],
+    "ordinary_least_squares": [
+      {
+        "id": "poly_2",
+        "baseline_id": "58c4cfe2bb945763fe25c2b239e438f3cf9d55b729bb96414da3f4448dfefb68",
+        "dataset": "ccpp",
+        "model": "ordinary_least_squares",
+        "scaler": "standardization",
+        "params": {},
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly_3",
+        "baseline_id": "58c4cfe2bb945763fe25c2b239e438f3cf9d55b729bb96414da3f4448dfefb68",
+        "dataset": "ccpp",
+        "model": "ordinary_least_squares",
+        "scaler": "standardization",
+        "params": {},
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 3,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      }
+    ],
+    "ridge": [
+      {
+        "id": "poly2_alpha_0.01",
+        "baseline_id": "3deaf54602ea3bfbf37246e1d80db4bf6dfb5d99bef1377c67bbf1eb1af4d4cf",
+        "dataset": "ccpp",
+        "model": "ridge",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 0.01
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_alpha_0.1",
+        "baseline_id": "3deaf54602ea3bfbf37246e1d80db4bf6dfb5d99bef1377c67bbf1eb1af4d4cf",
+        "dataset": "ccpp",
+        "model": "ridge",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 0.1
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_alpha_1",
+        "baseline_id": "3deaf54602ea3bfbf37246e1d80db4bf6dfb5d99bef1377c67bbf1eb1af4d4cf",
+        "dataset": "ccpp",
+        "model": "ridge",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 1
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_alpha_10",
+        "baseline_id": "3deaf54602ea3bfbf37246e1d80db4bf6dfb5d99bef1377c67bbf1eb1af4d4cf",
+        "dataset": "ccpp",
+        "model": "ridge",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 10
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      }
+    ],
+    "lasso": [
+      {
+        "id": "poly2_alpha_0.0001",
+        "baseline_id": "d2244868125aa2a4a91b80c66fb34ea45f4973dd1a7fed93d23bc1d5c89ef69c",
+        "dataset": "ccpp",
+        "model": "lasso",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 0.0001
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_alpha_0.001",
+        "baseline_id": "d2244868125aa2a4a91b80c66fb34ea45f4973dd1a7fed93d23bc1d5c89ef69c",
+        "dataset": "ccpp",
+        "model": "lasso",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 0.001
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_alpha_0.01",
+        "baseline_id": "d2244868125aa2a4a91b80c66fb34ea45f4973dd1a7fed93d23bc1d5c89ef69c",
+        "dataset": "ccpp",
+        "model": "lasso",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 0.01
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      },
+      {
+        "id": "poly2_alpha_0.1",
+        "baseline_id": "d2244868125aa2a4a91b80c66fb34ea45f4973dd1a7fed93d23bc1d5c89ef69c",
+        "dataset": "ccpp",
+        "model": "lasso",
+        "scaler": "standardization",
+        "params": {
+          "alpha": 0.1
+        },
+        "preprocessing": {
+          "kind": "polynomial",
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        }
+      }
+    ],
+    "mlp_regressor": [
+      {
+        "id": "arch_16_8",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16,
+            8
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "arch_32_32",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            32,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "arch_48_24",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            24
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "arch_64_16",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "arch_64_64",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            64
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "arch_96_48",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            96,
+            48
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "arch_128_64",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            128,
+            64
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "decay_0.00001",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.00001
+        }
+      },
+      {
+        "id": "decay_0.0001",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.0001
+        }
+      },
+      {
+        "id": "decay_0.001",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.001
+        }
+      },
+      {
+        "id": "decay_0.01",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.01
+        }
+      },
+      {
+        "id": "epochs_100",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0,
+          "epochs": 100
+        }
+      },
+      {
+        "id": "epochs_150",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0,
+          "epochs": 150
+        }
+      },
+      {
+        "id": "epochs_200",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0,
+          "epochs": 200
+        }
+      },
+      {
+        "id": "epochs_450",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0,
+          "epochs": 450
+        }
+      },
+      {
+        "id": "rate_0.0005",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.0005,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "rate_0.0015",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.0015,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "rate_0.002",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.002,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "rate_0.005",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.005,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "batch_32",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 32,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "batch_256",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 256,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        }
+      },
+      {
+        "id": "decay_001_epoch150",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.001,
+          "epochs": 150
+        }
+      },
+      {
+        "id": "arch48_24_decay",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            24
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.001
+        }
+      },
+      {
+        "id": "lbfgs48_24",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "hidden_architectures": [
+            48,
+            24
+          ],
+          "lr": 0.5,
+          "optimizer": "LBFGS"
+        }
+      },
+      {
+        "id": "lbfgs96_48",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "scaler": "mean_normalization",
+        "params": {
+          "activation": "ReLU",
+          "hidden_architectures": [
+            96,
+            48
+          ],
+          "lr": 0.5,
+          "optimizer": "LBFGS"
+        }
+      },
+      {
+        "id": "fixed96_96",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            96
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_48_48",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            48
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_32_64",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            32,
+            64
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_32_32_32",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            32,
+            32,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_48_32_16",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            32,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_16_32_48",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16,
+            32,
+            48
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_24_24_24_24",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      {
+        "id": "fixed96_16_16_16_16_16_16",
+        "baseline_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f",
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      }
+    ]
+  },
+  "fixed_neuron_shape_experiment": {
+    "baseline": {
+      "architecture": [
+        64,
+        32
+      ],
+      "hidden_neurons": 96,
+      "parameters": 2433,
+      "candidate_id": "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f"
+    },
+    "new_shapes": [
+      {
+        "id": "fixed96_96",
+        "architecture": [
+          96
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 1,
+        "parameters": 577
+      },
+      {
+        "id": "fixed96_48_48",
+        "architecture": [
+          48,
+          48
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 2,
+        "parameters": 2641
+      },
+      {
+        "id": "fixed96_32_64",
+        "architecture": [
+          32,
+          64
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 2,
+        "parameters": 2337
+      },
+      {
+        "id": "fixed96_32_32_32",
+        "architecture": [
+          32,
+          32,
+          32
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 3,
+        "parameters": 2305
+      },
+      {
+        "id": "fixed96_48_32_16",
+        "architecture": [
+          48,
+          32,
+          16
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 3,
+        "parameters": 2353
+      },
+      {
+        "id": "fixed96_16_32_48",
+        "architecture": [
+          16,
+          32,
+          48
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 3,
+        "parameters": 2257
+      },
+      {
+        "id": "fixed96_24_24_24_24",
+        "architecture": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 4,
+        "parameters": 1945
+      },
+      {
+        "id": "fixed96_16_16_16_16_16_16",
+        "architecture": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "hidden_neurons": 96,
+        "hidden_layers": 6,
+        "parameters": 1457
+      }
+    ],
+    "control": "Only architecture varies; fully connected affine layers with bias, 4 inputs, 1 output, fixed 300 AdamW epochs. No architecture-based adaptive stop; all eight new shapes run. Compare train/CV MSE, RMSE, fold SD and fit duration. Equal neurons do not imply equal parameter counts or compute.",
+    "added_candidates": 8,
+    "added_fits": 80
+  },
+  "approval": {
+    "date": "2026-11-26",
+    "prompt": "round2  kodlarını yaz ve ver deneyim"
+  }
+}

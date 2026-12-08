@@ -1,0 +1,535 @@
+original_sha	author_date	committer_date	subject	scope
+87b7e11571328601c31ad0a91a2d61d671927947	2026-11-18T12:05:14+03:00	2026-11-18T12:05:14+03:00	[mixed-scope commit: subject omitted]	mixed
+203e2acc17dd0966fc21156dc0abb972e48367a7	2026-11-18T12:18:37+03:00	2026-11-18T12:18:37+03:00	Record approved QSAR and CCPP datasets; scaffold structural data audit	exam-only
+489bc9fd1ae438ca47f83d5c586870af1a584f10	2026-11-18T12:52:12+03:00	2026-11-18T12:52:12+03:00	Record executed QSAR and CCPP structural audit, source checks and test evidence	exam-only
+856f621739a50dc8992f67c09fdcaee96c05cafe	2026-11-18T14:04:47+03:00	2026-11-18T14:04:47+03:00	[mixed-scope commit: subject omitted]	mixed
+79517e781f07c38c86b03ec9ad6ee5c7c37ec05e	2026-11-18T14:07:21+03:00	2026-11-18T14:07:21+03:00	Record local audit pass and scoped automatic run evidence publication policy	exam-only
+59917dceef00f2cb60fb9ecda975f30c3893f3e7	2026-11-18T14:16:17+03:00	2026-11-18T14:16:17+03:00	Implement approved duplicate and RH exclusions; document training-only resampling	exam-only
+b01144a202226403f1da1f8b303d9d67b36e0b96	2026-11-19T15:47:52+03:00	2026-11-19T15:47:52+03:00	[mixed-scope commit: subject omitted]	mixed
+556a8c9f25ded947f1113e90f09a2e3e342068d9	2026-11-19T15:47:54+03:00	2026-11-19T15:47:54+03:00	Record local data treatment results	exam-only
+eaf60d36ec0b9dd51deef736271a57dd35fc47e9	2026-11-19T15:50:44+03:00	2026-11-19T15:50:44+03:00	Verify local treatment evidence and record approved 70/15/15 split and 10-fold CV	exam-only
+bbf78d8e4312225021da1ee7e9910df79748a476	2026-11-19T16:03:56+03:00	2026-11-19T16:03:56+03:00	Record seed 42 and implement fixed stratified classification and random regression partitions	exam-only
+8c0a37df93f2ddcb645516f44d6c72430506e04e	2026-11-19T16:05:17+03:00	2026-11-19T16:05:17+03:00	Record local dataset split execution	exam-only
+8ed64f115bcec9ba03f80ed93ed62b77941bf3f3	2026-11-19T16:09:27+03:00	2026-11-19T16:09:27+03:00	Verify local split execution and advance to preprocessing decision	exam-only
+9c3d884767915a44965c3edc7f8064200bd1e4fd	2026-11-19T17:49:15+03:00	2026-11-19T17:49:15+03:00	Record scaling and sampling experiment layers and add versioned fit budget	exam-only
+2e667d73502c35fc1c6a3f5d22987ad219330f03	2026-11-19T17:53:28+03:00	2026-11-19T17:53:28+03:00	Restrict unscaled controls to selected finalists and revise fit budget	exam-only
+22c06034142795f5e19bde48472482a5fdc143c4	2026-11-19T18:15:53+03:00	2026-11-19T18:15:53+03:00	Limit sampling comparisons to exam requirements and revise fit budget	exam-only
+5fb1930674ca304838744c40b6cb86d1816a3efd	2026-11-19T18:19:52+03:00	2026-11-19T18:19:52+03:00	Record regression leakage experiment preference and holdout fit budget	exam-only
+f7d4968077f85c85291eda3a648e8786b1137056	2026-11-20T14:16:21+03:00	2026-11-20T14:16:21+03:00	Record GaussianNB and MLP selections and verified training-only assumption diagnostics	exam-only
+8adfa2d7c13943f9dfb0021d2003f240e163768e	2026-11-20T14:26:43+03:00	2026-11-20T14:26:43+03:00	Record full grid search and preserve source inventory for two notebooks	exam-only
+922ee285b1cb5ebbd11689ccefb41beaa0ce0692	2026-11-20T16:12:23+03:00	2026-11-20T16:12:23+03:00	Record hybrid scikit-learn and PyTorch framework design	exam-only
+f988987a8e099224d47d01692d6915c61520d5d8	2026-11-20T16:22:53+03:00	2026-11-20T16:22:53+03:00	Record approved Batch 1 grids and Optuna exhaustive search	exam-only
+a6785dae0ef847c2ed5967360913da07433e1bf5	2026-11-20T16:27:52+03:00	2026-11-20T16:27:52+03:00	Record approved Batch 2 tree grids and revise fit budget	exam-only
+32af96572b1c4d930a707238b6a1a670a457b2a0	2026-11-20T16:32:47+03:00	2026-11-20T16:32:47+03:00	Record approved Batch 3 regression grids and revise fit budget	exam-only
+c4d8e299edba7a4893abe658ae8370242845b7fe	2026-11-20T16:38:28+03:00	2026-11-20T16:38:28+03:00	Record approved PyTorch MLP grid and complete model search-space design	exam-only
+8d8b5c26fb536f657e6e08c0712973b30686c806	2026-11-20T16:42:48+03:00	2026-11-20T16:42:48+03:00	Record approved G1.08 evaluation objectives and metric conventions	exam-only
+627b4d84889246abb2910f139cf45492fdc9c71f	2026-11-22T21:32:27+03:00	2026-11-22T21:32:27+03:00	Record full factorial robustness scenarios and relative score design	exam-only
+e7ded2b45dc11eaf38d42bdea02dfc628a479964	2026-11-22T21:33:00+03:00	2026-11-22T21:33:00+03:00	Fix robustness manifest verifier CSV newline	exam-only
+ac32584f15a5ca2723f440cd4351ae6f0285f01d	2026-11-23T12:20:53+03:00	2026-11-23T12:20:53+03:00	Approve relative robustness score and open statistical comparison design	exam-only
+7250751d8a639ca88eb531c034247236e92770af	2026-11-23T12:27:07+03:00	2026-11-23T12:27:07+03:00	Approve G1.10 all-pairs bootstrap and weighted selection; propose final experiment gates	exam-only
+0a9152d56f6049bc83aa359a89b4d51e6b3c4f0a	2026-11-23T12:36:25+03:00	2026-11-23T12:36:25+03:00	Approve G1.11 final experiment controls, CPU-only budget cap, and readiness gates	exam-only
+b426912a2b57912f6de72a5a289188924cbf39c7	2026-11-23T12:40:16+03:00	2026-11-23T12:40:16+03:00	Propose G1.12 rank scoring rubric and sensitivity choices	exam-only
+69e855eb1c464839576c9e5c788184e54570411b	2026-11-23T12:45:09+03:00	2026-11-23T12:45:09+03:00	Approve G1.12 scoring rubric and prepare G1.13 experiment controls	exam-only
+0650c9c8fde1781213902ef56bf08393f4885648	2026-11-23T12:52:12+03:00	2026-11-23T12:52:12+03:00	Approve G1.13 controlled experiments and propose G1.14 technical readiness	exam-only
+6e83690ab1b765d21144f458bd27f48943e74fcd	2026-11-23T13:00:28+03:00	2026-11-23T13:00:28+03:00	Approve G1.14 synthetic-first controls and document implementation boundary	exam-only
+bf543165dafd1728021df84d557894fe00c10af6	2026-11-23T13:01:22+03:00	2026-11-23T13:01:22+03:00	Implement config-only G1.14 preflight and atomic fit ledger	exam-only
+8f4693f641d51aedd7f6f92785db9f3ee330eeeb	2026-11-23T13:02:00+03:00	2026-11-23T13:02:00+03:00	Add synthetic G1.14 config and two-worker fit-ledger tests	exam-only
+c24db38131b9c79f06502cc23f999b0e68fe1f91	2026-11-23T13:03:10+03:00	2026-11-23T13:03:10+03:00	Record G1.14 verified synthetic test evidence and phase-one implementation handoff	exam-only
+89c89af5c64963a463d248ea70897cb5327c8590	2026-11-23T15:29:59+03:00	2026-11-23T15:29:59+03:00	Pause ML take-home project and consolidate G1.14 handoff and prompt audit	exam-only
+9646f2eaba2cfbb255d134afd751e4cc4164d918	2026-11-24T16:51:13+03:00	2026-11-24T16:51:13+03:00	[mixed-scope commit: subject omitted]	mixed
+3a3d8f1f95de78d91777a042eaa983d7e597f06e	2026-11-24T16:55:44+03:00	2026-11-24T16:55:44+03:00	Implement synthetic-verified CPU PyTorch MLP adapter and Optuna preflight tests	exam-only
+e1dfe6d9fab324aabcc296dfdfff4c2d8b50fb8e	2026-11-24T16:59:47+03:00	2026-11-24T16:59:47+03:00	Add guarded G2 Ubuntu synthetic preflight and scoped evidence publisher	exam-only
+6ae41466c8d1cf227bec5ad9cbc80756857be4fa	2026-11-24T17:00:13+03:00	2026-11-24T17:00:13+03:00	Correct unique timestamp interpolation in G2 evidence log path	exam-only
+a28d4b81475b140fe9eb6ed57ec7aabf25a1dbf8	2026-11-24T17:00:51+03:00	2026-11-24T17:00:51+03:00	Document and track guarded Ubuntu G2 synthetic verification workflow	exam-only
+9c8af597dfd034b091bc04933b7836a744d915b4	2026-11-24T19:23:20+03:00	2026-11-24T19:23:20+03:00	Record G2 local synthetic verification 20261124T162320Z	exam-only
+e48a068efe11b99c158a63a9c884378551c83cb4	2026-11-24T19:24:27+03:00	2026-11-24T19:24:27+03:00	Record G2 workstation environment failure and recovery gate	exam-only
+0856ec64289b265b25fd8e618bc1195cab7cfb46	2026-11-24T19:24:35+03:00	2026-11-24T19:24:35+03:00	Log G2 handoff and CPU dependency recovery assistance	exam-only
+0fa510ddadd535352e3ee85cf4eb5766df589251	2026-11-24T19:31:55+03:00	2026-11-24T19:31:55+03:00	Log missing pip diagnosis and existing virtualenv recovery	exam-only
+972c84086a45f014342da20e031c3abc5ce79ca7	2026-11-24T19:32:41+03:00	2026-11-24T19:32:41+03:00	Record G2 local synthetic verification 20261124T163233Z	exam-only
+429329604e74091d596faf2434cd84266965c66a	2026-11-24T22:27:53+03:00	2026-11-24T22:27:53+03:00	Enforce two active fit reservations and fail-closed interruption review	exam-only
+0ae49e6e61c9f7ad3c430abf9759c9c935848eb0	2026-11-24T22:28:07+03:00	2026-11-24T22:28:07+03:00	Add spawned-worker collision and interrupted ledger write tests	exam-only
+3ce70bfb43acc12be621439b93c569e6f654f189	2026-11-24T22:28:17+03:00	2026-11-24T22:28:17+03:00	Record verified 39-test G2 pass and pending process-level gate	exam-only
+848ffe68020a5074c605cf7cf15ab55e34c69023	2026-11-24T22:28:24+03:00	2026-11-24T22:28:24+03:00	Disclose verified local pass and process-ledger engineering changes	exam-only
+f38a6d6c31021b4745289ef2d419c515c8fc0e3b	2026-11-25T12:02:26+03:00	2026-11-25T12:02:26+03:00	Record G2 local synthetic verification 20261125T090220Z	exam-only
+f219bc53b42446af23ba3ba83224b02ffc4901d0	2026-11-25T12:03:07+03:00	2026-11-25T12:03:07+03:00	Record verified 44-test G2 process-ledger pass	exam-only
+63e15f925bf1b43369fa0b284ec1f5a24a9e0fc3	2026-11-25T12:03:09+03:00	2026-11-25T12:03:09+03:00	Record published process-ledger verification review	exam-only
+c012d1c8c5732af7432f5f11da76a78383f0d792	2026-11-25T12:05:16+03:00	2026-11-25T12:05:16+03:00	Implement frozen 824-candidate factory and six fold-local scalers	exam-only
+26768f57e866b2d778934f6d85dca1fc089ac06f	2026-11-25T12:05:36+03:00	2026-11-25T12:05:36+03:00	Implement training-only CV folds, metrics and immutable checked result checkpoints	exam-only
+a98ca08e44f88cb1efcba2480f67bae10b3cc966	2026-11-25T12:05:41+03:00	2026-11-25T12:05:41+03:00	Expose locked ledger status for checkpoint reconciliation	exam-only
+36c61f6985a06f0c0064787705933d74f2fc1ff4	2026-11-25T12:05:56+03:00	2026-11-25T12:05:56+03:00	Test all model APIs, both MLP optimizers, fold isolation and checkpoint replay synthetically	exam-only
+40f8e17eb6cea902f0e4b27e689c4fce5c2b6fc8	2026-11-25T12:06:16+03:00	2026-11-25T12:06:16+03:00	Prepare explicit bounded 14-fold real-data timing pilot without final-test access	exam-only
+27da49646eaa30842d6a7a1fc525955a71c3fe89	2026-11-25T12:06:32+03:00	2026-11-25T12:06:32+03:00	Require matching synthetic evidence and immutable pilot provenance before real folds	exam-only
+633122986355d8fcc7e43ad4f4b2891c39a2b488	2026-11-25T12:06:41+03:00	2026-11-25T12:06:41+03:00	Add guarded bounded real-pilot runner and scoped evidence publication	exam-only
+32d2c46731b940e744707284565fde0ebf3d6830	2026-11-25T12:06:58+03:00	2026-11-25T12:06:58+03:00	Record pilot process peak memory and accept successful warning-free test logs	exam-only
+2b7af000268ec363cea814cc1c5af974d2e438cd	2026-11-25T12:07:11+03:00	2026-11-25T12:07:11+03:00	Track CV engine, synthetic gate and bounded 14-fold pilot	exam-only
+b9f6cf0373cba800b721a19d49601fa6fa497279	2026-11-25T12:07:15+03:00	2026-11-25T12:07:15+03:00	Log CV implementation assistance and conditional pilot scope	exam-only
+394081a5b4cf872e1b90842663e778e41fac5780	2026-11-25T12:26:13+03:00	2026-11-25T12:26:13+03:00	Record G2 local synthetic verification 20261125T092606Z	exam-only
+48e7f3cd5762fb9c5db7e600db1cbddab02f7859	2026-11-25T12:28:44+03:00	2026-11-25T12:28:44+03:00	Publish completed 14-fit CV pilot evidence	exam-only
+020db9a1eeaffae60ec9dc529a257cd3d475f8c7	2026-11-25T12:29:21+03:00	2026-11-25T12:29:21+03:00	Prevent trailing whitespace in real pilot progress logs	exam-only
+d7188ebeeb374545ecfedde3c85e90e3461b6593	2026-11-25T12:29:37+03:00	2026-11-25T12:29:37+03:00	Record verified real pilot and timing estimate	exam-only
+789f4a6acbb0308f58bfb8b8effa066ca625b0c8	2026-11-25T12:29:39+03:00	2026-11-25T12:29:39+03:00	Reconcile actual pilot fits and remaining budget	exam-only
+d0bfa805428fe78c236b3312a445c8ac98fc1d78	2026-11-25T12:29:42+03:00	2026-11-25T12:29:42+03:00	Log pilot evidence recovery and progress formatting fix	exam-only
+a67bebc4acf162d0ae6398c9cf2885f25911793b	2026-11-25T12:33:04+03:00	2026-11-25T12:33:04+03:00	Implement exhaustive Optuna controller with bounded process folds and checkpoint reconciliation	exam-only
+903bff743b975388d6c110c3cf0a54ede154aa27	2026-11-25T12:33:35+03:00	2026-11-25T12:33:35+03:00	Add approved main-grid entrypoint with pilot provenance gate and cooperative pause	exam-only
+bacb70cb0fbe2bc16afeba08a9c55f6c19d983ab	2026-11-25T12:33:46+03:00	2026-11-25T12:33:46+03:00	Add six synthetic controller tests for exact pilot keys, corruption, two processes and resume	exam-only
+9d85e2b395c11cd43491278a2d18ebb3720ddcd4	2026-11-25T12:34:10+03:00	2026-11-25T12:34:10+03:00	Add guarded grid launch with live scratch log and scoped clean evidence publication	exam-only
+35f0dafed9c38ade48da585d9f5060f12133fbdd	2026-11-25T12:34:45+03:00	2026-11-25T12:34:45+03:00	Exercise cooperative mid-grid pause followed by exact checkpoint resume	exam-only
+881611158277caf3537e6652208ee414ba43b2cf	2026-11-25T12:35:05+03:00	2026-11-25T12:35:05+03:00	Document main-grid authorization, safe pause and checkpoint recovery	exam-only
+b83fdaa17bdd0abe17e6f4da529f22493123196f	2026-11-25T12:35:19+03:00	2026-11-25T12:35:19+03:00	Mark main-grid controller ready for local synthetic and explicit launch gate	exam-only
+9c02118937ddda3143086fb04c849ae4516dd88f	2026-11-25T12:35:23+03:00	2026-11-25T12:35:23+03:00	Disclose Optuna controller coding and bounded main-grid launch procedure	exam-only
+e3de00d5d330ae77c086367cd7714d4be82575b5	2026-11-25T12:37:12+03:00	2026-11-25T12:37:12+03:00	Record G2 local synthetic verification 20261125T093701Z	exam-only
+ee35be35862d9a327922a7ff031e1bdcaf6d7780	2026-11-25T22:32:12+03:00	2026-11-25T22:32:12+03:00	Record main-grid CV evidence 20261125T093720Z	exam-only
+76e5b7071f9ecb94e7bd2f32070cbebd44903b6f	2026-11-26T12:17:53+03:00	2026-11-26T12:17:53+03:00	Verify complete 8240-fit main CV grid from published evidence	exam-only
+2402fc1eaf90f1aa01b8e794b6c0b0da222e1a6f	2026-11-26T12:17:55+03:00	2026-11-26T12:17:55+03:00	Reconcile completed main-grid fit budget	exam-only
+dc66b21d424c79ff6e45fb71f0b3a392dd73854e	2026-11-26T12:17:58+03:00	2026-11-26T12:17:58+03:00	Log verification of completed grid and artifact limitations	exam-only
+ceda7094696308d25ae4a0c762a9f0e55cac03d8	2026-11-26T12:33:35+03:00	2026-11-26T12:33:35+03:00	Archive numerical train-CV diagnostics for all 824 candidates	exam-only
+ff59c9215c39b1d1bcfec3bfe2054ad43f6e5861	2026-11-26T12:33:37+03:00	2026-11-26T12:33:37+03:00	Preserve 13 provisional family candidates under approved CV selection rule	exam-only
+95c32819dc7ffa3a004b855e3297f5c3f54b4f32	2026-11-26T12:33:47+03:00	2026-11-26T12:33:47+03:00	Disclose numerical family ranking and train-CV gap diagnostics	exam-only
+34140ace5a71b2610e68c4dfca9cc3dd038bbe1b	2026-11-26T12:44:57+03:00	2026-11-26T12:44:57+03:00	Propose 45 bounded family-specific CV refinements without baseline duplicates	exam-only
+b6e8459ac7f9d14fdf4e6443e77c2dfa02dfb116	2026-11-26T12:44:59+03:00	2026-11-26T12:44:59+03:00	Record conditional refinement budget while preserving frozen preflight baseline	exam-only
+5fc48c4aeea027d0907b4c01aa94009b89e3616e	2026-11-26T12:45:11+03:00	2026-11-26T12:45:11+03:00	Record proposed 450-fit refinement budget	exam-only
+fbc3eb08c71d6b86dd1a071b667568eb0c770781	2026-11-26T12:45:13+03:00	2026-11-26T12:45:13+03:00	Record baseline-v1 refinement proposal and pending gate	exam-only
+284e49b5131b47e11a6d781004c57abe82567c25	2026-11-26T12:45:16+03:00	2026-11-26T12:45:16+03:00	Disclose requested refinement proposal and diagnostic extraction	exam-only
+54d218787d339b595412c4cd8d65665d6d0c66c9	2026-11-26T12:50:39+03:00	2026-11-26T12:50:39+03:00	Implement fold-local refinement feature transforms and exact candidate recipes	exam-only
+ecdf4d103c0e2c4e8c564bbbb93cbe58d3256cec	2026-11-26T12:51:00+03:00	2026-11-26T12:51:00+03:00	Add isolated refinement evaluator using verified fold identity and checkpoint protocol	exam-only
+66cebdeaa2c46be6c791aece154d5ec9051d9097	2026-11-26T12:51:03+03:00	2026-11-26T12:51:03+03:00	Allow isolated evaluator and summary namespace in shared verified Optuna controller	exam-only
+da5278da219685cf90a18d5b1b6200122d159b56	2026-11-26T12:51:14+03:00	2026-11-26T12:51:14+03:00	Record explicit student approval of exact 450-fit refinement scope	exam-only
+c17fbdc89e1013b47d4b6a6eb0b83458f00f4879	2026-11-26T12:51:32+03:00	2026-11-26T12:51:32+03:00	Run approved refinement using original ledger and baseline provenance	exam-only
+407cf88410ba34f51bc57d4dece19f2d1dcecc5a	2026-11-26T12:51:49+03:00	2026-11-26T12:51:49+03:00	Test all 45 synthetic recipes, fold-local transforms, replay and parallel isolation	exam-only
+85d2c14b939256519ca01d0760e739b39ef21ff8	2026-11-26T12:51:58+03:00	2026-11-26T12:51:58+03:00	Add guarded refinement launch and automatic scoped evidence publication	exam-only
+14ab5ebbdeed6b9880a12d6db094d38eda25b184	2026-11-26T12:52:00+03:00	2026-11-26T12:52:00+03:00	Approve refinement budget without altering frozen baseline preflight	exam-only
+21d3daec4d4129e2a63e283299a3f30fe30722f0	2026-11-26T12:52:14+03:00	2026-11-26T12:52:14+03:00	Record approved refinement runner and pending local verification	exam-only
+2b8e60906888866ff258f999e237f530310b4b38	2026-11-26T12:52:16+03:00	2026-11-26T12:52:16+03:00	Record approved 8848-fit revised projection	exam-only
+b3213f8c8dcc31782a772ed4c1760a82083247e0	2026-11-26T12:52:19+03:00	2026-11-26T12:52:19+03:00	Disclose refinement implementation assistance	exam-only
+4c7a3cba0de8ad72128fa474db554ffa0771e66d	2026-11-26T12:56:00+03:00	2026-11-26T12:56:00+03:00	Record G2 local synthetic verification 20261126T095544Z	exam-only
+a6476457c4306a3b7cd16d2fbe5ad7f7201b00cf	2026-11-26T12:58:25+03:00	2026-11-26T12:58:25+03:00	Record refinement round 1 CV evidence 20261126T095603Z	exam-only
+7c3ed5133d30de6c1b66ece7de638b9b9dfa658f	2026-11-26T13:00:31+03:00	2026-11-26T13:00:31+03:00	Archive verified 45-candidate refinement metrics and provisional family comparisons	exam-only
+d53f751cee10a21b17e8654fa358b8165a65dda0	2026-11-26T13:00:45+03:00	2026-11-26T13:00:45+03:00	Record verified 8690-fit completion and numerical comparison	exam-only
+01337cbf1a6c57d5cfd6b460fedc78df77ba44ef	2026-11-26T13:00:47+03:00	2026-11-26T13:00:47+03:00	Reconcile completed refinement fit budget	exam-only
+bb2e6c0363f958daeb5b97b01047ea3e433dd359	2026-11-26T13:00:50+03:00	2026-11-26T13:00:50+03:00	Log refinement evidence review and numerical extraction	exam-only
+f3cef11bb7532ef2e06ff1697f41b0aff7561e66	2026-11-26T13:05:15+03:00	2026-11-26T13:05:15+03:00	Propose 95 targeted classification and regression refinements under approved 10000 cap	exam-only
+487c6e31c38abd0743db6db0b9b61bc46a46ff07	2026-11-26T13:05:32+03:00	2026-11-26T13:05:32+03:00	Record approved active 10000 fit ceiling and conditional second refinement budget	exam-only
+fb2afc06f50a34611fb24c25244915eff910d261	2026-11-26T13:05:34+03:00	2026-11-26T13:05:34+03:00	Record ceiling change and conditional fit accounting	exam-only
+448ff8c8591912ad853167c4e068f1a79a5a2f66	2026-11-26T13:05:36+03:00	2026-11-26T13:05:36+03:00	Record proposed second refinement and migration gate	exam-only
+fcdbb072a87b8d77086fcc782f5c79bf98dd185d	2026-11-26T13:05:38+03:00	2026-11-26T13:05:38+03:00	Disclose second refinement design assistance	exam-only
+a28b83d93c5d05918f660bede98e6bc5492d6eec	2026-11-26T13:10:35+03:00	2026-11-26T13:10:35+03:00	Revise round 2 with sequential regularization stopping and fixed-96-neuron architecture comparisons	exam-only
+2e94a2de84b799f0da33ebf116f8127810131bbb	2026-11-26T13:10:53+03:00	2026-11-26T13:10:53+03:00	Update round 2 maximum fit forecast to 9878 with adaptive stopping	exam-only
+43f22c925ed21be3d84883ac0b4d295ec0f3cf94	2026-11-26T13:10:55+03:00	2026-11-26T13:10:55+03:00	Record revised round-2 design and engineering gates	exam-only
+5688ab15f18ce88e9627349a5dfa88547077e807	2026-11-26T13:10:57+03:00	2026-11-26T13:10:57+03:00	Record 1030-fit upper bound and stopping semantics	exam-only
+fbf5252afdd34939b85a8fba31d2e1a6a1dcbf42	2026-11-26T13:11:00+03:00	2026-11-26T13:11:00+03:00	Disclose student-directed rule and architecture planning	exam-only
+773518a60615070b4157c7326879fa151215d9a4	2026-11-26T13:14:07+03:00	2026-11-26T13:14:07+03:00	Support explicitly uncapped fit ledger with atomic checked migration	exam-only
+9c0da8e72f30d444d8a22a18fef98b640ad6b7da	2026-11-26T13:14:09+03:00	2026-11-26T13:14:09+03:00	Allow shared controller to use uncapped ledger while preserving legacy runners	exam-only
+02889dba93722129ed98d66af2a75a2c65a5009f	2026-11-26T13:14:11+03:00	2026-11-26T13:14:11+03:00	Test uncapped migration, history preservation and existing safety gates	exam-only
+a3967df074c442cdedaeb646cdeddd2155ce2747	2026-11-26T13:14:32+03:00	2026-11-26T13:14:32+03:00	Remove cumulative fit ceiling from development contract	exam-only
+345080ec529576a6f0db1c39b7bcbbaf27d9c220	2026-11-26T13:14:34+03:00	2026-11-26T13:14:34+03:00	Set active fit ceiling to null	exam-only
+e51c1f4c62f6b5b77e198c3ff3c09f64b507a202	2026-11-26T13:14:37+03:00	2026-11-26T13:14:37+03:00	Remove cumulative ceiling from round 2 proposal	exam-only
+1cf8696246927bf7f2830aa0a5bfbfcb3fbfcd8d	2026-11-26T13:14:39+03:00	2026-11-26T13:14:39+03:00	Record uncapped ledger implementation and pending migration	exam-only
+0070adcaccb23b4a9f5e0532c99ef8cd3e7116ee	2026-11-26T13:14:41+03:00	2026-11-26T13:14:41+03:00	Record fit accounting without ceiling	exam-only
+4a8bcd55ec11b3a53b55d1b366e781ca20b55d46	2026-11-26T13:14:44+03:00	2026-11-26T13:14:44+03:00	Disclose uncapped ledger and policy change	exam-only
+78b2fa0a4967473698a78505436e042f3a0db2d5	2026-11-26T13:16:09+03:00	2026-11-26T13:16:09+03:00	Record explicit authorization for round 2 experiment recipes	exam-only
+55c4563c58eec6bf0e1648b544268300d7ced208	2026-11-26T13:16:10+03:00	2026-11-26T13:16:10+03:00	Implement round 2 recipe validation, MLP decay and architecture controls	exam-only
+3b8f0f69196a546b3c18c3ab4446ce5218f459af	2026-11-26T13:16:25+03:00	2026-11-26T13:16:25+03:00	Add isolated round-2 fold evaluator with actual MLP size and loss diagnostics	exam-only
+cbbcf2690697ae514f3c755d2c4f78ae3cdc4e9d	2026-11-26T13:16:46+03:00	2026-11-26T13:16:46+03:00	Implement deterministic ordered pruning paths and replayable two-worker round 2 controller	exam-only
+f62876625bbc6024e2d587d626f2335020aafa0b	2026-11-26T13:17:07+03:00	2026-11-26T13:17:07+03:00	Add guarded round 2 launcher and atomic reconciliation of 8690 prior fits	exam-only
+71925b8072289da6f0f561f75cfea7872650c5fa	2026-11-26T13:17:27+03:00	2026-11-26T13:17:27+03:00	Test round 2 recipe execution, loss controls, ordered stop and uncapped resume	exam-only
+6b927d7d94f587e3ab5327bfbb498dd8ee4a5dbf	2026-11-26T13:17:39+03:00	2026-11-26T13:17:39+03:00	Add guarded round 2 shell launch and scoped evidence publication	exam-only
+6bd1601a7776d1cc0a775ab0ad551bcb7e009750	2026-11-26T13:17:41+03:00	2026-11-26T13:17:41+03:00	Require all 92 synthetic cases before round 2 launch	exam-only
+2f766e43fd871e93e6cb7c597c47cda427070e72	2026-11-26T13:18:00+03:00	2026-11-26T13:18:00+03:00	Record approved round 2 scope and uncapped accounting	exam-only
+a7129d3e50d88557f04e855cc02f8b3046d37e80	2026-11-26T13:18:04+03:00	2026-11-26T13:18:04+03:00	Record round 2 implementation and pending local gate	exam-only
+4871c5bbd927d939662c9eeb87f1cc9999fa00d2	2026-11-26T13:18:06+03:00	2026-11-26T13:18:06+03:00	Record approved round 2 fit accounting	exam-only
+64bf4604ac85cd31a39942a407e85d6ff64d2f95	2026-11-26T13:18:08+03:00	2026-11-26T13:18:08+03:00	Disclose round 2 implementation assistance	exam-only
+05f391b64a7406ec5b533006f317086f13d0a709	2026-11-26T13:18:24+03:00	2026-11-26T13:18:24+03:00	Document uncapped round 2 launch, pause and provenance checks	exam-only
+8d292b08db91237f973c1149644513ccbfd92f8f	2026-11-26T13:19:29+03:00	2026-11-26T13:19:29+03:00	Record G2 local synthetic verification 20261126T101904Z	exam-only
+3a2596810dbaf219e33c4320642988c7528abb2c	2026-11-26T16:30:38+03:00	2026-11-26T16:30:38+03:00	Record recovered round 2 CV evidence	exam-only
+5b24857427708f61910f883dfdf2c39d0416a325	2026-11-26T16:32:15+03:00	2026-11-26T16:32:15+03:00	Archive verified round 2 results, ordered path endpoints and descriptive CV comparisons	exam-only
+79d2e69705300844ed1856858500c5ad16276ae8	2026-11-26T16:32:38+03:00	2026-11-26T16:32:38+03:00	Reconcile verified round 2 completion and uncapped ledger	exam-only
+cc1c298b231434dca301a99b7b1e90d8befa8a20	2026-11-26T16:32:40+03:00	2026-11-26T16:32:40+03:00	Record verified round 2 results and next decision gate	exam-only
+5a0ae925ff6098009a236c39e390ed4d167a438b	2026-11-26T16:32:42+03:00	2026-11-26T16:32:42+03:00	Reconcile 9540 completed uncapped fits	exam-only
+fdf10865384c0efc1515a7b638dd5171d6b8f4f1	2026-11-26T16:32:46+03:00	2026-11-26T16:32:46+03:00	Disclose round 2 numerical evidence review	exam-only
+dfb5fca43e195c659b4e091fedd8efeab6a3c53a	2026-11-26T17:01:57+03:00	2026-11-26T17:01:57+03:00	Record student-directed non-MLP candidate selection under existing CV metrics	exam-only
+e6614cf73eb8e24f92b5c2472afc8d3dccc89036	2026-11-26T17:02:00+03:00	2026-11-26T17:02:00+03:00	Propose leakage-safe inner early stopping and full outer refit for 29 AdamW recipes	exam-only
+447b79d3bf5cbc811badf1d051eab4c679e8232b	2026-11-26T17:02:17+03:00	2026-11-26T17:02:17+03:00	Record proposed early stopping fit accounting without a cumulative ceiling	exam-only
+133dcea76cba4114418f2bf82d5dce0f8fd6859d	2026-11-26T17:02:19+03:00	2026-11-26T17:02:19+03:00	Record provisional non-MLP selection and MLP epoch study proposal	exam-only
+0550dfd0078975db8f3fb21b7fa529f8207944bd	2026-11-26T17:02:22+03:00	2026-11-26T17:02:22+03:00	Record 580-fit early stopping estimate	exam-only
+f08a5a448e4dc27f368410885a6f279f8fa8c5b5	2026-11-26T17:02:25+03:00	2026-11-26T17:02:25+03:00	Disclose numerical selection and early stopping design	exam-only
+66ba405208dc8e88b25d1c2605bff99bf0e9fcc7	2026-11-26T17:05:13+03:00	2026-11-26T17:05:13+03:00	Approve 29-recipe early stopping experiment with separate full-fold refits	exam-only
+371bd89c187a05a0fbb1b0a1fbe01e2acf7b5fcd	2026-11-26T17:05:49+03:00	2026-11-26T17:05:49+03:00	Implement nested epoch monitor, restored best weights and separately counted full-fold refit	exam-only
+17d0f2744449281cfe7a5555cb7429e4c1339ee1	2026-11-26T17:06:13+03:00	2026-11-26T17:06:13+03:00	Implement paired monitor/refit execution, immutable inference artifact audit and aligned loss summaries	exam-only
+6d55de2ab68ebd280d074e1a0f271a9eac9c5564	2026-11-26T17:06:36+03:00	2026-11-26T17:06:36+03:00	Add authorized epoch study launcher with exact historical reconciliation and model artifact audit	exam-only
+369aa343772629e8db5531a24b9293ccf0cb79ad	2026-11-26T17:06:55+03:00	2026-11-26T17:06:55+03:00	Test early stopping patience, inner split, persisted prediction replay, tamper rejection and parallel resume	exam-only
+cf15c9f895eb243862c0fb3de23f984a952f34e5	2026-11-26T17:07:09+03:00	2026-11-26T17:07:09+03:00	Add guarded epoch-study runner permitting unrelated course fast-forwards at publication	exam-only
+2559640537afa61753f0b6876689db8901797f50	2026-11-26T17:07:28+03:00	2026-11-26T17:07:28+03:00	Record approved 580-fit MLP epoch experiment	exam-only
+9300d3e20b136f0a5710db99371b2678d2a420b6	2026-11-26T17:07:31+03:00	2026-11-26T17:07:31+03:00	Record authorized epoch study implementation and next package phase	exam-only
+fc8bf40e6eda7bb1cc77b02e09049a37fd06fe93	2026-11-26T17:07:34+03:00	2026-11-26T17:07:34+03:00	Update approved epoch-study fit accounting	exam-only
+e4adfa2a788924d8007c4c93429397a8dee2aa8c	2026-11-26T17:07:37+03:00	2026-11-26T17:07:37+03:00	Disclose MLP early stopping implementation assistance	exam-only
+b46309630c154a8c735d1436065b786bf64108e5	2026-11-26T17:07:52+03:00	2026-11-26T17:07:52+03:00	Plan question-specific evidence packages after MLP study without scientific answers	exam-only
+08003ce20c07ba45500ce05b37024537a12446b8	2026-11-26T17:13:23+03:00	2026-11-26T17:13:23+03:00	Record G2 local synthetic verification 20261126T141252Z	exam-only
+fc91df0056dc229d5406e421ce4824652795cbf8	2026-11-26T18:44:34+03:00	2026-11-26T18:44:34+03:00	Record MLP epoch study CV evidence 20261126T141326Z	exam-only
+76922d41ce5591528e04b1ef07968130035f91db	2026-11-26T19:49:59+03:00	2026-11-26T19:49:59+03:00	Archive verified nested MLP epoch study results and matched fixed-epoch comparisons	exam-only
+55de377df0de14ae98bbebad4dec7626df0514bb	2026-11-26T19:50:16+03:00	2026-11-26T19:50:16+03:00	Reconcile verified 10120 completed fits after MLP epoch study	exam-only
+b3f4a2d17e3a93f05c7b5ce984218dd774a590e2	2026-11-26T19:50:19+03:00	2026-11-26T19:50:19+03:00	Record verified MLP study and pending student selection	exam-only
+0d173e5e4e12e91266f17e4610c509a6050bf9ba	2026-11-26T19:50:21+03:00	2026-11-26T19:50:21+03:00	Reconcile epoch study fit accounting	exam-only
+d3d6d4a45cf5e5ef8d1aa71eab4a05aff4e628e0	2026-11-26T19:50:23+03:00	2026-11-26T19:50:23+03:00	Disclose epoch study numerical review	exam-only
+aa90b37081258950a226efb6fddb64819913fd9a	2026-11-26T20:05:41+03:00	2026-11-26T20:05:41+03:00	Build all 29 MLP loss diagnostics from checked fold histories and full CV evidence	exam-only
+ac3087701e336ad232890b956d3337c8f62fa8b6	2026-11-26T20:06:07+03:00	2026-11-26T20:06:07+03:00	Keep plotting compatible with older Matplotlib and Unix CSV line endings	exam-only
+f531d21c3b987aa6c78251d18a4e375577288d4c	2026-11-26T20:06:09+03:00	2026-11-26T20:06:09+03:00	Render and safely publish only diagnostic PNGs and manifest from local evidence	exam-only
+c63e444003cdc0a4478da6cf4acd753cabb37bae	2026-11-26T20:06:23+03:00	2026-11-26T20:06:23+03:00	Disclose read-only diagnostic figure generation and publishing workflow	exam-only
+1c0575d15dd3e15c74f894f48b9394ade739b9ca	2026-11-26T20:06:26+03:00	2026-11-26T20:06:26+03:00	Record diagnostic figure builder and pending local publication	exam-only
+9f3c75511d2376a6a9c1857bcffa083f795d08bf	2026-11-26T20:14:20+03:00	2026-11-26T20:14:20+03:00	Publish verified MLP loss and model diagnostic PNGs	exam-only
+6de3bf9c23a7d3af499a684d9af990e1e27333fb	2026-11-26T20:35:09+03:00	2026-11-26T20:35:09+03:00	Propose slide-grounded one-factor MLP regularization and split sensitivity study	exam-only
+a9ed546b27de3dc1a6604767dbdcf3034dd18c09	2026-11-26T20:35:12+03:00	2026-11-26T20:35:12+03:00	Record proposed sensitivity fit accounting without changing approved scope	exam-only
+5e49d7fe184b53c89d04f78e5be609aa7cba3701	2026-11-26T20:35:15+03:00	2026-11-26T20:35:15+03:00	Record student requested sensitivity design and verified figure publication	exam-only
+d8a0e8030fd9491bb67e08f26b6f1804c78515de	2026-11-26T20:35:17+03:00	2026-11-26T20:35:17+03:00	Disclose slide-based sensitivity protocol design	exam-only
+2ce90e53a80a5fccd5dcc061131f1406f7ffcec7	2026-11-26T20:35:19+03:00	2026-11-26T20:35:19+03:00	Account for proposed sensitivity without committing new fits	exam-only
+03ee7f2af529041e94e4b18aa4b6ead2808de6eb	2026-11-26T20:40:10+03:00	2026-11-26T20:40:10+03:00	Approve bounded 560-fit MLP sensitivity study	exam-only
+23ecfe963300740c439dcca66b3d13f4bc560873	2026-11-26T20:40:35+03:00	2026-11-26T20:40:35+03:00	Implement explicit L2, dropout, decay, nested data fractions and split-seed sensitivity fits	exam-only
+abf9e48abe643efc97dea4872f61cf0ad7a8c871	2026-11-26T20:40:48+03:00	2026-11-26T20:40:48+03:00	Schedule sensitivity fits with isolated checkpoints and diagnostic-only split/data variants	exam-only
+1b0fc8a3f7ffe9f336314a6d684d0f44f319d878	2026-11-26T20:41:03+03:00	2026-11-26T20:41:03+03:00	Audit train-only fold distributions, duplicate predictors, near distances and historical scaler provenance	exam-only
+e445c6a084a5c18c962cb4c707c2c0265742e3ea	2026-11-26T20:41:26+03:00	2026-11-26T20:41:26+03:00	Add guarded sensitivity runner with full 10120-fit historical audit and paired comparisons	exam-only
+389726e074a755eebbd887b8a7c95600d05ffe60	2026-11-26T20:41:37+03:00	2026-11-26T20:41:37+03:00	Retain every declared capacity reference in sensitivity comparisons	exam-only
+12ca65fe50991ea917168b915154150b6448b852	2026-11-26T20:41:44+03:00	2026-11-26T20:41:44+03:00	Publish scoped sensitivity run evidence with existing safe sync protocol	exam-only
+70aec169e53ba4be2c5cb5e8960148d2cb91e1be	2026-11-26T20:42:03+03:00	2026-11-26T20:42:03+03:00	Add six synthetic checks for one-factor scope, split order, penalty, dropout and checkpoint resume	exam-only
+99699e502ccac1d3142708ceb9831dd82816b64c	2026-11-26T20:42:27+03:00	2026-11-26T20:42:27+03:00	Account for approved 560 sensitivity fits without altering historical forecast	exam-only
+c1121ab1228a5a5a3e0f58916a23eb5974e5f30b	2026-11-26T20:42:29+03:00	2026-11-26T20:42:29+03:00	Record approved sensitivity implementation and local gate	exam-only
+52b3918794d96e2ddc0cc0cb68d271a856075d5c	2026-11-26T20:42:32+03:00	2026-11-26T20:42:32+03:00	Update authorized sensitivity accounting	exam-only
+7508413fd48a5ab6be08f7c23a7cba6022afb4a8	2026-11-26T20:42:34+03:00	2026-11-26T20:42:34+03:00	Disclose sensitivity coding and audit assistance	exam-only
+b38dfe32a02520945086ea48f9ff1112ae0ff02e	2026-11-26T20:45:47+03:00	2026-11-26T20:45:47+03:00	Record G2 local synthetic verification 20261126T174506Z	exam-only
+5bd215095ae582ab4c9e42dbb28d215aa3dccabb	2026-11-26T22:18:26+03:00	2026-11-26T22:18:26+03:00	Record MLP sensitivity study CV evidence 20261126T174915Z	exam-only
+921d7cb06937c5b5558be40888b5e2dbbb956147	2026-11-27T13:32:28+03:00	2026-11-27T13:32:28+03:00	Archive verified 560-fit sensitivity evidence, split diagnostics and descriptive comparisons	exam-only
+2b47b12c190eb06a67330d2f904cdc51fecc9db8	2026-11-27T13:32:42+03:00	2026-11-27T13:32:42+03:00	Reconcile completed 10680 fits after sensitivity study	exam-only
+8dd0f4964d0739406d9bd81aab4349ca368f12ea	2026-11-27T13:32:45+03:00	2026-11-27T13:32:45+03:00	Record verified sensitivity results and pending selection	exam-only
+932755988c5cdf7de22d152176b1adc32aa83c69	2026-11-27T13:32:48+03:00	2026-11-27T13:32:48+03:00	Reconcile sensitivity fit accounting	exam-only
+308183234252992216c591f52f1f313645406acf	2026-11-27T13:32:50+03:00	2026-11-27T13:32:50+03:00	Disclose sensitivity evidence review	exam-only
+649af3b94332eecf6f300bf68c4b0d0461251e08	2026-11-28T14:45:35+03:00	2026-11-28T14:45:35+03:00	Enforce repository-first handoff and verified connector availability before manual fallback	exam-only
+51932f38360e6b0fb0cb40b1c03fc65465264168	2026-11-28T14:46:07+03:00	2026-11-28T14:46:07+03:00	Render all sensitivity loss histories and controlled one-factor comparisons without refitting	exam-only
+9d7cc77c00579ee16b0f8d6aa59a3fa158acfa36	2026-11-28T14:46:16+03:00	2026-11-28T14:46:16+03:00	Add guarded one-command sensitivity figure rendering and scoped publication	exam-only
+4f101a48fc2f5f2be11c716af3142eec82bc9e10	2026-11-28T14:46:29+03:00	2026-11-28T14:46:29+03:00	Record sensitivity figure implementation and repository-first correction	exam-only
+1e0bc36688f2cb2c088c8aa090e4bbc1c4f68746	2026-11-28T14:46:32+03:00	2026-11-28T14:46:32+03:00	Disclose sensitivity figure coding and repository workflow correction	exam-only
+3e52550e1360cf1a129cef3668281411e99c4f02	2026-11-28T14:52:25+03:00	2026-11-28T14:52:25+03:00	Publish verified MLP sensitivity loss and comparison PNGs	exam-only
+4ecbe231ed20608e4f917e08ef8da9d7b9d17e14	2026-11-28T14:53:50+03:00	2026-11-28T14:53:50+03:00	Record verified sensitivity figure publication	exam-only
+97d4bfbf93ea59962d18c15dde3eda70de95b010	2026-11-28T14:53:53+03:00	2026-11-28T14:53:53+03:00	Disclose verification of published sensitivity figures	exam-only
+7164ea04a5422434a0ae47bb9863c81993eb004d	2026-11-28T14:59:20+03:00	2026-11-28T14:59:20+03:00	Record midterm loss scale debugging and CV listing prompt	exam-only
+e1e2ad45f32367a26e3708e5ee55e90d5ca9058b	2026-11-28T15:07:35+03:00	2026-11-28T15:07:35+03:00	Record nine MLP candidates and propose locked holdout inference	exam-only
+bedab7e4723f6088b07f2c342d2936b0697c044f	2026-11-28T15:07:43+03:00	2026-11-28T15:07:43+03:00	Record shortlist request and holdout protocol decision	exam-only
+ae6a01bdf3ac4b0ea5655117ba82d8a29a32a538	2026-11-28T15:12:58+03:00	2026-11-28T15:12:58+03:00	Approve independent nine-recipe validation inference only	exam-only
+07a888f5f4031938a1a07cdfb9be470cb96f1e3c	2026-11-28T15:13:01+03:00	2026-11-28T15:13:01+03:00	Account for zero-fit validation inference	exam-only
+70555e2e1d5202b7aa2cf8744d3084df1d516789	2026-11-28T15:13:03+03:00	2026-11-28T15:13:03+03:00	Record zero-fit holdout accounting	exam-only
+74f951d860c04c8f01afb914e6a89b08a885a571	2026-11-28T15:13:39+03:00	2026-11-28T15:13:39+03:00	Implement immutable snapshot validation replay and aggregate evidence	exam-only
+037186fe5f968ce23ceaa9592c5a7bb14b17acf9	2026-11-28T15:13:48+03:00	2026-11-28T15:13:48+03:00	Add synthetic scale and plot validation checks	exam-only
+2c345f20112fa00ea59aac177798cfd7aa036ce2	2026-11-28T15:14:06+03:00	2026-11-28T15:14:06+03:00	Add guarded local validation runner and scoped evidence publication	exam-only
+940a55ebc57106d75b175b3184edc1b9f6832eb9	2026-11-28T15:14:20+03:00	2026-11-28T15:14:20+03:00	Match established CPU environment discovery	exam-only
+d176d75a3c4be47e41301ae01d34ad04cefef77a	2026-11-28T15:14:33+03:00	2026-11-28T15:14:33+03:00	Record approved inference implementation and pending local evidence	exam-only
+c1c70fb818df68875c185a8afec858b47976e104	2026-11-28T15:14:36+03:00	2026-11-28T15:14:36+03:00	Archive approval prompt and implementation disclosure	exam-only
+7175937d17bb9376964781bb8a9781de8e244297	2026-11-28T15:21:48+03:00	2026-11-28T15:21:48+03:00	Mandate pager-free non-interactive Bash handoff template	exam-only
+bc8aadbe9b777c87adb7b5268096d231fb82a86d	2026-11-28T15:21:51+03:00	2026-11-28T15:21:51+03:00	Disable Git pagers and capture both log pipeline exit statuses	exam-only
+2d06c8148b05f9a934dd2d841dcb4ea98cd69a6c	2026-11-28T15:22:02+03:00	2026-11-28T15:22:02+03:00	Record pager fix and missing remote evidence	exam-only
+9f7afbd0d5699a8d6608e1d44c7cf92a85579958	2026-11-28T15:22:06+03:00	2026-11-28T15:22:06+03:00	Archive pager correction prompt	exam-only
+bf96980b3bd80648619e690db1d478d014efd82f	2026-11-28T15:40:21+03:00	2026-11-28T15:40:21+03:00	Publish verified MLP validation inference evidence	exam-only
+0d9374b5577b115e621ce33e89d50deccee283ee	2026-11-28T17:40:11+03:00	2026-11-28T17:40:11+03:00	Write future validation CSVs with LF line endings	exam-only
+b44da220c64d06f9cdc33cbd9f57d73edaaf257d	2026-11-28T17:40:14+03:00	2026-11-28T17:40:14+03:00	Prevent CRLF regression in validation CSV writer	exam-only
+64a681da22e8b3012c884dba0a3a736980a89c53	2026-11-28T17:40:23+03:00	2026-11-28T17:40:23+03:00	Record verified remote validation evidence and CSV prevention	exam-only
+e48bee75f4aa44ab417c3abfa08efb7f4c8eac8a	2026-11-28T17:40:26+03:00	2026-11-28T17:40:26+03:00	Record validation recovery and verification disclosure	exam-only
+5ea9c3ea1c7813c85b8a8701aa4934460b609099	2026-11-28T17:49:13+03:00	2026-11-28T17:49:13+03:00	Propose bounded student-directed MLP tradeoff refinement	exam-only
+1829a11e9cecb027b80b45bd3a2248a32fd1fcd1	2026-11-28T17:49:24+03:00	2026-11-28T17:49:24+03:00	Account for proposed seven-recipe refinement	exam-only
+304ac737de20314ca49956e02c1b4fb3b737393d	2026-11-28T17:49:29+03:00	2026-11-28T17:49:29+03:00	Record proposed refinement fit accounting	exam-only
+791aa255971bcf0b7efdbd01ff68cd8f3eed22be	2026-11-28T17:49:33+03:00	2026-11-28T17:49:33+03:00	Archive student rationale and bounded proposal	exam-only
+f281453f554df5ba44f8499434988b2cafd0546d	2026-11-28T17:51:45+03:00	2026-11-28T17:51:45+03:00	Approve seven recipes and equal-weight ideal-distance ranking	exam-only
+fac4ffa8978dcf9a577338a8eb83982142a5869a	2026-11-28T17:51:47+03:00	2026-11-28T17:51:47+03:00	Approve incremental 140 fits without cap	exam-only
+4c1cff63594fc397bfb848c667d6e64ae3559f30	2026-11-28T17:51:50+03:00	2026-11-28T17:51:50+03:00	Record approved fit and inference accounting	exam-only
+09a5752253d04564ca86a4529ff4bc853f455043	2026-11-28T17:51:59+03:00	2026-11-28T17:51:59+03:00	Isolate refinement artifacts while retaining historical training semantics	exam-only
+af429594695a75743d4c377d884695249d629c26	2026-11-28T17:52:01+03:00	2026-11-28T17:52:01+03:00	Isolate refinement artifacts while retaining historical training semantics	exam-only
+7492ac0a09267e858044e1e36dc673d4221480aa	2026-11-28T17:52:45+03:00	2026-11-28T17:52:45+03:00	Implement bounded refinement, validation replay and equal-weight metrics	exam-only
+2c2db1d2d1d639830a8fef9a7ae993531ba46a52	2026-11-28T17:52:57+03:00	2026-11-28T17:52:57+03:00	Add pager-free refinement launcher with guarded scoped publication	exam-only
+0a825c810206d6f5100d8e9fce7d5e00d8edb71f	2026-11-28T17:53:10+03:00	2026-11-28T17:53:10+03:00	Correct launcher pause branch and verify complete source	exam-only
+bf34bf2b10c546ca5fbda978bf71d27d71a1bae8	2026-11-28T17:53:19+03:00	2026-11-28T17:53:19+03:00	Test exact refinement scope, fixed tradeoff and artifact isolation	exam-only
+43b0743c90dc3ad0c60cab6870fca4107fb3be01	2026-11-28T17:53:45+03:00	2026-11-28T17:53:45+03:00	Record approved refinement implementation and pending local gate	exam-only
+94a2caa58aff584507d6e2dde8e6589aa5c4a5b6	2026-11-28T17:53:49+03:00	2026-11-28T17:53:49+03:00	Archive approved tradeoff and implementation	exam-only
+0d13856e8fd40855b613c58f6e489265d0f98ed3	2026-11-28T18:38:54+03:00	2026-11-28T18:38:54+03:00	Record MLP tradeoff refinement 20261128T145712Z status 0	exam-only
+fb941227915ae75661a075538b15f8caa329686d	2026-11-28T18:55:49+03:00	2026-11-28T18:55:49+03:00	Verify completed refinement and reconcile fit accounting	exam-only
+5dbf58628ffd96c54e072faedd4b8bf53f8de621	2026-11-28T18:55:52+03:00	2026-11-28T18:55:52+03:00	Record verified 10820 completed fits	exam-only
+5211d29d25db3d38249ebe00d9da5668fdd3fee7	2026-11-28T18:55:56+03:00	2026-11-28T18:55:56+03:00	Record verified refinement evidence and descriptive ranking	exam-only
+6ad564561cc05d8f07a4608104a5b927fe479726	2026-11-28T18:55:59+03:00	2026-11-28T18:55:59+03:00	Archive actual results retrieval and accounting	exam-only
+5f68c11c34dd5b062aca5885fba733db7f5dbb32	2026-11-28T19:00:32+03:00	2026-11-28T19:00:32+03:00	Propose warm-start LBFGS ideal-target exploratory study	exam-only
+2b84af8702b7be2daaa3bd1f731dd2cf3aa4c0d7	2026-11-28T19:00:42+03:00	2026-11-28T19:00:42+03:00	Account for proposed twenty warm-start LBFGS fits	exam-only
+fc15bf2be02ccb2e05e36387745fffed20daf67e	2026-11-28T19:00:45+03:00	2026-11-28T19:00:45+03:00	Record proposed LBFGS fit accounting	exam-only
+877dc04c39c970f5228a25eff90389332365f6f1	2026-11-28T19:00:49+03:00	2026-11-28T19:00:49+03:00	Archive student LBFGS request and technical proposal	exam-only
+5b048d65262a947ac4229df7c1449f5abf5fc681	2026-11-28T19:05:48+03:00	2026-11-28T19:05:48+03:00	Approve 100-step warm-start benchmark with adaptive LR	exam-only
+6a7eda4146df2950f85eb26bf90f1d2a3828c107	2026-11-28T19:05:51+03:00	2026-11-28T19:05:51+03:00	Account for partial continuation benchmark without counting completed fit	exam-only
+fd57703d9dcbab584d3b107fcc0e8a89e95d2b77	2026-11-28T19:06:32+03:00	2026-11-28T19:06:32+03:00	Implement checkpointed warm-start LBFGS benchmark and adaptive LR	exam-only
+9e46460594b5e2300c1f0c9302378d1921478705	2026-11-28T19:06:54+03:00	2026-11-28T19:06:54+03:00	Add synthetic adaptive LR and exact continuation tests	exam-only
+709153d7d677400b3b5cc15b1445c6d0bac4c44f	2026-11-28T19:06:57+03:00	2026-11-28T19:06:57+03:00	Add guarded benchmark runner and scoped evidence publication	exam-only
+f69f6243d3d73fa6f05f99ce5c168a53e4b22a9a	2026-11-28T19:07:09+03:00	2026-11-28T19:07:09+03:00	Verify full saved optimizer state and use atomic stream checkpoint	exam-only
+181b3d4a98b3f1c2491d21d9be53f65bef588548	2026-11-28T19:07:25+03:00	2026-11-28T19:07:25+03:00	Record authorized partial LBFGS benchmark	exam-only
+7b2f4f966b2a3f2f0409d9b52e3af8794bba7d6a	2026-11-28T19:07:28+03:00	2026-11-28T19:07:28+03:00	Record LBFGS benchmark implementation	exam-only
+3114ef0ab8c09b78f90c638da97670ef0e3e730a	2026-11-28T19:07:32+03:00	2026-11-28T19:07:32+03:00	Archive adaptive LR and benchmark implementation	exam-only
+98a9c2583c1101d6ab6b6ef488443f6e225e43d2	2026-11-28T19:09:29+03:00	2026-11-28T19:09:29+03:00	Record MLP LBFGS benchmark 20261128T160840Z status 0	exam-only
+1b409cde8e93d879d7ef7cc7329cbd503c047970	2026-11-28T19:10:09+03:00	2026-11-28T19:10:09+03:00	Record zero-gradient benchmark without counting a completed fit	exam-only
+eac97e156fa709e8b9c32f3dda4e76ca48473b1c	2026-11-28T19:10:12+03:00	2026-11-28T19:10:12+03:00	Record actual benchmark work and zero effective updates	exam-only
+560b61d1f03c344ccdf39f1f99d596f6b6bd1c93	2026-11-28T19:10:15+03:00	2026-11-28T19:10:15+03:00	Record benchmark outcome and objective-design blocker	exam-only
+028c3a1aa564790899fd892ef81a100f4e34b062	2026-11-28T19:10:18+03:00	2026-11-28T19:10:18+03:00	Archive zero-gradient diagnosis and actual evidence	exam-only
+dcfb4ef25dda7d0b76d17a9009ec75a8881915d3	2026-11-28T19:13:26+03:00	2026-11-28T19:13:26+03:00	Record literature review and inactive objective diagnosis	exam-only
+90b8077678c61a72e2f872b9fd6cc905636cf1b5	2026-11-28T19:17:41+03:00	2026-11-28T19:17:41+03:00	Freeze approved train-only smoothmax benchmark design	exam-only
+4556dc018d7c1cec3ee62eadb31c5b28ce8b1095	2026-11-28T19:17:44+03:00	2026-11-28T19:17:44+03:00	Record revised benchmark accounting before implementation	exam-only
+efabae3c0c1d1d8d698bb2543afcae7bd6564d11	2026-11-28T19:18:11+03:00	2026-11-28T19:18:11+03:00	Implement train-only smoothmax warm start with directional gradient gate	exam-only
+7112ae8891ee5909930ebd27516eabe113a7526f	2026-11-28T19:18:25+03:00	2026-11-28T19:18:25+03:00	Test disjoint training groups, positive partials and active LBFGS update	exam-only
+77508c335800396a096ed8047465fe3396720205	2026-11-28T19:18:28+03:00	2026-11-28T19:18:28+03:00	Add guarded smoothmax benchmark launcher and evidence scope	exam-only
+459aa5e315019d82cb4085460acd3fea972184e6	2026-11-28T19:18:43+03:00	2026-11-28T19:18:43+03:00	Record revised benchmark scope and fit accounting	exam-only
+62bdd39f49b77a91bd1dc703df334e34090d4a17	2026-11-28T19:18:46+03:00	2026-11-28T19:18:46+03:00	Record approved smoothmax implementation and validation boundary	exam-only
+eb55c99648d92a39b3b93ef9389cb7350f6898ae	2026-11-28T19:18:50+03:00	2026-11-28T19:18:50+03:00	Archive revised benchmark approval and implementation	exam-only
+7bc3858a08ace1d03f8e269f14c4a0f85d42b410	2026-11-28T19:20:34+03:00	2026-11-28T19:20:34+03:00	Record MLP LBFGS smoothmax benchmark 20261128T161945Z status 0	exam-only
+98b1ade6c59b0623d65ae8e9af04dd214a619f19	2026-11-28T19:21:35+03:00	2026-11-28T19:21:35+03:00	Authorize fixed 3000-step train-only continuation of two anchors	exam-only
+75f56348c25802d516fed880cf3c2254e6b603c6	2026-11-28T19:21:38+03:00	2026-11-28T19:21:38+03:00	Approve continuation fit and step accounting	exam-only
+acb190a03e52cdb0a5520acc45a208eb7589f4fb	2026-11-28T19:21:41+03:00	2026-11-28T19:21:41+03:00	Record verified benchmark and authorized continuation	exam-only
+c57969c8c31c9403da3a78778cbc12f46ef8f0ba	2026-11-28T19:22:29+03:00	2026-11-28T19:22:29+03:00	Implement fixed 3000-step continuation with benchmark resume and endpoint evaluation	exam-only
+7a7834f139ce334f8f93f4a1407ea93e1870f8c1	2026-11-28T19:22:43+03:00	2026-11-28T19:22:43+03:00	Add noninteractive full continuation launcher and guarded publication	exam-only
+8dc196341571991d741ad7b69dbed69dfc9c45e0	2026-11-28T19:22:58+03:00	2026-11-28T19:22:58+03:00	Test exact smoothmax continuation and selected-row tensors	exam-only
+2371ca675180b59a698dcb869dd6ee0a60fcce01	2026-11-28T19:23:14+03:00	2026-11-28T19:23:14+03:00	Record verified benchmark and approved full continuation implementation	exam-only
+afef54c7f1dd960168744bbc100216b23105d9f4	2026-11-28T19:23:17+03:00	2026-11-28T19:23:17+03:00	Archive full continuation approval and implementation	exam-only
+04b5e43dd79c409d10caffda33f58a75e4570c27	2026-11-28T19:25:41+03:00	2026-11-28T19:25:41+03:00	Record training group alternation discussion	exam-only
+686d5780d58682126f2dc2b47b3cfe0215771bdb	2026-11-28T19:48:18+03:00	2026-11-28T19:48:18+03:00	Record MLP LBFGS smoothmax full continuation 20261128T162625Z status 0	exam-only
+a16450f1707d6be3a5ebf017b908fef23a53373d	2026-11-28T19:52:21+03:00	2026-11-28T19:52:21+03:00	Reconcile verified 20 smoothmax continuation fits	exam-only
+e3178fbf61f416a1b1dfa968fa3e19b9a79e73c1	2026-11-28T19:52:25+03:00	2026-11-28T19:52:25+03:00	Record actual continuation counts	exam-only
+a90ceb4ea0b9b5c14c668a270c934fb3d420bdc1	2026-11-28T19:52:28+03:00	2026-11-28T19:52:28+03:00	Record full smoothmax evidence and metric comparison	exam-only
+c3832277d24cb38678fde648a109d7e8a5259400	2026-11-28T19:52:32+03:00	2026-11-28T19:52:32+03:00	Archive full continuation result retrieval	exam-only
+050193652060adca01823f9649e65e541eb79a05	2026-11-28T19:54:39+03:00	2026-11-28T19:54:39+03:00	Record optimization landscape diagnostic discussion	exam-only
+49506959909745fdd7e4faee76aa617b0619c7b4	2026-11-30T17:14:10+03:00	2026-11-30T17:14:10+03:00	Freeze approved prediction-only optimization landscape diagnostics	exam-only
+036f66f61e4e8b960e9a8ab0ca12ce0714fead77	2026-11-30T17:14:14+03:00	2026-11-30T17:14:14+03:00	Account for zero-fit landscape diagnostics	exam-only
+dccfd0f7825ad847dcc3f59fdedbe81a1a4af396	2026-11-30T17:15:31+03:00	2026-11-30T17:15:31+03:00	Implement frozen-checkpoint interpolation perturbation and Lanczos diagnostics	exam-only
+15738b3af975fdf2ab9f6ab364bd0760d9800f7c	2026-11-30T17:16:04+03:00	2026-11-30T17:16:04+03:00	Test frozen vector perturbations, Hessian Ritz estimates and aggregation	exam-only
+6ab1582c144d3891aac0997b3f799715e1dca999	2026-11-30T17:16:08+03:00	2026-11-30T17:16:08+03:00	Add noninteractive landscape diagnostic runner and scoped publication	exam-only
+7519e5b9e5645f6f27e82af126b5102bee141322	2026-11-30T17:16:44+03:00	2026-11-30T17:16:44+03:00	Record zero-fit pre-selection diagnostics accounting	exam-only
+5add117966d339e813c20d593ad1eb46a8408d4b	2026-11-30T17:16:49+03:00	2026-11-30T17:16:49+03:00	Record pre-selection diagnostic implementation	exam-only
+faad651675d34e32234979086870ab4a76d4257e	2026-11-30T17:16:53+03:00	2026-11-30T17:16:53+03:00	Archive approved diagnostic scope and technical decisions	exam-only
+f0dd1a248d1d4c4b78b8a5184fb522038dcd1c96	2026-12-02T20:42:43+03:00	2026-12-02T20:42:43+03:00	Record MLP landscape diagnostics 20261202T174023Z status 0	exam-only
+3eb7647798325f9c0757e2aa7d97fa44f57b745a	2026-12-02T20:44:12+03:00	2026-12-02T20:44:12+03:00	Reconcile verified zero-fit landscape diagnostic evidence	exam-only
+32e8b2f2963b8d2a6de87456188812b5bd9eb794	2026-12-02T20:44:15+03:00	2026-12-02T20:44:15+03:00	Record verified diagnostic accounting	exam-only
+bef51e726b674bced8d442a189f138a58aac1b2f	2026-12-02T20:44:19+03:00	2026-12-02T20:44:19+03:00	Record actual diagnostics and pending student freeze	exam-only
+b5d8ebff1119bdfc0024d6f3cb39877a20793e4a	2026-12-02T20:44:22+03:00	2026-12-02T20:44:22+03:00	Archive diagnostic evidence retrieval	exam-only
+4bb922c87deb02dad9acfb9061ac1a5eda00e075	2026-12-03T13:34:40+03:00	2026-12-03T13:34:40+03:00	Record student selection of original trained TRADE_05 snapshots	exam-only
+b5e9bcb1f0b6cc2936b7705f2ba6ea992a53544a	2026-12-03T13:34:43+03:00	2026-12-03T13:34:43+03:00	Account for zero-fit selected TRADE_05 report	exam-only
+5bf51ea7604b1de68f1e150c7f704b3d7c3acd62	2026-12-03T13:35:39+03:00	2026-12-03T13:35:39+03:00	Implement selected trained AdamW metrics, loss histories and prediction plots	exam-only
+cb521e2efa78e11c6e7b897144a45a1c37b2d302	2026-12-03T13:36:12+03:00	2026-12-03T13:36:12+03:00	Test binned prediction evidence and genuine epoch plots	exam-only
+06621d33c99dbeca2fbfffa47333203d6c4d6468	2026-12-03T13:36:15+03:00	2026-12-03T13:36:15+03:00	Add guarded selected model report and scoped publication	exam-only
+f8d2f8cee1c0459220d861a00249865cac870490	2026-12-03T13:36:41+03:00	2026-12-03T13:36:41+03:00	Record selected model report accounting	exam-only
+63d6a9f8f63505e8da900f98b5c70826e700d4b3	2026-12-03T13:36:44+03:00	2026-12-03T13:36:44+03:00	Record selected recipe and report implementation	exam-only
+03dd60ad61d94e0c4d9b5b05268eaa9dc94d6363	2026-12-03T13:36:48+03:00	2026-12-03T13:36:48+03:00	Archive student model choice and report workflow	exam-only
+a41f5580b79942198cdd9db1fb8a0f907af91045	2026-12-03T16:33:42+03:00	2026-12-03T16:33:42+03:00	Record selected TRADE_05 AdamW report 20261203T133253Z status 0	exam-only
+5a98dae77c66f1ce3dde318f2224f51dcab4eed3	2026-12-03T16:35:11+03:00	2026-12-03T16:35:11+03:00	Record verified selected TRADE_05 inference report	exam-only
+a00322ba860ce41503618d786307d0220952b303	2026-12-03T16:35:16+03:00	2026-12-03T16:35:16+03:00	Record actual selected report counts	exam-only
+f89e88049e030857d5003a2e9c69b5d2d3b11a15	2026-12-03T16:35:20+03:00	2026-12-03T16:35:20+03:00	Verify selected AdamW report and retain final test gate	exam-only
+c8b217eee809c9f8db744b93a4838f3b97302564	2026-12-03T16:35:23+03:00	2026-12-03T16:35:23+03:00	Archive verified report retrieval	exam-only
+f41dda5e472a2a9d33509e26282893d77f35564d	2026-12-03T16:41:16+03:00	2026-12-03T16:41:16+03:00	Freeze selected TRADE_05 snapshot-only final test protocol	exam-only
+236134fac70e2eae3963fcba23620f9710f016eb	2026-12-03T16:41:19+03:00	2026-12-03T16:41:19+03:00	Account for zero-fit one-shot TRADE_05 test	exam-only
+d8db517e019d985a0325b546458e3a5bacb0e597	2026-12-03T16:42:35+03:00	2026-12-03T16:42:35+03:00	Implement one-shot frozen TRADE_05 test inference with target isolation	exam-only
+94bdcc431c602f9c30a541bfaa1c19159580dc43	2026-12-03T16:43:23+03:00	2026-12-03T16:43:23+03:00	Test feature isolation, immutable access marker and aggregate plots	exam-only
+a549662f30b7fe09c9183ff2f1625a3e29ab578e	2026-12-03T16:43:26+03:00	2026-12-03T16:43:26+03:00	Add explicit one-shot final-test launch and privacy-safe publication	exam-only
+1e8251ff3d305ab28d18dc53f6bd924e0b3ecd6e	2026-12-03T16:43:59+03:00	2026-12-03T16:43:59+03:00	Record frozen zero-fit final test accounting	exam-only
+86307da85d17bb60d9419259e1565ce146a8dc06	2026-12-03T16:44:03+03:00	2026-12-03T16:44:03+03:00	Record immutable final-test freeze and guarded implementation	exam-only
+2d30ffbd192b633a65872d95ba8683ceae33060a	2026-12-03T16:44:07+03:00	2026-12-03T16:44:07+03:00	Archive final test request and technical implementation	exam-only
+2cb21097f607c3183a8203eeb74c4100151e9cec	2026-12-03T16:46:30+03:00	2026-12-03T16:46:30+03:00	Record one-shot TRADE_05 final test 20261203T134542Z status 0	exam-only
+cf06b4ca26de4b6660d42332113c1daf57c1e677	2026-12-03T16:47:47+03:00	2026-12-03T16:47:47+03:00	Record verified one-shot TRADE_05 final test completion	exam-only
+616dc89c58568e1c917b8f63a7c5dbdd620fb18f	2026-12-03T16:47:50+03:00	2026-12-03T16:47:50+03:00	Record actual final-test inference accounting	exam-only
+35eb9ad6b1eb04bd84f20df1e1a25464a66a41ab	2026-12-03T16:47:53+03:00	2026-12-03T16:47:53+03:00	Record verified final test results and consumed status	exam-only
+2ca293dc460859a4a17fc90beb28b19bcabaa73a	2026-12-03T16:47:57+03:00	2026-12-03T16:47:57+03:00	Archive final test evidence review	exam-only
+0fb0783c50f0c6af46b91105e3ac13c20fa4c609	2026-12-03T17:10:05+03:00	2026-12-03T17:10:05+03:00	Record approved Q1 leakage demonstration and evidence scope	exam-only
+762d19bd23f707645d8684e73f0792ab385e46bd	2026-12-03T17:10:08+03:00	2026-12-03T17:10:08+03:00	Account for two previously planned Q1 leakage fits	exam-only
+5705e8e53acf76df22b150bc888ac103d186c17e	2026-12-03T17:11:39+03:00	2026-12-03T17:11:39+03:00	Implement Q1 controlled scaler leakage and evidence tables	exam-only
+00118e1c8bae049a146a29bc651d3920fa59bd5b	2026-12-03T17:12:09+03:00	2026-12-03T17:12:09+03:00	Test Q1 valid and invalid scaler scope on synthetic data	exam-only
+41753f7017a90c09649daaeb1482d2df181faf12	2026-12-03T17:12:13+03:00	2026-12-03T17:12:13+03:00	Add guarded Q1 execution and automatic evidence publication	exam-only
+f537ea77f0e82839c1acb582850f72daf2cc5a60	2026-12-03T17:12:42+03:00	2026-12-03T17:12:42+03:00	Account for approved Q1 control	exam-only
+72a55a15e323730bd0b7953a44fa8f07ac2179a7	2026-12-03T17:12:46+03:00	2026-12-03T17:12:46+03:00	Record Q1 evidence implementation	exam-only
+2a380f775bb0b240137edb267a90a3247bf66f12	2026-12-03T17:12:50+03:00	2026-12-03T17:12:50+03:00	Archive Q1 technical assistance	exam-only
+655dc081efc9ae2f84022b1e33c26e8d40a435b7	2026-12-03T18:07:12+03:00	2026-12-03T18:07:12+03:00	Record Q1 leakage and audit evidence 20261203T150624Z status 0	exam-only
+8d16e17bba5f5d831e2b120749ff0828f3969e04	2026-12-03T18:10:59+03:00	2026-12-03T18:10:59+03:00	Reconcile verified Q1 leakage experiment fit budget	exam-only
+7add45f4e3e69170ae1a6f3abbb12e49568279ce	2026-12-03T18:11:03+03:00	2026-12-03T18:11:03+03:00	Record actual Q1 fits	exam-only
+4d86715eb1cc5b744b10f62d1cbdc5963bea4db0	2026-12-03T18:11:07+03:00	2026-12-03T18:11:07+03:00	Verify Q1 results and pending student commentary	exam-only
+ea1234b3f13966f8950363c60740c2283e08d3db	2026-12-03T18:11:12+03:00	2026-12-03T18:11:12+03:00	Archive Q1 evidence retrieval	exam-only
+0c257c5e1bcf7996e9d012770da855a2b50890a4	2026-12-03T18:29:23+03:00	2026-12-03T18:29:23+03:00	Preserve student dataset rationale and verified Q1 audit references	exam-only
+12a8057ca702f683c9623a7c43d079aa492b98c2	2026-12-03T18:29:27+03:00	2026-12-03T18:29:27+03:00	Log student-authored rationale preservation	exam-only
+f4f648a1b1457a0e1b688a54bcaff093b35a76d8	2026-12-03T18:52:56+03:00	2026-12-03T18:52:56+03:00	Record student-authored QSAR dataset selection rationale	exam-only
+1b37a6bf31b19a0edbe4fa70ab72f636b9fb799d	2026-12-03T18:53:00+03:00	2026-12-03T18:53:00+03:00	Log QSAR student rationale recording	exam-only
+2498af0dbfb998107ae2c807c14528c4e28a0a74	2026-12-03T18:59:24+03:00	2026-12-03T18:59:24+03:00	Record student sampling rationale with exact CV partition clarification	exam-only
+1a526fe5fbf3fcd04474aa6cbac319ee54994ce1	2026-12-03T18:59:28+03:00	2026-12-03T18:59:28+03:00	Log Q1 sampling rationale and protocol clarification	exam-only
+05db1b4ec44657395630b60a2771ba840aebba95	2026-12-05T18:44:03+03:00	2026-12-05T18:44:03+03:00	Preserve Q1 preprocessing rationale and clarify actual scaler behavior	exam-only
+1075a9a11a75aa1261b6f49dcd0ee865759d340e	2026-12-05T18:44:07+03:00	2026-12-05T18:44:07+03:00	Log Q1 preprocessing student response	exam-only
+f5955ccdd193d9290a89a7ee32899bb4c3fbcb45	2026-12-05T18:59:05+03:00	2026-12-05T18:59:05+03:00	Record Q1 leakage reasoning and distinguish leakage from overfitting	exam-only
+208f9f27af2e7111c0303357bfa836c0e53d52e4	2026-12-05T18:59:09+03:00	2026-12-05T18:59:09+03:00	Log Q1 leakage interpretation tutoring	exam-only
+4373fae6b6071260656da0e8c44d948333cda83c	2026-12-05T19:04:21+03:00	2026-12-05T19:04:21+03:00	Translate Q1 student statements to English and preserve failure modes	exam-only
+6c316a7c2c1559a30f0c1e1fa36eb70ae04e25ea	2026-12-05T19:04:24+03:00	2026-12-05T19:04:24+03:00	Record requested translation of student responses	exam-only
+1777f397855975e655a3620c2463805aa23bfa04	2026-12-05T19:09:42+03:00	2026-12-05T19:09:42+03:00	[mixed-scope commit: subject omitted]	mixed
+7d3b73271aa344d8ad42acc25cbdec188e45c653	2026-12-05T19:11:26+03:00	2026-12-05T19:11:26+03:00	Freeze approved Q2 validation and imbalance evidence scope	exam-only
+50ef96b5cf0e5275f05f0527f883d23d1b15c40c	2026-12-05T19:11:30+03:00	2026-12-05T19:11:30+03:00	Account for eight Q2 validation refits and ten imbalance folds	exam-only
+72abe11e5e2b5b0552256a2ed099581c753fa633	2026-12-05T19:13:16+03:00	2026-12-05T19:13:16+03:00	Implement Q2 fixed validation, paired oversampling, and error analysis	exam-only
+775960f39c171625cb5a6159d5c325d1d4e3cc5e	2026-12-05T19:13:50+03:00	2026-12-05T19:13:50+03:00	Test oversampling isolation, metric conventions and error context	exam-only
+93d3bb47914c69a7b1926616caccf91d98e404ea	2026-12-05T19:13:53+03:00	2026-12-05T19:13:53+03:00	Add guarded Q2 execution and scoped automatic evidence push	exam-only
+563e3da95325e9fddd1e9aa1da5254a42a669535	2026-12-05T19:14:24+03:00	2026-12-05T19:14:24+03:00	Account for Q2 validation and imbalance fits	exam-only
+507fdda0f2fccacae4670d60746eac2df66429ec	2026-12-05T19:14:28+03:00	2026-12-05T19:14:28+03:00	Record Q2 evidence implementation and handoff	exam-only
+67862b793dc2396bf50963e09f1bcff9991a55c4	2026-12-05T19:14:32+03:00	2026-12-05T19:14:32+03:00	Log Q2 technical assistance	exam-only
+e237658f7a0ed290e247958643bcc2ff91998448	2026-12-06T17:03:54+03:00	2026-12-06T17:03:54+03:00	Render Q2 evidence plots with dependency-free SVG	exam-only
+f3bced2b051015148a01e18c374441ca56eddfe6	2026-12-06T17:03:58+03:00	2026-12-06T17:03:58+03:00	Remove unnecessary matplotlib dependency from Q2 runner	exam-only
+89da8fc543ea5861a9e1255b3369024a670de59a	2026-12-06T17:04:24+03:00	2026-12-06T17:04:24+03:00	Restore Q1 CPU environment compatibility and expose import errors	exam-only
+d1be102a81029ac697f3fe76aa8e955419df7d56	2026-12-06T17:04:28+03:00	2026-12-06T17:04:28+03:00	Verify five standalone SVG plots on synthetic metrics	exam-only
+5d6be62dd626dcdb489fdd2470ad65b2d3bec265	2026-12-06T17:04:50+03:00	2026-12-06T17:04:50+03:00	Record preflight failure and Q2 dependency fix	exam-only
+eb35da5c55118439eb9897364ed0c50b70312ad8	2026-12-06T17:04:53+03:00	2026-12-06T17:04:53+03:00	Log Q2 environment preflight debugging	exam-only
+23153d67645fe7327e14fefbb4c366df059db42f	2026-12-06T17:07:09+03:00	2026-12-06T17:07:09+03:00	Record Q2 classification evidence 20261206T140613Z status 0	exam-only
+b8c9a10d4c4323c989ef595bd442566602b28906	2026-12-06T17:16:26+03:00	2026-12-06T17:16:26+03:00	Reconcile verified Q2 experiment fit budget	exam-only
+5ee17e23fc5940602dee0a292a18910b7fcefa9b	2026-12-06T17:16:30+03:00	2026-12-06T17:16:30+03:00	Record actual Q2 fits	exam-only
+978772288b6edc1f39d33fbb1aefbdbfd90bab20	2026-12-06T17:16:34+03:00	2026-12-06T17:16:34+03:00	Verify Q2 results and student review gate	exam-only
+50704111fcc6f0218997d7ce8e8e1dcbc799e01b	2026-12-06T17:16:38+03:00	2026-12-06T17:16:38+03:00	Archive Q2 evidence retrieval	exam-only
+5b262dbed2632c0738f2795fb63d0ecfb4239930	2026-12-06T17:34:55+03:00	2026-12-06T17:34:55+03:00	Record initial Q2(a) student answers and English translations	exam-only
+73176a1031c2c854abd5cb1948e471091e2158dc	2026-12-06T17:34:59+03:00	2026-12-06T17:34:59+03:00	Log Q2(a) student responses and conceptual tutoring	exam-only
+f4b6258c848d4d3a585f44fabfc6af456e523ecf	2026-12-06T17:52:35+03:00	2026-12-06T17:52:35+03:00	Preserve Q2(a) follow-up reasoning in English	exam-only
+c456c1860be2377bd174f52b5b6989e59b2683f2	2026-12-06T17:52:39+03:00	2026-12-06T17:52:39+03:00	Log student Q2(a) follow-up	exam-only
+dcbc171312c4e6ab8f275832346e807ed7d0b495	2026-12-06T18:04:36+03:00	2026-12-06T18:04:36+03:00	Preserve student Q2(b) hyperparameter selection rationale in English	exam-only
+a75a8d1b958746efd124fdf224203fdfc55782ad	2026-12-06T18:04:41+03:00	2026-12-06T18:04:41+03:00	Log Q2(b) student reasoning and tutoring clarification	exam-only
+b1fa7514a6f1b29c6f7b37c905f69026e5d14d6f	2026-12-07T16:01:03+03:00	2026-12-07T16:01:03+03:00	Record Q2(c) metric interpretation and separate corrections	exam-only
+28c8e7882b481b2c428c5335130173a1413c270c	2026-12-07T16:01:09+03:00	2026-12-07T16:01:09+03:00	Log Q2(c) student metric discussion	exam-only
+45a897ef983674ac616545c341242e06689d5123	2026-12-07T16:23:07+03:00	2026-12-07T16:23:07+03:00	Record student Q2(d) imbalance reasoning and English translations	exam-only
+6d2bef9b1169a4332e965019f196136a8dcc3c9b	2026-12-07T16:23:12+03:00	2026-12-07T16:23:12+03:00	Log Q2(d) student reasoning and technical clarification	exam-only
+12eb5cb11b8e461d7f831930ffc356fa52b6ec89	2026-12-07T19:22:26+03:00	2026-12-07T19:22:26+03:00	Record Q2(e) initial student error analysis and course-note references	exam-only
+aaf645dff4270ffee58bba934753166081d6d704	2026-12-07T19:22:31+03:00	2026-12-07T19:22:31+03:00	Log course-grounded Q2(e) tutoring and student prompt	exam-only
+4ba3972f49b1ffc85e075451fad5e87597460435	2026-12-07T19:41:41+03:00	2026-12-07T19:41:41+03:00	Record Q2(e) student case categories and proposed improvements	exam-only
+e49f4e4a6b3f8e5238f54dca5380ffa3b44de585	2026-12-07T19:41:46+03:00	2026-12-07T19:41:46+03:00	Record completion of Q2 student review	exam-only
+5ec0276db8e38b0f8261fe8d6a4d8cb7209b7785	2026-12-07T19:41:50+03:00	2026-12-07T19:41:50+03:00	Log Q2(e) student categorization review	exam-only
+29211e61024c5fc938311b8724ffd355f0f02db3	2026-12-07T20:25:57+03:00	2026-12-07T20:25:57+03:00	Freeze approved Q3 evidence scope and fit accounting	exam-only
+573a7582f274e47db5c55fa9694d6785e72f5d39	2026-12-07T20:27:50+03:00	2026-12-07T20:27:50+03:00	Implement fixed Q3 regression audit, snapshot replay and coefficient diagnostics	exam-only
+0b141c7f21595868341b8698643500d1af3b8c6f	2026-12-07T20:28:22+03:00	2026-12-07T20:28:22+03:00	Preflight historical paths before fitting and clarify audit labels	exam-only
+5cb28f5d50663c060bc5d45389903aace4c9be7c	2026-12-07T20:28:26+03:00	2026-12-07T20:28:26+03:00	Add four synthetic regression evidence tests	exam-only
+1c380243bf208f13e4498137f0dfab16c1903cdf	2026-12-07T20:28:47+03:00	2026-12-07T20:28:47+03:00	Add scoped Q3 CPU launcher and evidence publication checks	exam-only
+d78babee61ac64f93a085e6d3b71fe19ec9d4b66	2026-12-07T20:29:19+03:00	2026-12-07T20:29:19+03:00	Account for approved Q3 fixed validation and coefficient diagnostics	exam-only
+6f7384196f34977078a9920f714e3803bf63abf4	2026-12-07T20:29:23+03:00	2026-12-07T20:29:23+03:00	Record Q3 fit budget	exam-only
+8acacfe53b8226d6abf50b02bd47e4baace47a25	2026-12-07T20:29:27+03:00	2026-12-07T20:29:27+03:00	Record approved Q3 evidence implementation	exam-only
+26a0881c683fd4c2e751ac3a81a483fa5251f0e6	2026-12-07T20:29:32+03:00	2026-12-07T20:29:32+03:00	Log Q3 source implementation and approval	exam-only
+c3629b6c824c67c4b864af294d9c1e7432ad0590	2026-12-07T20:33:02+03:00	2026-12-07T20:33:02+03:00	Record Q3 classification evidence 20261207T173207Z status 0	exam-only
+562b96da5548ecbd9ece80a9233171829be95cb3	2026-12-07T20:57:18+03:00	2026-12-07T20:57:18+03:00	Record Q3 evidence verification and initial student responses	exam-only
+42d1dac903729482ee196ff422f8ffcfadbc50a3	2026-12-07T20:57:29+03:00	2026-12-07T20:57:29+03:00	Record Q3 student review and AI tutoring disclosure	exam-only
+b3c84347aed88e38312f4da161b2748ee978ccd1	2026-12-07T21:01:38+03:00	2026-12-07T21:01:38+03:00	Record student Q3a follow-up and preserve technical caveats	exam-only
+13d4f304038fba550403a352bd1148c4d23e28ac	2026-12-07T21:01:56+03:00	2026-12-07T21:01:56+03:00	Start explicit prompt and response archive with historical coverage caveats	exam-only
+4ca33fb41c7bb4e973be9b2fb3cf90f66129ab0e	2026-12-07T21:02:08+03:00	2026-12-07T21:02:08+03:00	Document Q3a review and prompt archive coverage	exam-only
+1f3feb2567db988b4a26646589b6c580e436f011	2026-12-07T21:05:19+03:00	2026-12-07T21:05:19+03:00	Track Q3 completed evidence and avoid repeated student review	exam-only
+2b621f4448c668150cf81360a5d9db6fc7906046	2026-12-07T21:05:43+03:00	2026-12-07T21:05:43+03:00	Archive Q3 review prompt and response	exam-only
+d9938e733ce12fe5fd08c84f4d610a194cd7361f	2026-12-08T16:56:18+03:00	2026-12-08T16:56:18+03:00	Record Q3d student response and audit Q3 answer coverage	exam-only
+393371b46bd59cc27ade20f248e9d89af4dc8b61	2026-12-08T16:56:41+03:00	2026-12-08T16:56:41+03:00	Archive Q3 coverage review and student prompt	exam-only
+4569a3a5a929a24502a5a06b93cdb06eca43977e	2026-12-08T17:01:39+03:00	2026-12-08T17:01:39+03:00	Archive student request to finish Q3 and focused review questions	exam-only
+4e73067213b5d23e21562331bc0e066eeb00ef66	2026-12-08T18:20:19+03:00	2026-12-08T18:20:19+03:00	Preserve Q3c and Q3d student interpretations and residual ID clarification	exam-only
+e467213c5d9b7f6416e987e5a686963c9539126d	2026-12-08T18:20:45+03:00	2026-12-08T18:20:45+03:00	Archive Q3c Q3d student responses and residual rank explanation	exam-only
+fc714758fce8c5e4f6ff150005e9e3af1e79201c	2026-12-08T18:34:20+03:00	2026-12-08T18:34:20+03:00	Record student Q3e shared residual hypothesis and verify snapshot comparison	exam-only
+69f56b6e1e7419b55aff75cf1953e1d45ac8521c	2026-12-08T18:34:38+03:00	2026-12-08T18:34:38+03:00	Archive Q3e student hypothesis and focused follow-up	exam-only
+6956e5bdb8d243f56b12be5b03f53adfa07a6b93	2026-12-08T18:39:24+03:00	2026-12-08T18:39:24+03:00	Preserve final Q3e responses and close Q3 student review	exam-only
+d1854058738016f562593300c7771b384772dfaa	2026-12-08T18:39:49+03:00	2026-12-08T18:39:49+03:00	Archive final Q3 review and Q4 evidence extraction plan	exam-only
+6dccb242e00ecf71bab79925b48ce3a031c115a0	2026-12-08T18:55:14+03:00	2026-12-08T18:55:14+03:00	Implement inference-only Q4 tree and ensemble evidence	exam-only
+86afb787a7ae394ecb6437acc55ebf52f841102f	2026-12-08T18:55:47+03:00	2026-12-08T18:55:47+03:00	Add MDI cross-check plot and normalize SVG whitespace	exam-only
+700c8f13c012504590e959c603714d60e82b55ea	2026-12-08T18:56:15+03:00	2026-12-08T18:56:15+03:00	Add synthetic Q4 matching, path and frozen-inference tests	exam-only
+9fc963e6e5af87ac2ad3e7b808892fd1588fd84a	2026-12-08T18:56:18+03:00	2026-12-08T18:56:18+03:00	Add guarded Q4 zero-fit evidence runner	exam-only
+41562fe520759aa604475b1ce94fded086b62649	2026-12-08T18:57:21+03:00	2026-12-08T18:57:21+03:00	Update Q3 verified and Q4 zero-fit accounting	exam-only
+be3ca786ab14cfe7b47a16a610e42ae73fca9381	2026-12-08T18:57:24+03:00	2026-12-08T18:57:24+03:00	Record Q4 fit budget	exam-only
+4e22d0fce633ab0a0bea2a7344377b91679b0274	2026-12-08T18:57:26+03:00	2026-12-08T18:57:26+03:00	Record Q4 implementation status	exam-only
+e139df908d93922bd41eb974b17ea74bde4bfa8a	2026-12-08T18:57:29+03:00	2026-12-08T18:57:29+03:00	Disclose Q4 code assistance	exam-only
+64e25142654c4a5f0a3d6bf0caaf8533d389c2cc	2026-12-08T18:57:58+03:00	2026-12-08T18:57:58+03:00	Archive Q4 coding request and terminal handoff	exam-only
+b0b012f673571eb9ff8105144cad148fa511dd91	2026-12-08T19:00:01+03:00	2026-12-08T19:00:01+03:00	Fix Q4 missing matplotlib with existing dependency-free SVG renderer	exam-only
+734359a6dfcb1f61317b8a95fb480d23018bf2d0	2026-12-08T19:00:16+03:00	2026-12-08T19:00:16+03:00	Use original CPU environment for Q4 SVG diagnostics	exam-only
+c781310715a10d61501406015fc2361343f1da4f	2026-12-08T19:00:19+03:00	2026-12-08T19:00:19+03:00	Cover dependency-free Q4 tree and importance SVGs	exam-only
+cf5e9c9d03787fdf2a804106c8383e70c947ffad	2026-12-08T19:00:48+03:00	2026-12-08T19:00:48+03:00	Disclose Q4 preflight failure and dependency repair	exam-only
+6b05fb0cd0b13d3f24df15f08824b84ec3d3ac06	2026-12-08T19:00:51+03:00	2026-12-08T19:00:51+03:00	Record Q4 preflight repair pending local run	exam-only
+f70203468737a7e022acb78af597461a539d5749	2026-12-08T19:00:54+03:00	2026-12-08T19:00:54+03:00	Archive Q4 environment failure and fixed handoff	exam-only
+421e9181088424c1a35e96119dc4cb361ac799da	2026-12-08T19:06:05+03:00	2026-12-08T19:06:05+03:00	Fix string-class Macro F1 permutation scorer for sklearn 1.9	exam-only
+bc7fbe21c66228e3220dd55a3eaa7e2b98b05ca6	2026-12-08T19:06:08+03:00	2026-12-08T19:06:08+03:00	Normalize published pytest log without changing raw scratch evidence	exam-only
+8becae8611c9ab2a3026a659e6b15f4bba807072	2026-12-08T19:06:44+03:00	2026-12-08T19:06:44+03:00	Record Q4 scorer and failure-log repair	exam-only
+174bda600dbbe46842bac4b1dec7e48e7273a281	2026-12-08T19:06:46+03:00	2026-12-08T19:06:46+03:00	Archive Q4 failure prompt and recovery decision	exam-only
+ac92e24881234b8ed99f5192f0eda991fd459b84	2026-12-08T19:07:26+03:00	2026-12-08T19:07:26+03:00	Recover Q4 failed test evidence	exam-only
+2f9fa7fd169c7ace9515b9bfd57d5a42f8efe785	2026-12-08T19:09:04+03:00	2026-12-08T19:09:04+03:00	Record Q4 tree ensemble evidence 20261208T160732Z status 0	exam-only
+2f674354ed5f4c830b144b07839aa908200c78ca	2026-12-08T19:13:16+03:00	2026-12-08T19:13:16+03:00	Verify Q4 zero-fit accounting	exam-only
+f7ad61b3c748668486350ff0c684b14c1e221b20	2026-12-08T19:13:19+03:00	2026-12-08T19:13:19+03:00	Record successful Q4 run	exam-only
+65714b970aec17f24346010840da54cb5c7bac3f	2026-12-08T19:13:21+03:00	2026-12-08T19:13:21+03:00	Update Q4 evidence status	exam-only
+4256197086004d48870fdf086872a572b245b312	2026-12-08T19:13:23+03:00	2026-12-08T19:13:23+03:00	Disclose Q4 mechanical review	exam-only
+293e855341962028e7af7ca92bb0e7bca643ef7f	2026-12-08T19:13:26+03:00	2026-12-08T19:13:26+03:00	Archive Q4 results review	exam-only
+04140252228af983166df6dbe76770823cc9426d	2026-12-08T19:19:19+03:00	2026-12-08T19:19:19+03:00	Archive consolidated Q4 student review questions	exam-only
+f5c466718dd66d312b86bab8edbb128f828449fd	2026-12-08T19:34:24+03:00	2026-12-08T19:34:24+03:00	Record student Q4 interpretations and deferred feature importance review	exam-only
+6af7aa94880ccbc57926db5aed9a8b98d80d2a54	2026-12-08T19:34:44+03:00	2026-12-08T19:34:44+03:00	Record Q4 student review and deferred synthesis	exam-only
+84cbcb95bed09a1b862f02eb2e9447daf0c98849	2026-12-08T19:34:47+03:00	2026-12-08T19:34:47+03:00	Record Q4 student review and deferred synthesis	exam-only
+722b14eae3905955eb942bb91a66b2c161b36ba4	2026-12-08T19:34:50+03:00	2026-12-08T19:34:50+03:00	Record Q4 student review and deferred synthesis	exam-only
+a4c4000dd1aa98d57ddba57667ead893564fc694	2026-12-08T19:40:03+03:00	2026-12-08T19:40:03+03:00	Archive Q5 transition and verified prior approved design	exam-only
+669138e9ea2153390330ca40bd760c6712ee3f2c	2026-12-08T19:45:17+03:00	2026-12-08T19:45:17+03:00	[mixed-scope commit: subject omitted]	mixed
+7f8f43b652216bb9660b1d138a8dcf4af9f1961a	2026-12-08T19:46:10+03:00	2026-12-08T19:46:10+03:00	Implement approved Q5 validation robustness bootstrap and rank selection	exam-only
+1451bbd0574e34734a46f3e11f5adc0c749df390	2026-12-08T19:46:26+03:00	2026-12-08T19:46:26+03:00	Keep discrete corruption severity labels legible	exam-only
+200573d30ee8475ff5b8136418dc0cae4212e0f7	2026-12-08T19:46:51+03:00	2026-12-08T19:46:51+03:00	Add synthetic Q5 corruption, paired bootstrap, ranking and SVG tests	exam-only
+613b07a33307a99f1c9cff985269e0958a633dbd	2026-12-08T19:46:54+03:00	2026-12-08T19:46:54+03:00	Add Q5 guarded CPU-only evidence runner and scoped publication	exam-only
+9bb63e49713ce875a03f9d9dc33e38bb888d59a0	2026-12-08T19:47:21+03:00	2026-12-08T19:47:21+03:00	Record approved Q5 zero-fit budget and separate final-test gate	exam-only
+cc109751babb8ff25dc4fb34cf78b99d8f156159	2026-12-08T19:47:41+03:00	2026-12-08T19:47:41+03:00	Record Q5 evidence implementation and authorization boundary	exam-only
+f872c5db79a132841fe449c116ad4e3cd1d8f2a6	2026-12-08T19:47:45+03:00	2026-12-08T19:47:45+03:00	Record Q5 evidence implementation and authorization boundary	exam-only
+6fac644fca41521d88a4c304654908f5c463ec41	2026-12-08T19:47:48+03:00	2026-12-08T19:47:48+03:00	Record Q5 evidence implementation and authorization boundary	exam-only
+c02fade43c19ccc76623418ee7d0083d0dead3fd	2026-12-08T19:47:51+03:00	2026-12-08T19:47:51+03:00	Record Q5 evidence implementation and authorization boundary	exam-only
+162c941d8a9ab8acdd5a86fe3a2fa4ed2d6e05cf	2026-12-08T20:01:41+03:00	2026-12-08T20:01:41+03:00	Record Q5 robustness and selection evidence 20261208T170035Z status 0	exam-only
+cc3082addfbe2b272f2eecdc7c54811522a6ce98	2026-12-08T20:03:06+03:00	2026-12-08T20:03:06+03:00	Record verified Q5 development evidence and frozen-rule winner	exam-only
+e991797b617866c9b965a89fd513ad22cec2266c	2026-12-08T20:03:09+03:00	2026-12-08T20:03:09+03:00	Record verified Q5 development evidence and frozen-rule winner	exam-only
+612008185742623d7e709fa115d898d23d6300ae	2026-12-08T20:03:12+03:00	2026-12-08T20:03:12+03:00	Record verified Q5 development evidence and frozen-rule winner	exam-only
+8b6d2bf77d5a804448de12996c0c2a4c197daa9b	2026-12-08T20:03:15+03:00	2026-12-08T20:03:15+03:00	Record verified Q5 development evidence and frozen-rule winner	exam-only
+ada73863bfc2226bc63965a23a5b46b79b7f0269	2026-12-08T20:03:17+03:00	2026-12-08T20:03:17+03:00	Record verified Q5 development evidence and frozen-rule winner	exam-only
+77217e3b14bb13b272030d5b12503ac7817293b8	2026-12-08T20:13:42+03:00	2026-12-08T20:13:42+03:00	Record student-requested literature-grounded eligibility sensitivity review	exam-only
+d8a1b93823e232ea701e6d3b06e6feb2e115ab91	2026-12-08T20:13:58+03:00	2026-12-08T20:13:58+03:00	Record literature-based eligibility sensitivity and preserve original protocol	exam-only
+74153f41bce32f29b911cfa6ec7917e58e500b45	2026-12-08T20:14:01+03:00	2026-12-08T20:14:01+03:00	Record literature-based eligibility sensitivity and preserve original protocol	exam-only
+f34fd9b770eae5d5328da2cb8ca96c5b8731d688	2026-12-08T20:14:04+03:00	2026-12-08T20:14:04+03:00	Record literature-based eligibility sensitivity and preserve original protocol	exam-only
+3e97c3275e69c147bc4e2906f12dc6e4a2eed491	2026-12-08T20:16:52+03:00	2026-12-08T20:16:52+03:00	Freeze authorized QSAR test protocol and Gradient Boosting selection	exam-only
+794aae704bfc251121d3e08c7b546caa8ea60be3	2026-12-08T20:18:00+03:00	2026-12-08T20:18:00+03:00	Implement one-shot sealed QSAR test on frozen pipelines	exam-only
+139b0f0e6bb4b7315707e2e74da56ada45ef9d17	2026-12-08T20:18:14+03:00	2026-12-08T20:18:14+03:00	Add guarded QSAR test publication and no-repeat wrapper	exam-only
+d231f5b5220d72cc21ed2e6c2bc45a85cae25ba2	2026-12-08T20:18:35+03:00	2026-12-08T20:18:35+03:00	Add synthetic-only final-test separation seal and reporting checks	exam-only
+86d12432b5d8391b283aa634f15cc2622537797c	2026-12-08T20:18:57+03:00	2026-12-08T20:18:57+03:00	Record final QSAR test freeze and zero-fit accounting	exam-only
+1da981883205a8afd3333d62aaf97dfefa7b7756	2026-12-08T20:19:16+03:00	2026-12-08T20:19:16+03:00	Record authorized one-shot QSAR test handoff	exam-only
+f4cb9c07aa1c7d895e5e1a9107066273936db173	2026-12-08T20:19:20+03:00	2026-12-08T20:19:20+03:00	Record authorized one-shot QSAR test handoff	exam-only
+6dc4d7bb25eefdd184fca81b0ec511f2c1490d06	2026-12-08T20:19:23+03:00	2026-12-08T20:19:23+03:00	Record authorized one-shot QSAR test handoff	exam-only
+340676c6faa1e7f18199e723cd469a2319b12502	2026-12-08T20:19:27+03:00	2026-12-08T20:19:27+03:00	Record authorized one-shot QSAR test handoff	exam-only
+168abb2db03d43b235710f8da0d7e1a0f24dd194	2026-12-08T20:20:58+03:00	2026-12-08T20:20:58+03:00	Record one-shot QSAR final test 20261208T172005Z status 0	exam-only
+124b255f241a639365ac7e0a1fcf419dae7cf98d	2026-12-08T20:22:22+03:00	2026-12-08T20:22:22+03:00	Record verified consumed QSAR test and fixed selection	exam-only
+799bc1a77bd879859bbb83306390a9f27b675116	2026-12-08T20:22:25+03:00	2026-12-08T20:22:25+03:00	Record verified consumed QSAR test and fixed selection	exam-only
+456e7c246bfd6312de8e8149092cac9b926b257e	2026-12-08T20:22:28+03:00	2026-12-08T20:22:28+03:00	Record verified consumed QSAR test and fixed selection	exam-only
+3c9e9d30670cf56ee41dae863dfe2837b4d8e4ef	2026-12-08T20:22:30+03:00	2026-12-08T20:22:30+03:00	Record verified consumed QSAR test and fixed selection	exam-only
+68dd99d87ff2187c5da08d438fa2893529d25f13	2026-12-08T20:22:33+03:00	2026-12-08T20:22:33+03:00	Record verified consumed QSAR test and fixed selection	exam-only
+1f3ec23ce2308e7460aee8a0298779fb38268a41	2026-12-08T20:30:04+03:00	2026-12-08T20:30:04+03:00	Assemble English report technical skeleton and verified aggregate evidence tables	exam-only
+dad6c61365334971c7d3a8e37714ff6b55ec2fda	2026-12-08T20:30:43+03:00	2026-12-08T20:30:43+03:00	Preserve Q5 student metric critique and consolidated writing gaps	exam-only
+7bfc9d2c64d2b52f969361c0d8dbfbc2017457a4	2026-12-08T20:31:00+03:00	2026-12-08T20:31:00+03:00	Link consolidated student review and record report assembly	exam-only
+f9dab4fe1ed41518d2b45b1758f78633936fbe93	2026-12-08T20:31:03+03:00	2026-12-08T20:31:03+03:00	Link consolidated student review and record report assembly	exam-only
+304056ac2317534d682b1aab8b5d942147f57b51	2026-12-08T20:31:07+03:00	2026-12-08T20:31:07+03:00	Link consolidated student review and record report assembly	exam-only
+780d6120e145c39eba84192a100dbea3ebd06c6a	2026-12-08T20:31:11+03:00	2026-12-08T20:31:11+03:00	Link consolidated student review and record report assembly	exam-only
+16230c802f96e72be03238233953b290d94bac5f	2026-12-08T20:42:15+03:00	2026-12-08T20:42:15+03:00	Preserve final student interpretations and separate technical clarifications	exam-only
+69a0d566d7f69eecefdc7f966382fbc8506146b9	2026-12-08T20:42:18+03:00	2026-12-08T20:42:18+03:00	Preserve final student interpretations and separate technical clarifications	exam-only
+d1a5e0f11331ad135ff7cf700ed8b80d7cb2a4f1	2026-12-08T20:42:21+03:00	2026-12-08T20:42:21+03:00	Preserve final student interpretations and separate technical clarifications	exam-only
+9a6b635bf12973b311ce7127583bec313c252fec	2026-12-08T20:50:57+03:00	2026-12-08T20:50:57+03:00	Preserve student permutation comment and distinguish feature order from value shuffling	exam-only
+09d22e8802e6969e8c62fc42c7fa2b779d1a1cb8	2026-12-08T20:52:25+03:00	2026-12-08T20:52:25+03:00	Populate report workspace with student extracts and verified tables and figures	exam-only
+0d0e5cd052c83b231664556c32df2ef2015944af	2026-12-08T20:52:47+03:00	2026-12-08T20:52:47+03:00	Record student review and verified report assembly	exam-only
+974a2fe2182657ca632f1892374f40f857fa9b7f	2026-12-08T20:52:51+03:00	2026-12-08T20:52:51+03:00	Record student review and verified report assembly	exam-only
+a44a07a6da43322564b6d92e63140695ba61766d	2026-12-08T20:52:54+03:00	2026-12-08T20:52:54+03:00	Record student review and verified report assembly	exam-only
+7e07fe9602c8f0214189c59c3914f5b1da303359	2026-12-08T20:56:20+03:00	2026-12-08T20:56:20+03:00	[mixed-scope commit: subject omitted]	mixed
+8799502748a4b84b6bbb5a7b274c9f5a8917a8ce	2026-12-08T21:04:01+03:00	2026-12-08T21:04:01+03:00	Assemble nine-section academic manuscript from recorded student text and published evidence	exam-only
+f6a49423c56b969b80203e435a7c3d17ed087100	2026-12-08T21:05:34+03:00	2026-12-08T21:05:34+03:00	Complete source-grounded methods and references in nine-section report manuscript	exam-only
+752002b42f4ed1167e2c9e20e30bdf51fc03559b	2026-12-08T21:06:31+03:00	2026-12-08T21:06:31+03:00	Create numbered A4 LaTeX report source from verified manuscript	exam-only
+9ebb57df820d3a57bea9f437d62aba7e1c012660	2026-12-08T21:06:34+03:00	2026-12-08T21:06:34+03:00	Freeze all report figure hashes and numbered table inventory	exam-only
+1b7ddf27e291edb7bfb58d78c8bbe9e827be24f5	2026-12-08T21:07:12+03:00	2026-12-08T21:07:12+03:00	Add isolated LaTeX compilation with frozen figure hashes	exam-only
+03a6643b585dd34876c4828ede0d23a718615377	2026-12-08T21:07:41+03:00	2026-12-08T21:07:41+03:00	Document draft LaTeX build, author-review gate and submission requirements	exam-only
+04107e064e31d88b2f334bb06766d8fdd341d3b2	2026-12-08T21:08:11+03:00	2026-12-08T21:08:11+03:00	Record instructor-format report assembly and build status	exam-only
+6a92abe894ed8af5c3fe1d2eb48c0e3394caf1db	2026-12-08T21:08:15+03:00	2026-12-08T21:08:15+03:00	Record instructor-format report assembly and build status	exam-only
+ee73210f3eaf0b33b3527ae2fec45da7d4a732a1	2026-12-08T21:08:19+03:00	2026-12-08T21:08:19+03:00	Record instructor-format report assembly and build status	exam-only
+75a3f1826c0af55b86638ef1c8518d0292c0b1cc	2026-12-08T21:14:30+03:00	2026-12-08T21:14:30+03:00	Package Overleaf draft with 30 verified original SVG figures	exam-only
+59658189499b7a42695d13fe8000f41208d68fe9	2026-12-08T21:14:55+03:00	2026-12-08T21:14:55+03:00	Record verified Overleaf source handoff and compilation limitation	exam-only
+b90601dbcf05b5df3a261d42f8851d907baaf607	2026-12-08T21:14:58+03:00	2026-12-08T21:14:58+03:00	Record verified Overleaf source handoff and compilation limitation	exam-only
+fb0b3e48681daec57cfc89b319ec9ddfba93db0e	2026-12-08T21:15:03+03:00	2026-12-08T21:15:03+03:00	Record verified Overleaf source handoff and compilation limitation	exam-only
+860c4e489fbecde328b71c6afdbd445b6a8d4337	2026-12-08T21:32:29+03:00	2026-12-08T21:32:29+03:00	Pin all existing executable sources and published evidence for notebook consolidation	exam-only
+0fe41befeec171475317126238d1b0b1b5837d00	2026-12-08T21:34:32+03:00	2026-12-08T21:34:32+03:00	Create executable published-evidence replay notebook Classification.ipynb	exam-only
+9d147c9e8d4cfcea94c686a88feb8fbfd4738063	2026-12-08T21:34:35+03:00	2026-12-08T21:34:35+03:00	Create executable published-evidence replay notebook Regression.ipynb	exam-only
+8a8f6faf17fc068a74d14716247b14ac7f3b83c3	2026-12-08T21:35:34+03:00	2026-12-08T21:35:34+03:00	Include frozen ID-only split manifests in reproduction inventory	exam-only
+1d627d6778525d1e84a0a1a564f44f41ff704831	2026-12-08T21:35:38+03:00	2026-12-08T21:35:38+03:00	Add fixed split ID and partition count checks to Classification	exam-only
+5b56af40cf131999bc5f4175e53748e4a4ac75b9	2026-12-08T21:35:41+03:00	2026-12-08T21:35:41+03:00	Add fixed split ID and partition count checks to Regression	exam-only
+089f8fe7889cf2f60a70b62371dfaba00338f4d6	2026-12-08T21:36:32+03:00	2026-12-08T21:36:32+03:00	Document notebook replay, original executable sources and verification boundaries	exam-only
+99635dd13a92f739aa5caa20857ea9e1c39f0039	2026-12-08T21:36:35+03:00	2026-12-08T21:36:35+03:00	Add lightweight notebook replay environment requirements	exam-only
+82e11ebf490481c38076c1f579a31b5e653e3f13	2026-12-08T21:37:01+03:00	2026-12-08T21:37:01+03:00	Record notebook consolidation and arithmetic verification	exam-only
+0814a2d853a1e3a837655cb60f9a055763c2de00	2026-12-08T21:37:05+03:00	2026-12-08T21:37:05+03:00	Record notebook consolidation and arithmetic verification	exam-only
+5470e6aa7324246244ee59fb80d2dde915e122d1	2026-12-08T21:37:09+03:00	2026-12-08T21:37:09+03:00	Record notebook consolidation and arithmetic verification	exam-only
+c09bd82e03a1573e23382ccda36c9ef40d5b8c69	2026-12-08T21:43:56+03:00	2026-12-08T21:43:56+03:00	Add independent development-only notebook training and historical grid replication	exam-only
+ddde2e5b3bb53d65c8ffa6ee6360bf1c7c3d7852	2026-12-08T21:44:25+03:00	2026-12-08T21:44:25+03:00	Add explicit REPLAY/TRAIN selection to Classification	exam-only
+f8ff85074692bfd556a40ab87674139aa9b9ce90	2026-12-08T21:44:28+03:00	2026-12-08T21:44:28+03:00	Add explicit REPLAY/TRAIN selection to Regression	exam-only
+7f4824086fce6cb86bd57dee8697de2fd06807e7	2026-12-08T21:46:03+03:00	2026-12-08T21:46:03+03:00	Add isolated submission ZIP builder without Git actions or private test inputs	exam-only
+e4de01aec0b7669bc19866b9d799cd3fc7020b9e	2026-12-08T21:47:28+03:00	2026-12-08T21:47:28+03:00	Add no-fit training plan and development data preflight	exam-only
+b58f329238afef642ba1ccd8f8eaaf591ac32052	2026-12-08T21:48:03+03:00	2026-12-08T21:48:03+03:00	Validate notebook code syntax before local export	exam-only
+7ea6eaee1021e2f01d0b64499f85b358b625c130	2026-12-08T21:48:07+03:00	2026-12-08T21:48:07+03:00	Document explicit training scope and local first-commit export workflow	exam-only
+8fb012281ffa0c976886454174cd3b0fc4fe7404	2026-12-08T21:48:45+03:00	2026-12-08T21:48:45+03:00	Record portable notebook training and student-owned export	exam-only
+c5df82b2a7732e439ad8d7add13a67be8c6d57a4	2026-12-08T21:48:49+03:00	2026-12-08T21:48:49+03:00	Record portable notebook training and student-owned export	exam-only
+de8f6d2bfa980fe98c3bc5b1b7849d7123a07c1e	2026-12-08T21:48:52+03:00	2026-12-08T21:48:52+03:00	Record portable notebook training and student-owned export	exam-only

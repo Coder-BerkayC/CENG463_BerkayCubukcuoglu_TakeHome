@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-03",
+  "student_selection": "TRADE_05 original AdamW refits",
+  "student_prompt": "trade_05i seçiyorum o zaman bu modelin bütün performans metriclerini ver bana bir de model vs gerçek değer grafiği çizdir onu da ekle sonra loss grafikleri ve bütün acurracy değerlerini ver rmse de istiyorum.",
+  "followup_prompt": "bunu yapalım ama modele 0 step deme önceki eğitimde kaç stepte olduysa o kadar step de bence 0 step saçma oluyor eğitmeden rastgele weighlerle sanki model en iyi performansı yapmış gibi oluyor. Sonra da bu actual vs predicted residual ve test set sonuçlarını ayrıca tekrar runlayıp grafikleri ve dataları githuba düzgünce pushlayalım.",
+  "selection_evidence": "f0dd1a248d1d4c4b78b8a5184fb522038dcd1c96",
+  "original_evidence": "0d13856e8fd40855b613c58f6e489265d0f98ed3",
+  "selection_rule": "previous fixed unclipped 50/50 RMSE and gap distance, student selected TRADE_05 original AdamW",
+  "architecture": [
+    4,
+    96,
+    48,
+    1
+  ],
+  "optimizer": "AdamW",
+  "dropout": 0.125,
+  "folds": [
+    {
+      "fold": 0,
+      "fit_key": "f02632b8e37672ffd068f1d447b80ed3acdb501cf4a0a0254b684a6796ed909f",
+      "model_checksum": "6895999ce9f156d46e87a2b110a406c3a199fb679bc178d1a344a070becdd695",
+      "epochs": 159,
+      "expected_optimizer_steps": 14946
+    },
+    {
+      "fold": 1,
+      "fit_key": "38f2d06920658691bb1b4647f4f7c600abd925fd60aa8da15b1d593866bfa174",
+      "model_checksum": "bc60866afceecc727496ec7afd40bf32ca02df3c8c40979270f19516586ead9b",
+      "epochs": 220,
+      "expected_optimizer_steps": 20680
+    },
+    {
+      "fold": 2,
+      "fit_key": "f30521abaf6cd72be4e8bd4d785a881b43ffd5bcf89f8169fa19405ec0bbe8c2",
+      "model_checksum": "4092e62641c5a5154f71ffd37a97b7854d5fbdb80cde53e8ce9b40a8c34ed382",
+      "epochs": 311,
+      "expected_optimizer_steps": 29234
+    },
+    {
+      "fold": 3,
+      "fit_key": "234131b5744edead95dd45516c984cf838fc9749df7de32eb1c31abec98f77a2",
+      "model_checksum": "ef4f94feb22bcd42c97c56932747d67db32db5975a4f4a9b3a3cecf1370368d1",
+      "epochs": 164,
+      "expected_optimizer_steps": 15416
+    },
+    {
+      "fold": 4,
+      "fit_key": "4cbcdc5da9bf9823d8830407bc8a3762946a374ada823530b441e3e63e42a044",
+      "model_checksum": "ac2d9951c6195dddd18867d7066a6d08e8e8dbfab499d85cc7363e19082e9f87",
+      "epochs": 124,
+      "expected_optimizer_steps": 11656
+    },
+    {
+      "fold": 5,
+      "fit_key": "0df911574197ae884cb4e1a8333bfdc04404cee20bc7c45bbe6886b229803ad5",
+      "model_checksum": "a01873f8dc517d8ab272807a975ba1296c0773e101ca4873c07aa142baadd727",
+      "epochs": 191,
+      "expected_optimizer_steps": 17954
+    },
+    {
+      "fold": 6,
+      "fit_key": "878e726f71ba92270f7fb59e6357f8fe3d82c434d18d65722e54ecdaa53af392",
+      "model_checksum": "25e17b3ce6b8c36d4f9359a22bfc9d7e58f0eb118bce2218b938e88a6e12ae43",
+      "epochs": 107,
+      "expected_optimizer_steps": 10058
+    },
+    {
+      "fold": 7,
+      "fit_key": "7c292149731d432466a25abf0b104d2107d329d159286fa5d26f2ac62d9167fa",
+      "model_checksum": "e49b1bf51c4876f8652c0ca4fe580772cbe23b4582f58ddc17aa7552d0195a9d",
+      "epochs": 165,
+      "expected_optimizer_steps": 15510
+    },
+    {
+      "fold": 8,
+      "fit_key": "316bfd94e51ff1a0c5be47436affd41a62db33ce96c7b7f8743101021d431263",
+      "model_checksum": "e25d7996b6858b32fe823b6be4557b7e7b01a458a96148b51500ad7145c4f6a6",
+      "epochs": 164,
+      "expected_optimizer_steps": 15416
+    },
+    {
+      "fold": 9,
+      "fit_key": "649a0cd4bade32e87a2c27804e5c828efb68bf3c6ce84b103070cfa17397b3c5",
+      "model_checksum": "2a5d53f44cef709e9924f566b40512e0bf875ab721dd8b1a3aaee0d900893950",
+      "epochs": 128,
+      "expected_optimizer_steps": 12032
+    }
+  ],
+  "pretest": {
+    "approved": true,
+    "new_fits": 0,
+    "train_prediction_count": 59670,
+    "oof_prediction_count": 6630,
+    "validation_prediction_count": 14210,
+    "report": "mean and sample SD of fold metrics; pooled OOF and validation ensemble only separately labeled; no automatic choice of individual fold or ensemble",
+    "raw_predictions": "local only; publish aggregate metrics, bin counts, curves and density plots"
+  },
+  "final_test": {
+    "status": "LOCKED; final evaluation protocol not yet frozen",
+    "prior_protocol": "full non-test train+validation refit after all required candidates and evaluation rules frozen; one separately authorized test run",
+    "proposed_trade05_epochs": 165,
+    "epoch_rule": "round half up median of ten original refit epochs (164.5); pending student approval, no execution",
+    "note": "A final full-development refit is not the same as inference from ten saved fold models. Do not silently change the approved protocol."
+  }
+}

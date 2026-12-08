@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-03",
+  "student_request": "modeli seçtik şimdi şu kitli final test datasıyla deneyelim targetleri ayır sonra featureları besleyip çıkan sonuçları karşılaştıralım",
+  "status": "frozen TRADE_05-only inference protocol; explicit post-freeze execution flag required",
+  "model": "TRADE_05 AdamW",
+  "selected_recipe_blob": "040d91b00bea50b1152c8ce2498b8e8e4775cb08",
+  "report_commit": "a41f5580b79942198cdd9db1fb8a0f907af91045",
+  "selection_commit": "f0dd1a248d1d4c4b78b8a5184fb522038dcd1c96",
+  "original_evidence": "0d13856e8fd40855b613c58f6e489265d0f98ed3",
+  "folds": [
+    {
+      "fold": 0,
+      "fit_key": "f02632b8e37672ffd068f1d447b80ed3acdb501cf4a0a0254b684a6796ed909f",
+      "model_checksum": "6895999ce9f156d46e87a2b110a406c3a199fb679bc178d1a344a070becdd695",
+      "epochs": 159,
+      "expected_optimizer_steps": 14946
+    },
+    {
+      "fold": 1,
+      "fit_key": "38f2d06920658691bb1b4647f4f7c600abd925fd60aa8da15b1d593866bfa174",
+      "model_checksum": "bc60866afceecc727496ec7afd40bf32ca02df3c8c40979270f19516586ead9b",
+      "epochs": 220,
+      "expected_optimizer_steps": 20680
+    },
+    {
+      "fold": 2,
+      "fit_key": "f30521abaf6cd72be4e8bd4d785a881b43ffd5bcf89f8169fa19405ec0bbe8c2",
+      "model_checksum": "4092e62641c5a5154f71ffd37a97b7854d5fbdb80cde53e8ce9b40a8c34ed382",
+      "epochs": 311,
+      "expected_optimizer_steps": 29234
+    },
+    {
+      "fold": 3,
+      "fit_key": "234131b5744edead95dd45516c984cf838fc9749df7de32eb1c31abec98f77a2",
+      "model_checksum": "ef4f94feb22bcd42c97c56932747d67db32db5975a4f4a9b3a3cecf1370368d1",
+      "epochs": 164,
+      "expected_optimizer_steps": 15416
+    },
+    {
+      "fold": 4,
+      "fit_key": "4cbcdc5da9bf9823d8830407bc8a3762946a374ada823530b441e3e63e42a044",
+      "model_checksum": "ac2d9951c6195dddd18867d7066a6d08e8e8dbfab499d85cc7363e19082e9f87",
+      "epochs": 124,
+      "expected_optimizer_steps": 11656
+    },
+    {
+      "fold": 5,
+      "fit_key": "0df911574197ae884cb4e1a8333bfdc04404cee20bc7c45bbe6886b229803ad5",
+      "model_checksum": "a01873f8dc517d8ab272807a975ba1296c0773e101ca4873c07aa142baadd727",
+      "epochs": 191,
+      "expected_optimizer_steps": 17954
+    },
+    {
+      "fold": 6,
+      "fit_key": "878e726f71ba92270f7fb59e6357f8fe3d82c434d18d65722e54ecdaa53af392",
+      "model_checksum": "25e17b3ce6b8c36d4f9359a22bfc9d7e58f0eb118bce2218b938e88a6e12ae43",
+      "epochs": 107,
+      "expected_optimizer_steps": 10058
+    },
+    {
+      "fold": 7,
+      "fit_key": "7c292149731d432466a25abf0b104d2107d329d159286fa5d26f2ac62d9167fa",
+      "model_checksum": "e49b1bf51c4876f8652c0ca4fe580772cbe23b4582f58ddc17aa7552d0195a9d",
+      "epochs": 165,
+      "expected_optimizer_steps": 15510
+    },
+    {
+      "fold": 8,
+      "fit_key": "316bfd94e51ff1a0c5be47436affd41a62db33ce96c7b7f8743101021d431263",
+      "model_checksum": "e25d7996b6858b32fe823b6be4557b7e7b01a458a96148b51500ad7145c4f6a6",
+      "epochs": 164,
+      "expected_optimizer_steps": 15416
+    },
+    {
+      "fold": 9,
+      "fit_key": "649a0cd4bade32e87a2c27804e5c828efb68bf3c6ce84b103070cfa17397b3c5",
+      "model_checksum": "2a5d53f44cef709e9924f566b40512e0bf875ab721dd8b1a3aaee0d900893950",
+      "epochs": 128,
+      "expected_optimizer_steps": 12032
+    }
+  ],
+  "architecture": [
+    4,
+    96,
+    48,
+    1
+  ],
+  "new_fits": 0,
+  "partition": "ccpp test",
+  "test_rows": 1421,
+  "split_manifest_sha256": "7b53cf0e190666e0de63cbe2800adc6d6e919691311dec808856c2cbf6b2c8e7",
+  "primary": "mean and sample SD of ten fixed snapshot metrics, same estimand as development validation",
+  "secondary": "equal-weight mean prediction ensemble, descriptive only, predeclared; no winner change",
+  "metrics": [
+    "mse",
+    "rmse",
+    "mae",
+    "r2",
+    "normalized_mse",
+    "mean_signed_error"
+  ],
+  "predictions": 14210,
+  "protocol": "inference-only, original saved AdamW weights and training-only scalers; no final full-development refit; explicit deviation from earlier proposed 165-epoch full-development refit; executing authorization flag accepts this narrower protocol",
+  "scope": "TRADE_05 only; not completion of all required regression/classification model evaluations; no other CCPP test candidates may be tuned or added based on these test metrics",
+  "guard": "persistent exclusive local CCPP test access marker created before reading feature file; refuse any repeat or automatic retry after access begins; target column loaded only after all predictions saved and hashed",
+  "publication": "aggregate metrics and binned plots only; exact targets, features, IDs and predictions local only; no post-test tuning",
+  "authorization": "student runs explicit --authorize-final-test after immutable configuration and source committed; no test in preflight or synthetic tests"
+}

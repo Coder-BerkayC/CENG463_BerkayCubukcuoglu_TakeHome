@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-28",
+  "status": "Student approved 2026-11-28: independent validation inference only; implementation and local execution pending; final test locked",
+  "scope": "Previous seven-row RMSE/gap tradeoff table plus SENS_03 and SENS_16; SENS_11 already present. No change to other family selections.",
+  "candidates": [
+    "SENS_19",
+    "ES_06",
+    "SENS_02",
+    "SENS_10",
+    "SENS_11",
+    "SENS_07",
+    "SENS_03",
+    "SENS_16",
+    "SENS_08"
+  ],
+  "candidate_order": "mean original 10-fold CV RMSE ascending",
+  "evaluation": {
+    "partition": "fixed CCPP independent validation, 1421 rows",
+    "artifacts": "ten existing outer-training refit snapshots per recipe, verified against saved checkpoint checksums; not monitor weights",
+    "predictions": "each snapshot evaluated separately, no refit or scaler fitting; preserve fold identity; replay saved CV predictions before validation",
+    "metrics": [
+      "MAE MW",
+      "RMSE MW",
+      "R2",
+      "MSE MW^2",
+      "normalized MSE using each snapshot target scale",
+      "mean signed error MW"
+    ],
+    "summary": "mean and sample SD over 10 snapshots per candidate; compare same validation rows; optional separately labeled mean prediction ensemble only after approval; SD not independent validation-sample uncertainty",
+    "rank": "mean validation RMSE ascending, ties lower sample SD; no final scientific selection by assistant",
+    "outputs": "summary and fold CSVs, manifest, per-candidate binned actual/predicted and residual SVGs; raw validation predictions retained in ignored scratch; no test access",
+    "fail_closed": "missing artifacts/checksum/replay/partition mismatch stops; do not retrain to reconstruct weights",
+    "replay_tolerance": {
+      "rtol": 1e-10,
+      "atol_MW": 1e-8
+    },
+    "ensemble": "not evaluated"
+  },
+  "accounting": {
+    "previous_verified_fits": 10680,
+    "new_fits": 0,
+    "proposed_snapshot_evaluations": 90,
+    "proposed_validation_predictions": 127890,
+    "previous_downstream_fit_projection": 158,
+    "projected_total_unchanged": 10838
+  },
+  "final_test": "After validation and explicit immutable candidate/rule/training-recipe freeze, obtain separate authorization for one untouched final test run according to existing protocol; do not use test to select candidates.",
+  "approval": {
+    "approved": true,
+    "prompt": "onaylıyorum karşılaştır bakalım bi sonuçlara",
+    "date": "2026-11-28"
+  }
+}

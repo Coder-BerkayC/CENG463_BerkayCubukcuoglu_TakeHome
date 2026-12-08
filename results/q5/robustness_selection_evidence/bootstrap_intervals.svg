@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1030" viewBox="0 0 1000 1030">
+<rect width="1000" height="1030" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#222">
+<text x="500.00" y="30.00" font-size="18" text-anchor="middle" fill="#222">Paired validation Macro F1 differences | 95% pointwise percentile CI</text>
+<line x1="585.00" y1="62.00" x2="585.00" y2="965.00" stroke="#888" stroke-width="1.5"/>
+<text x="199.00" y="82.00" font-size="11" text-anchor="end" fill="#222">Dummy vs LR</text>
+<line x1="262.78" y1="78.00" x2="353.56" y2="78.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="304.64" y="75.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="113.00" font-size="11" text-anchor="end" fill="#222">Dummy vs GNB</text>
+<line x1="320.61" y1="109.00" x2="427.80" y2="109.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="368.71" y="106.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="144.00" font-size="11" text-anchor="end" fill="#222">Dummy vs KNN</text>
+<line x1="277.20" y1="140.00" x2="370.69" y2="140.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="317.10" y="137.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="175.00" font-size="11" text-anchor="end" fill="#222">Dummy vs DT</text>
+<line x1="316.16" y1="171.00" x2="414.56" y2="171.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="361.22" y="168.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="206.00" font-size="11" text-anchor="end" fill="#222">Dummy vs RF</text>
+<line x1="268.41" y1="202.00" x2="358.10" y2="202.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="307.80" y="199.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="237.00" font-size="11" text-anchor="end" fill="#222">Dummy vs AB</text>
+<line x1="282.86" y1="233.00" x2="378.40" y2="233.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="325.09" y="230.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="268.00" font-size="11" text-anchor="end" fill="#222">Dummy vs GB</text>
+<line x1="248.64" y1="264.00" x2="332.22" y2="264.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="284.12" y="261.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="299.00" font-size="11" text-anchor="end" fill="#222">LR vs GNB</text>
+<line x1="598.33" y1="295.00" x2="702.43" y2="295.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="646.06" y="292.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="330.00" font-size="11" text-anchor="end" fill="#222">LR vs KNN</text>
+<line x1="563.85" y1="326.00" x2="632.76" y2="326.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="594.45" y="323.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="361.00" font-size="11" text-anchor="end" fill="#222">LR vs DT</text>
+<line x1="594.60" y1="357.00" x2="689.15" y2="357.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="638.57" y="354.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="392.00" font-size="11" text-anchor="end" fill="#222">LR vs RF</text>
+<line x1="556.99" y1="388.00" x2="620.99" y2="388.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="585.16" y="385.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="423.00" font-size="11" text-anchor="end" fill="#222">LR vs AB</text>
+<line x1="572.67" y1="419.00" x2="639.19" y2="419.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="602.45" y="416.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="454.00" font-size="11" text-anchor="end" fill="#222">LR vs GB</text>
+<line x1="535.07" y1="450.00" x2="593.83" y2="450.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="561.47" y="447.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="485.00" font-size="11" text-anchor="end" fill="#222">GNB vs KNN</text>
+<line x1="480.72" y1="481.00" x2="585.42" y2="481.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="530.39" y="478.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="516.00" font-size="11" text-anchor="end" fill="#222">GNB vs DT</text>
+<line x1="521.81" y1="512.00" x2="631.55" y2="512.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="574.51" y="509.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="547.00" font-size="11" text-anchor="end" fill="#222">GNB vs RF</text>
+<line x1="472.73" y1="543.00" x2="575.18" y2="543.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="521.09" y="540.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="578.00" font-size="11" text-anchor="end" fill="#222">GNB vs AB</text>
+<line x1="489.04" y1="574.00" x2="592.94" y2="574.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="538.39" y="571.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="609.00" font-size="11" text-anchor="end" fill="#222">GNB vs GB</text>
+<line x1="449.44" y1="605.00" x2="548.99" y2="605.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="497.41" y="602.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="640.00" font-size="11" text-anchor="end" fill="#222">KNN vs DT</text>
+<line x1="580.81" y1="636.00" x2="674.69" y2="636.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="626.12" y="633.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="671.00" font-size="11" text-anchor="end" fill="#222">KNN vs RF</text>
+<line x1="543.60" y1="667.00" x2="605.16" y2="667.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="572.70" y="664.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="702.00" font-size="11" text-anchor="end" fill="#222">KNN vs AB</text>
+<line x1="558.36" y1="698.00" x2="623.90" y2="698.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="590.00" y="695.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="733.00" font-size="11" text-anchor="end" fill="#222">KNN vs GB</text>
+<line x1="523.28" y1="729.00" x2="576.04" y2="729.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="549.02" y="726.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="764.00" font-size="11" text-anchor="end" fill="#222">DT vs RF</text>
+<line x1="490.62" y1="760.00" x2="573.01" y2="760.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="528.58" y="757.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="795.00" font-size="11" text-anchor="end" fill="#222">DT vs AB</text>
+<line x1="503.82" y1="791.00" x2="589.91" y2="791.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="545.88" y="788.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="826.00" font-size="11" text-anchor="end" fill="#222">DT vs GB</text>
+<line x1="462.28" y1="822.00" x2="551.17" y2="822.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="504.90" y="819.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="857.00" font-size="11" text-anchor="end" fill="#222">RF vs AB</text>
+<line x1="577.58" y1="853.00" x2="627.01" y2="853.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="599.29" y="850.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="888.00" font-size="11" text-anchor="end" fill="#222">RF vs GB</text>
+<line x1="532.10" y1="884.00" x2="585.93" y2="884.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="558.31" y="881.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="199.00" y="919.00" font-size="11" text-anchor="end" fill="#222">AB vs GB</text>
+<line x1="514.07" y1="915.00" x2="571.96" y2="915.00" stroke="#3b6490" stroke-width="2"/>
+<rect x="541.02" y="912.00" width="6.00" height="6.00" fill="#ca842d" stroke="none"/>
+<text x="215.00" y="992.00" font-size="11" text-anchor="middle" fill="#222">-0.576</text>
+<text x="400.00" y="992.00" font-size="11" text-anchor="middle" fill="#222">-0.288</text>
+<text x="585.00" y="992.00" font-size="11" text-anchor="middle" fill="#222">0.000</text>
+<text x="770.00" y="992.00" font-size="11" text-anchor="middle" fill="#222">0.288</text>
+<text x="955.00" y="992.00" font-size="11" text-anchor="middle" fill="#222">0.576</text>
+<text x="585.00" y="1015.00" font-size="12" text-anchor="middle" fill="#222">A minus B; 2000 shared row resamples</text>
+</g>
+</svg>

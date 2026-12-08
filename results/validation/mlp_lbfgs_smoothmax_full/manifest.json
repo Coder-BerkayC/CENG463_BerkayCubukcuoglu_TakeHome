@@ -1,0 +1,27 @@
+{
+  "source_commit": "04b5e43dd79c409d10caffda33f58a75e4570c27",
+  "plan_sha256": "eed8c35900b70615e9a71a3d5a210e54720d55aa2e3cb91e32abdcaeb05747d6",
+  "benchmark_commit": "7bc3858a08ace1d03f8e269f14c4a0f85d42b410",
+  "historical_ledger_sha256": "b6e0711b88709b347738272062e3d5d6a36e26d3fa0f483de5b3bdbbb0a34653",
+  "continuation_ledger_sha256": "3cb63dc674bca777c7a7d070dea5478c5ff9dd3bf501853dde01daf93f792d80",
+  "historical_completed_fits": 10820,
+  "new_completed_fits": 20,
+  "cumulative_completed_fits": 10840,
+  "total_steps": 60000,
+  "reused_steps": 100,
+  "new_steps": 59900,
+  "validation_rows": 1421,
+  "validation_predictions": 28420,
+  "validation_sha256": "dc84c1d0ca338227afb00f1ee8f47f39d81e3b5bd6df3189dd1a59cc674e6169",
+  "validation_ids_sha256": "f4f6e9ea1a67e462f0876380506e39204eec28e00152ddbb67bbc59985e1e860",
+  "cv_gradient_access": false,
+  "cv_scheduler_access": false,
+  "validation_gradient_access": false,
+  "final_test": "LOCKED",
+  "elapsed_seconds": 1264.318682637997,
+  "files": {
+    "fold_metrics.csv": "9907b8825636d52a08aee1fdff31f7909bedf21e49ba30cd9bfd440c2eaacb61",
+    "summary.csv": "ca847dacf11bcc3f003acc973cf8345437cac21d1ab887194b099286d0fc08a3",
+    "trajectories.csv": "432c0af2365e626ff15eb73b392cd5f2d8b416fd7d5b80ceb40f052e8989a6c2"
+  }
+}

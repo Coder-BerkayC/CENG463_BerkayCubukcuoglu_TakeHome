@@ -1,0 +1,30 @@
+{
+  "stage": "fixed exclusions before split",
+  "resampling_applied": false,
+  "datasets": {
+    "qsar": {
+      "original_rows": 1055,
+      "duplicate_rows_removed": 3,
+      "rh_flagged_before_deduplication": 0,
+      "rh_rows_removed_after_deduplication": 0,
+      "overlap": 0,
+      "remaining_rows": 1052,
+      "class_counts": {
+        "NRB": 698,
+        "RB": 354
+      },
+      "archive_sha256": "b5f7cf1b05564d94d65265a9a4aeae5fffcd15b8d3bcafe4225a8827d7ae08ac",
+      "target": "class"
+    },
+    "ccpp": {
+      "original_rows": 9568,
+      "duplicate_rows_removed": 41,
+      "rh_flagged_before_deduplication": 55,
+      "rh_rows_removed_after_deduplication": 55,
+      "overlap": 0,
+      "remaining_rows": 9472,
+      "archive_sha256": "cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a",
+      "target": "PE"
+    }
+  }
+}

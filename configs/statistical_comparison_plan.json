@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "recorded_on": "2026-11-23",
+  "status": "student-approved paired bootstrap settings and normalized multi-criteria weights; utility normalization, sensitivity grid and actual execution pending",
+  "context": {
+    "dataset": "QSAR classification",
+    "partition": "fixed validation",
+    "rows": 158,
+    "models_available": [
+      "logistic_regression",
+      "gaussian_nb",
+      "knn",
+      "decision_tree",
+      "random_forest",
+      "adaboost",
+      "gradient_boosting",
+      "dummy_classifier"
+    ],
+    "hyperparameters": "choose via fixed training CV Accuracy only; freeze before use of validation",
+    "test_set": "off limits until final freeze"
+  },
+  "paired_bootstrap": {
+    "paired": true,
+    "resampling_unit": "validation observation row ID",
+    "bootstrap_sample_n": 158,
+    "resample_indices": "same indices for both models in every replicate",
+    "candidate_comparisons": [
+      "best_Q2_non_tree_vs_best_ensemble_by_cv",
+      "all_28_pairs_including_dummy",
+      "six_pairs_among_four_preselected_models"
+    ],
+    "primary_metric_options": [
+      "macro_f1",
+      "accuracy"
+    ],
+    "replicates_options": [
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "ci_confidence_options": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "ci_method_proposed": "percentile two sided; compare signed metric difference A minus B and preserve zero",
+    "seed_proposed": 42,
+    "multiple_comparisons": "all pairs are exploratory; do not interpret 28 unadjusted intervals as familywise significance",
+    "stratification": "ordinary paired row bootstrap (stratified resampling by class optional but changes target)",
+    "fit_cost": 0,
+    "other_notes": "no retraining per bootstrap replicate; 158 predictions per candidate reused",
+    "approved_protocol": {
+      "comparison_scope": "all_pairs",
+      "model_count": 8,
+      "comparisons": 28,
+      "metric": "macro_f1",
+      "n_resamples": 2000,
+      "confidence_level": 0.95,
+      "paired": true,
+      "method": "percentile",
+      "seed": 42,
+      "validation_rows": 158,
+      "resampling_unit": "validation_row_id",
+      "pair_difference": "MacroF1_A - MacroF1_B",
+      "no_model_refits": true
+    },
+    "repeat_count_across_pair_comparisons": 56000,
+    "technical_execution_note": "Draw 2000 shared row-resample index arrays (158 indices each); compute 8 model Macro-F1 scores per sample once; 28 paired differences per draw; percentile intervals at 2.5 and 97.5; no new model fits. Preserve both labels for macro calculation even if one disappears in a bootstrap sample; zero_division=0.",
+    "confidence_interpretation": "28 pointwise intervals only; exploratory and not familywise corrected; do not infer universal statistical superiority"
+  },
+  "weighted_model_selection": {
+    "criteria": [
+      "classification_cv_accuracy",
+      "relative_robustness_score",
+      "interpretability",
+      "training_inference_cost",
+      "implementation_complexity"
+    ],
+    "default_raw_weights": [
+      45,
+      30,
+      10,
+      10,
+      5
+    ],
+    "input_rule": "nonnegative raw values normalized to sum 100; user must approve",
+    "direction": "high is better for all after cost/complexity transformation",
+    "normalization_proposal": "freeze utility transforms and interpretability/cost/complexity rubrics before validation multi-criteria aggregation and final test; do not tune rubrics to favor a known winner",
+    "weight_sensitivity": "vary agreed weights and show winner stability, preserve performance and robustness component breakdown",
+    "status": "five normalized weights approved; normalization rubrics and sensitivity grid not approved",
+    "approved_weights": {
+      "criteria": [
+        "classification_cv_accuracy",
+        "relative_robustness_score",
+        "interpretability",
+        "training_inference_cost",
+        "implementation_complexity"
+      ],
+      "exact_integer_ratio": [
+        10,
+        7,
+        3,
+        2,
+        1
+      ],
+      "normalized_fraction": [
+        0.43478260869565216,
+        0.30434782608695654,
+        0.13043478260869565,
+        0.08695652173913043,
+        0.043478260869565216
+      ],
+      "user_display_percent_rounded_4dp": [
+        43.4783,
+        30.4348,
+        13.0435,
+        8.6957,
+        4.3478
+      ],
+      "all_weights_sum_to_one": true
+    }
+  },
+  "budget": {
+    "prior_projected_fits": 8272,
+    "bootstrap_extra_fits": 0,
+    "robustness_extra_fits_assuming_finalists_cached": 0,
+    "finalist_refits_excluded": true,
+    "learning_curves_excluded": true,
+    "bootstrap_resampled_datasets": 2000,
+    "bootstrap_pairwise_difference_evaluations": 56000,
+    "comparison_pairs": 28
+  },
+  "approved_on": "2026-11-23",
+  "student_approved": {
+    "bootstrap": {
+      "comparison_scope": "all_pairs",
+      "model_count": 8,
+      "comparisons": 28,
+      "metric": "macro_f1",
+      "n_resamples": 2000,
+      "confidence_level": 0.95,
+      "paired": true,
+      "method": "percentile",
+      "seed": 42,
+      "validation_rows": 158,
+      "resampling_unit": "validation_row_id",
+      "pair_difference": "MacroF1_A - MacroF1_B",
+      "no_model_refits": true
+    },
+    "weights": {
+      "criteria": [
+        "classification_cv_accuracy",
+        "relative_robustness_score",
+        "interpretability",
+        "training_inference_cost",
+        "implementation_complexity"
+      ],
+      "exact_integer_ratio": [
+        10,
+        7,
+        3,
+        2,
+        1
+      ],
+      "normalized_fraction": [
+        0.43478260869565216,
+        0.30434782608695654,
+        0.13043478260869565,
+        0.08695652173913043,
+        0.043478260869565216
+      ],
+      "user_display_percent_rounded_4dp": [
+        43.4783,
+        30.4348,
+        13.0435,
+        8.6957,
+        4.3478
+      ],
+      "all_weights_sum_to_one": true
+    }
+  }
+}

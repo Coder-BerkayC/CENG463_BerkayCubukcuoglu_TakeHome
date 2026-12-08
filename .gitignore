@@ -1,0 +1,21 @@
+# Never publish new local runs or private inputs
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+reproduction_runs/
+scratch/
+data/raw/
+data/private_test/
+data/prepared/*
+!data/prepared/qsar_train.csv
+!data/prepared/qsar_validation.csv
+!data/prepared/ccpp_train.csv
+!data/prepared/ccpp_validation.csv
+.env
+*.key
+*.pem
+*.aux
+*.log
+*.toc
+*.out

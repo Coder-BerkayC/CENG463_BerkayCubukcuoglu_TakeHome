@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "approved_on": "2026-11-20",
+  "status": "student-approved objectives and tie-break; technical metric conventions proposed; no execution",
+  "objectives": {
+    "classification": {
+      "metric": "accuracy",
+      "direction": "maximize"
+    },
+    "regression": {
+      "metric": "rmse",
+      "direction": "minimize"
+    },
+    "aggregation": "arithmetic mean of 10 training-only CV fold scores",
+    "tie_breaking": "lower SD of same objective across folds"
+  },
+  "classification": {
+    "required": [
+      "accuracy",
+      "macro_f1",
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "confusion_matrix",
+      "roc_auc",
+      "pr_auc"
+    ],
+    "additional_proposed": [
+      "average_precision",
+      "balanced_accuracy"
+    ],
+    "conventions_proposed": {
+      "positive_label": "RB",
+      "class_order": [
+        "NRB",
+        "RB"
+      ],
+      "pr_auc": "trapezoid area under precision-recall curve (reported separately from average precision)",
+      "zero_division": 0,
+      "score_source": "positive-class probability or decision score; identify source",
+      "threshold": "estimator default; no extra threshold search",
+      "confusion_matrix": "rows true, columns predicted"
+    }
+  },
+  "regression": {
+    "required": [
+      "mae",
+      "rmse",
+      "r2"
+    ],
+    "additional_proposed": [
+      "mse"
+    ],
+    "units": {
+      "mae": "MW",
+      "rmse": "MW",
+      "mse": "MW^2",
+      "r2": "dimensionless"
+    },
+    "predictions": "inverse MLP target scaling before scoring"
+  },
+  "technical_proposal": {
+    "cv_sd": "sample standard deviation ddof=1; report mean and SD; unrounded values for ranking",
+    "secondary_tie": "stable canonical candidate key only if mean and SD exactly equal",
+    "failed_or_nonfinite_fold": "record and disqualify incomplete candidate; review failures, never silently replace",
+    "validation": "fixed holdout after CV tuning; no held-out test before freeze",
+    "q5_final_selection": "separate multi-criteria decision, robustness macro-F1 required regardless of accuracy objective",
+    "cost": "compute additional metrics from saved predictions, no extra fit; preserve per-fold scores, OOF predictions and runtime",
+    "status": "conventions proposed for implementation review"
+  }
+}

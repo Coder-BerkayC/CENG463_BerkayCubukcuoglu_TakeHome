@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-08",
+  "status": "student-requested post-results eligibility sensitivity analysis; preserve original selection evidence; final test not authorized",
+  "user_prompts": [
+    "knka dummy classifier bu metriklerde bir noktada sonuncu çıkmalı yani recall precision gibi metriklere threshold koysak zaten net sonuncu olurdu metrik kısmındaki tasarımı bidaha versene bana",
+    "sen bu son yorumu ve düzeltmeyi ekle rapora anlamlı bir metric koyalım bence recall veya precisionda da literatürden araştır hangi seviye threshold mantıklıysa onu seçelim referanslayıp"
+  ],
+  "source_commit": "fef6df357ffc973f55dc4040e21cdb0ee15efe3b",
+  "original_q5_evidence_commit": "162c941d8a9ab8acdd5a86fe3a2fa4ed2d6e05cf",
+  "reference": {
+    "authors": "Worth, A.; Lapenna, S.; Lo Piparo, E.; Mostrag-Szlichtyng, A.; Serafimova, R.",
+    "year": 2011,
+    "title": "A Framework for assessing in silico Toxicity Predictions: Case Studies with selected Pesticides",
+    "publication": "European Commission Joint Research Centre, EUR 24705 EN",
+    "doi": "10.2788/29048",
+    "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC62586/lbna24705enc.pdf",
+    "location": "section 1.4.2, printed p. 9 (PDF page 11)",
+    "support": "Cooper statistics should be meaningfully above a predefined threshold, typically 50%; context-dependent. Not a universal regulatory acceptance threshold, not specifically a mandatory four-metric CV rule."
+  },
+  "rule": {
+    "partition": "training-only 10-fold CV means, Q2 published cv_summary.csv",
+    "metrics": [
+      "NRB_precision",
+      "NRB_recall",
+      "RB_precision",
+      "RB_recall"
+    ],
+    "comparison": "strictly greater than",
+    "threshold": 0.5,
+    "combination": "all four",
+    "threshold_type": "model eligibility, not prediction probability threshold",
+    "ranking": "preserve original eight-model rank utilities and scores; eligible models first in original score/tie order, ineligible candidates retained as baseline/diagnostics only; same policy for each existing sensitivity scenario",
+    "limitations": "Post-results amendment motivated by student observation. Point estimates only; no statistical significance test against 0.5, no claim of chance baseline for precision under class imbalance, no claim of regulatory adequacy. No hyperparameter/weight/rank recomputation or threshold sweep.",
+    "final_test_authorized": false
+  },
+  "models": [
+    {
+      "model": "gradient_boosting",
+      "original_rank": 1,
+      "original_score": 0.5838509316770186,
+      "metrics": {
+        "NRB_precision": 0.889894366424247,
+        "NRB_recall": 0.9323979591836734,
+        "RB_precision": 0.8544576471922009,
+        "RB_recall": 0.7701666666666667
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 1
+    },
+    {
+      "model": "logistic_regression",
+      "original_rank": 2,
+      "original_score": 0.546583850931677,
+      "metrics": {
+        "NRB_precision": 0.908197711554557,
+        "NRB_recall": 0.8934948979591837,
+        "RB_precision": 0.799017094017094,
+        "RB_recall": 0.8228333333333333
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 2
+    },
+    {
+      "model": "random_forest",
+      "original_rank": 4,
+      "original_score": 0.5403726708074534,
+      "metrics": {
+        "NRB_precision": 0.8896985421473109,
+        "NRB_recall": 0.926232993197279,
+        "RB_precision": 0.8426235254751878,
+        "RB_recall": 0.7706666666666666
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 3
+    },
+    {
+      "model": "adaboost",
+      "original_rank": 5,
+      "original_score": 0.5341614906832298,
+      "metrics": {
+        "NRB_precision": 0.8892192367636614,
+        "NRB_recall": 0.9118622448979592,
+        "RB_precision": 0.8171305216522609,
+        "RB_recall": 0.7741666666666667
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 4
+    },
+    {
+      "model": "knn",
+      "original_rank": 6,
+      "original_score": 0.5,
+      "metrics": {
+        "NRB_precision": 0.8799819487332075,
+        "NRB_recall": 0.9139455782312925,
+        "RB_precision": 0.8177425243875641,
+        "RB_recall": 0.7498333333333334
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 5
+    },
+    {
+      "model": "gaussian_nb",
+      "original_rank": 7,
+      "original_score": 0.4658385093167702,
+      "metrics": {
+        "NRB_precision": 0.9460385437958967,
+        "NRB_recall": 0.6781037414965987,
+        "RB_precision": 0.5963127857928885,
+        "RB_recall": 0.9238333333333333
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 6
+    },
+    {
+      "model": "decision_tree",
+      "original_rank": 8,
+      "original_score": 0.2826086956521739,
+      "metrics": {
+        "NRB_precision": 0.8938463787694294,
+        "NRB_recall": 0.8645833333333334,
+        "RB_precision": 0.7566846917088006,
+        "RB_recall": 0.794
+      },
+      "eligible": true,
+      "failed_metrics": [],
+      "eligibility_order": 7
+    },
+    {
+      "model": "dummy_classifier",
+      "original_rank": 3,
+      "original_score": 0.546583850931677,
+      "metrics": {
+        "NRB_precision": 0.6630507219548317,
+        "NRB_recall": 1,
+        "RB_precision": 0,
+        "RB_recall": 0
+      },
+      "eligible": false,
+      "failed_metrics": [
+        "RB_precision",
+        "RB_recall"
+      ],
+      "eligibility_order": 8
+    }
+  ],
+  "sensitivity": [
+    {
+      "scenario": "baseline",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5838509316770186
+    },
+    {
+      "scenario": "accuracy_minus20",
+      "original_winner": "dummy_classifier",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.54421768707483
+    },
+    {
+      "scenario": "accuracy_plus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.6171428571428571
+    },
+    {
+      "scenario": "robustness_minus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.6031746031746031
+    },
+    {
+      "scenario": "robustness_plus20",
+      "original_winner": "dummy_classifier",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5667447306791569
+    },
+    {
+      "scenario": "interpretability_minus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5956632653061225
+    },
+    {
+      "scenario": "interpretability_plus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.572639225181598
+    },
+    {
+      "scenario": "cost_minus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5865992414664981
+    },
+    {
+      "scenario": "cost_plus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5811965811965812
+    },
+    {
+      "scenario": "simplicity_minus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5877192982456141
+    },
+    {
+      "scenario": "simplicity_plus20",
+      "original_winner": "gradient_boosting",
+      "eligible_winner": "gradient_boosting",
+      "eligible_winner_original_score": 0.5800492610837439
+    }
+  ],
+  "original_winner": "gradient_boosting",
+  "eligible_winner": "gradient_boosting",
+  "eligible_winner_count": 11,
+  "new_fits": 0,
+  "test_access": "none",
+  "report_status": "source and quantitative evidence for student's own report; not finished exam prose"
+}

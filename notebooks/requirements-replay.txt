@@ -1,0 +1,9 @@
+# Notebook replay only; full original experiments use ../requirements.txt and recorded environment logs.
+# Observed final run versions: Python 3.12.15; NumPy 2.3.5; pandas 2.2.3.
+# Notebook UI/kernel versions were not recorded in that final run.
+numpy==2.3.5
+pandas==2.2.3
+ipython
+jupyter
+nbformat
+nbclient

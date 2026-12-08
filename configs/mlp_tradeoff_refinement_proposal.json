@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-28",
+  "status": "approved 2026-11-28; implementation and execution pending",
+  "student_prompt": "bu bağımsız veri üzerinde yaptığımız sonuçlarda tradeoff olarak 2 taraftan da çok vermeden seçmeyi planladığım modeller aslında şunlar 3, 11, 10  çünkü val-train vs val ortasına 1x1 bi çizgi çeksek ortaya en yakınlar genelleme performansı en iyi olanlar onlar üstünden birazcık daha fine tune yapabiliriz bence. Sonra da test datasıyla deneriz.",
+  "student_shortlist": [
+    "SENS_03",
+    "SENS_11",
+    "SENS_10"
+  ],
+  "evidence_commit": "bf96980b3bd80648619e690db1d478d014efd82f",
+  "common": {
+    "architecture": [
+      96,
+      48
+    ],
+    "activation": "ReLU",
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "batch_size": 64,
+    "scaler": "mean_normalization",
+    "weight_decay": 0,
+    "outer_seed": 42,
+    "inner_seed": 42,
+    "inner_monitor_fraction": 0.15,
+    "max_epochs": 1000,
+    "patience": 50,
+    "min_delta_MW2": 0.001,
+    "precision": "CPU float64"
+  },
+  "new_recipes": [
+    {
+      "anchor": "SENS_03",
+      "axis": "explicit_L2",
+      "values": [
+        0.00005,
+        0.000075,
+        0.000125,
+        0.00015
+      ],
+      "dropout": 0
+    },
+    {
+      "anchors": [
+        "SENS_10",
+        "SENS_11"
+      ],
+      "axis": "dropout",
+      "values": [
+        0.125,
+        0.15,
+        0.175
+      ],
+      "l2_lambda": 0
+    }
+  ],
+  "protocol": {
+    "training": "same original ten outer folds, inner optimization/monitor plus fresh outer refit; preserve historical weights; new immutable phase",
+    "validation": "development validation only; compare seven newly fitted recipes with three previously scored anchors; reuse anchor metrics and replay new snapshots; final test locked",
+    "tradeoff": {
+      "method": "weighted Euclidean distance to fixed normalized ideal (0,0); lower is better; descriptive ranking, student owns final choice",
+      "weights": {
+        "rmse": 0.5,
+        "gap": 0.5
+      },
+      "bounds": {
+        "rmse": [
+          3.990160802946053,
+          4.39098639574109
+        ],
+        "gap": [
+          0.2104175516106297,
+          0.5978220586269356
+        ]
+      },
+      "clipping": false,
+      "tie": "lower validation RMSE, then recipe ID"
+    },
+    "final_test": "freeze final recipe(s), epoch policy and evaluation method after development comparisons; one separately authorized untouched test run"
+  },
+  "accounting": {
+    "verified_completed": 10680,
+    "new_recipes": 7,
+    "monitor_fits": 70,
+    "outer_refits": 70,
+    "new_fits": 140,
+    "conditional_after": 10820,
+    "prior_downstream_planned": 158,
+    "conditional_total": 10978,
+    "validation_inference_new_snapshots": 70,
+    "cumulative_cap": null
+  },
+  "approval": {
+    "approved": true,
+    "prompt": "tradeoff 50 50 iyi şu an. deneyleri de onaylıyorum."
+  }
+}

@@ -1,0 +1,5 @@
+feature,dtype,missing,parse_failures,infinite
+AT,float64,0,0,0
+V,float64,0,0,0
+AP,float64,0,0,0
+RH,float64,0,0,0

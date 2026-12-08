@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,placeins,microtype}
+\usepackage{xcolor}
+\usepackage{float}
+
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\reviewnote}[1]{\par\noindent\textcolor{black!75}{\textbf{Author review:} #1}\par}
+\title{\textbf{CENG 463 Machine Learning}\\Take-Home Midterm Examination\\\large QSAR Classification and Combined Cycle Power Plant Regression}
+\author{Berkay Çubukcuoğlu\\Student ID: \textit{[enter student ID]}\\Instructor: Prof. Dr. Aytuğ Onan}
+\date{Fall 2026--2027}
+\begin{document}
+\maketitle
+\begin{center}\small Working manuscript for author review. Not a final submission.\end{center}
+\tableofcontents
+\clearpage
+
+\textbf{Working manuscript for author review.} Existing student statements and previously recorded translations, numerical evidence, and mechanically arranged figures and tables. The student must complete and approve the scientific interpretation and disclosure. Not a submission-ready document.\par
+
+\section{Introduction, research questions, and datasets}
+\textbf{Student source extract: CCPP dataset choice} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q1_STUDENT_NOTES.md}{Q1 notes})\par
+
+\begin{quote}\small
+As a chemical engineer, I thought that if the model produced unreasonable results, my ability to interpret them would be better. I also looked at the distributions and tried to choose a dataset that would not require a very deep neural network, because only the CPU is available on my computer. I wanted a dataset that would allow me to apply the concepts correctly and solve the problem using architectures that would not require heavy computation. You can also include our previous evaluations of the data.\par
+\end{quote}
+
+\textbf{Student source extract: QSAR dataset choice} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q1_STUDENT_NOTES.md}{Q1 notes})\par
+
+\begin{quote}\small
+In my opinion, having many features is better than having few features when testing different architectures. In particular, we were able to challenge architectures such as decision trees and try different architectures. Moreover, the dataset was relatively problem-free, or rather, it was a high-quality dataset. That is why I chose it.\par
+\end{quote}
+
+\reviewnote{Student: prepare research questions and final introduction.}
+\textbf{Dataset scope.} QSAR biodegradation (UCI 254): experimentally labeled ready biodegradable (RB) or not ready biodegradable (NRB); 41 numerical descriptors (17 floating-point, 24 integer). Raw class counts: 356 RB, 699 NRB. Clean counts: 354 RB, 698 NRB. CCPP (UCI 294): four numerical predictors, AT (°C), V (cm Hg), AP (mbar), RH (\%), and continuous output PE (MW), full-load hourly observations from 2006–2011. The five workbook sheets contain the same row multiset; only Sheet1 was used. No missing cells or targets, numeric parse failures, infinite values or contradictory identical predictor groups were observed in either source audit. Data provenance: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/data/DATA_SOURCES.md}{data provenance and UCI references}. QSAR UCI 254 DOI 10.24432/C5H60M; CCPP UCI 294 DOI 10.24432/C5002N. Both CC BY 4.0.\par
+
+\FloatBarrier
+\section{Data audit, preprocessing, and leakage controls}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0838\linewidth}>{\raggedright\arraybackslash}p{0.0570\linewidth}>{\raggedright\arraybackslash}p{0.0658\linewidth}>{\raggedright\arraybackslash}p{0.0923\linewidth}>{\raggedright\arraybackslash}p{0.1655\linewidth}>{\raggedright\arraybackslash}p{0.1785\linewidth}>{\raggedright\arraybackslash}p{0.0658\linewidth}>{\raggedright\arraybackslash}p{0.1084\linewidth}>{\raggedright\arraybackslash}p{0.0570\linewidth}@{}}
+\caption{Dataset audit and partition sizes}\label{tab:1}\\
+\toprule
+\textbf{Dataset} & \textbf{Raw} & \textbf{Clean} & \textbf{Features} & \textbf{Duplicates removed} & \textbf{RH anomalies removed} & \textbf{Train} & \textbf{Validation} & \textbf{Test} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Dataset} & \textbf{Raw} & \textbf{Clean} & \textbf{Features} & \textbf{Duplicates removed} & \textbf{RH anomalies removed} & \textbf{Train} & \textbf{Validation} & \textbf{Test} \\
+\midrule\endhead
+\midrule\multicolumn{9}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+qsar & 1055 & 1052 & 41 & 3 & 0 & 736 & 158 & 158 \\
+ccpp & 9568 & 9472 & 4 & 41 & 55 & 6630 & 1421 & 1421 \\
+\end{longtable}
+}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2105\linewidth}>{\raggedright\arraybackslash}p{0.1379\linewidth}>{\raggedright\arraybackslash}p{0.2352\linewidth}>{\raggedright\arraybackslash}p{0.2105\linewidth}>{\raggedright\arraybackslash}p{0.1278\linewidth}@{}}
+\caption{Controlled leakage diagnostic}\label{tab:2}\\
+\toprule
+\textbf{Leakage arm} & \textbf{Partition} & \textbf{First scaler fit rows} & \textbf{Estimator fit rows} & \textbf{RMSE (MW)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Leakage arm} & \textbf{Partition} & \textbf{First scaler fit rows} & \textbf{Estimator fit rows} & \textbf{RMSE (MW)} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+VALID & train & 6630 & 6630 & 4.2306 \\
+VALID & validation & 6630 & 6630 & 4.4178 \\
+INVALID\_\allowbreak{}DIAGNOSTIC & train & 8051 & 6630 & 4.2306 \\
+INVALID\_\allowbreak{}DIAGNOSTIC & validation & 8051 & 6630 & 4.4178 \\
+\end{longtable}
+}
+
+The measured validation RMSE difference (invalid minus valid) was 0.000003266402238466526 MW; four-decimal display rounding masks this difference. The first scaler in the invalid arm used the train and validation predictors, while the estimator and subsequent scaling step remained training-only. This is a CCPP regression diagnostic within Q1, not a QSAR classification leakage experiment.\par
+
+Exact leakage values: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q1/leakage_evidence/leakage_metrics.csv}{leakage\_\allowbreak{}metrics.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q1/leakage_evidence/validation_delta.csv}{validation\_\allowbreak{}delta.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q1/leakage_evidence/scaler_statistics.csv}{scaler\_\allowbreak{}statistics.csv}. The invalid diagnostic is never eligible for model selection. Source for sampling and diagram: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q1/leakage_evidence/sampling_comparison.csv}{sampling\_\allowbreak{}comparison.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q1/leakage_evidence/protocol.svg}{protocol.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q1/leakage_evidence/dataset_audit.csv}{dataset\_\allowbreak{}audit.csv}.\par
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-01.pdf}
+\caption{Q1 protocol}\label{fig:01}
+\end{figure}
+
+\textbf{Student source extract: preprocessing} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q1_STUDENT_NOTES.md}{Q1 notes})\par
+
+\begin{quote}\small
+1. To see which normalization method works better with our data and architecture.\par
+2. When KNN is not normalized, some Euclidean distances may be perceived as excessively important because of feature scales, while others may be perceived as unimportant. As I recall, decision trees do not make decisions based on scale, so normalization is not equally important for KNN and decision trees.\par
+3. I did not understand what was meant by scaler parameters, but I thought the reason was to avoid data leakage. If information from data other than the training data enters the architecture construction process, that constitutes data leakage.\par
+\end{quote}
+
+\textbf{Student source extract: latest generalization concern} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q1_STUDENT_NOTES.md}{Q1 notes})\par
+
+\begin{quote}\small
+\textbf{Faithful English rendering of student meaning:} The student's concern is that fitting all fine numerical relationships in training can make predictions sensitive to small changes in relationships in validation, test, or unseen data. The student proposes architectural robustness or data engineering that represents relevant relationships more thoroughly, so that the model can generalize using physical relationships.\par
+\end{quote}
+
+\reviewnote{Student review: previous Q1 comments and separately recorded technical qualifications.}
+
+
+
+\textbf{Sampling comparison (Q1b; class counts and absolute deviation from overall proportion).}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2548\linewidth}>{\raggedright\arraybackslash}p{0.1280\linewidth}>{\raggedright\arraybackslash}p{0.0673\linewidth}>{\raggedright\arraybackslash}p{0.0673\linewidth}>{\raggedright\arraybackslash}p{0.0886\linewidth}>{\raggedright\arraybackslash}p{0.0886\linewidth}>{\raggedright\arraybackslash}p{0.2033\linewidth}@{}}
+\caption{Class proportion deviations}\label{tab:3}\\
+\toprule
+\textbf{Sampling} & \textbf{Partition} & \textbf{NRB} & \textbf{RB} & \textbf{NRB \%} & \textbf{RB \%} & \textbf{Abs. deviation (pp)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Sampling} & \textbf{Partition} & \textbf{NRB} & \textbf{RB} & \textbf{NRB \%} & \textbf{RB \%} & \textbf{Abs. deviation (pp)} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+stratified & train & 488 & 248 & 66.304 & 33.696 & 0.045 \\
+stratified & validation & 105 & 53 & 66.456 & 33.544 & 0.106 \\
+stratified & test & 105 & 53 & 66.456 & 33.544 & 0.106 \\
+ordinary\_\allowbreak{}random\_\allowbreak{}comparison & train & 495 & 241 & 67.255 & 32.745 & 0.906 \\
+ordinary\_\allowbreak{}random\_\allowbreak{}comparison & validation & 105 & 53 & 66.456 & 33.544 & 0.106 \\
+ordinary\_\allowbreak{}random\_\allowbreak{}comparison & test & 98 & 60 & 62.025 & 37.975 & 4.324 \\
+\end{longtable}
+}
+
+
+
+\FloatBarrier
+\section{Methods and experimental design (Questions 1–5)}
+\subsection{Frozen classification recipes}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0850\linewidth}>{\raggedright\arraybackslash}p{0.1654\linewidth}>{\raggedright\arraybackslash}p{0.3417\linewidth}>{\raggedright\arraybackslash}p{0.3417\linewidth}@{}}
+\caption{Frozen classification recipes}\label{tab:4}\\
+\toprule
+\textbf{Model} & \textbf{Scaler} & \textbf{Explicit parameters} & \textbf{Additional preprocessing} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Scaler} & \textbf{Explicit parameters} & \textbf{Additional preprocessing} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & passthrough & \{\} & None recorded \\
+LR & standard\allowbreak{}ization & \{"C":\allowbreak{}0.1,\allowbreak{}"solver\_\allowbreak{}regularization":\allowbreak{}\{"l1\_\allowbreak{}ratio":\allowbreak{}0,\allowbreak{}"solver":\allowbreak{}"liblinear"\}\} & \{"degree":\allowbreak{}2,\allowbreak{}"include\_\allowbreak{}bias":\allowbreak{}false,\allowbreak{}"interaction\_\allowbreak{}only":\allowbreak{}false,\allowbreak{}"kind":\allowbreak{}"polynomial",\allowbreak{}"order":\allowbreak{}"standard\_\allowbreak{}scaler\_\allowbreak{}then\_\allowbreak{}polynomial\_\allowbreak{}then\_\allowbreak{}standard\_\allowbreak{}scaler"\} \\
+GNB & robust\_\allowbreak{}iqr & \{"var\_\allowbreak{}smoothing":\allowbreak{}0.0001\} & None recorded \\
+KNN & mean\_\allowbreak{}normali\allowbreak{}zation & \{"n\_\allowbreak{}neighbors":\allowbreak{}6,\allowbreak{}"p":\allowbreak{}1,\allowbreak{}"weights":\allowbreak{}"uniform"\} & None recorded \\
+DT & unit\_\allowbreak{}vector\_\allowbreak{}l2 & \{"criterion":\allowbreak{}"gini",\allowbreak{}"max\_\allowbreak{}depth":\allowbreak{}8,\allowbreak{}"min\_\allowbreak{}samples\_\allowbreak{}leaf":\allowbreak{}3,\allowbreak{}"min\_\allowbreak{}samples\_\allowbreak{}split":\allowbreak{}10\} & None recorded \\
+RF & unit\_\allowbreak{}vector\_\allowbreak{}l2 & \{"max\_\allowbreak{}depth":\allowbreak{}9,\allowbreak{}"max\_\allowbreak{}features":\allowbreak{}0.5,\allowbreak{}"n\_\allowbreak{}estimators":\allowbreak{}100\} & None recorded \\
+AB & unit\_\allowbreak{}vector\_\allowbreak{}l2 & \{"estimator\_\allowbreak{}\_\allowbreak{}max\_\allowbreak{}depth":\allowbreak{}2,\allowbreak{}"learning\_\allowbreak{}rate":\allowbreak{}0.5,\allowbreak{}"n\_\allowbreak{}estimators":\allowbreak{}200\} & None recorded \\
+GB & unit\_\allowbreak{}vector\_\allowbreak{}l2 & \{"learning\_\allowbreak{}rate":\allowbreak{}0.1,\allowbreak{}"max\_\allowbreak{}depth":\allowbreak{}3,\allowbreak{}"n\_\allowbreak{}estimators":\allowbreak{}100,\allowbreak{}"subsample":\allowbreak{}0.7\} & None recorded \\
+\end{longtable}
+}
+
+\reviewnote{Student: write the scientific description of methods using the approved recipes. Factory defaults are not repeated in this table.}
+Sources: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/DECISIONS.md}{decisions}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/candidate_configs.json}{classification configs}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/regression_metrics.csv}{regression metrics}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/candidate_configs.json}{tree candidate configs}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/robustness.json}{robustness config}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/statistical_comparison_plan.json}{statistics}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/rank_scoring_proposal.json}{rank scoring}.\par
+All code, configs, and manifests remain linked in the existing repository. No new model training.\par
+
+\subsection{Regression candidates and preprocessing}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2855\linewidth}>{\raggedright\arraybackslash}p{0.6725\linewidth}@{}}
+\caption{Selected regression configurations}\label{tab:5}\\
+\toprule
+\textbf{Model} & \textbf{Selected configuration} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Selected configuration} \\
+\midrule\endhead
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy Regressor & Median target; passthrough \\
+OLS & Degree 3 polynomial; standard scaler, polynomial expansion, standard scaler \\
+Ridge & Degree 2 polynomial; same scaling sequence; alpha = 1 \\
+Lasso & Degree 2 polynomial; same scaling sequence; alpha = 0.0001 \\
+MLP (TRADE\_\allowbreak{}05) & PyTorch AdamW; architecture 4, 96, 48, 1; dropout 0.125; ten frozen CV snapshots, no final refit \\
+\end{longtable}
+}
+
+Sources: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/q3_evidence.json}{Q3 configuration}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/trade05_final_test_freeze.json}{TRADE\_\allowbreak{}05 test freeze}. These are selected explicit recipes, not a claim that all other hyperparameters were identical.\par
+
+\FloatBarrier
+\section{Validation scheme, tuning grids, random seeds, and computing environment}
+
+\subsection{Initial approved search spaces}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4051\linewidth}>{\raggedright\arraybackslash}p{0.5529\linewidth}@{}}
+\caption{Initial hyperparameter search spaces}\label{tab:6}\\
+\toprule
+\textbf{Family} & \textbf{Initial search dimensions} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Family} & \textbf{Initial search dimensions} \\
+\midrule\endhead
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+LR & C: 0.1, 1, 10; liblinear L1 and L2, lbfgs L2 \\
+GNB & var\_\allowbreak{}smoothing: 1e-11, 1e-9, 1e-7 \\
+KNN & Neighbors 3, 5, 9; uniform/distance; Minkowski p=2 \\
+DT & Gini/entropy; depth 3, 10; min leaf 1, 5; min split 2, 10 \\
+RF & Trees 50, 100; depth 5, unrestricted; max features sqrt, 0.5 \\
+AB & Estimators 50, 100; learning rate 0.1, 1; base depth 1 \\
+GB & Estimators 50, 100; learning rate 0.05, 0.1; depth 1, 3; subsample 1 \\
+Ridge & Alpha 0.01, 0.1, 1, 10, 100 \\
+Lasso & Alpha 0.0001, 0.001, 0.01, 0.1, 1 \\
+MLP & Architectures [16], [32,16], [64,32]; ReLU, Tanh, Sigmoid, SiLU; AdamW LR 0.001/0.003, batch 64/128; LBFGS LR 0.5/0.1 \\
+Dummy classifiers and regressors & Prior class or median; no scaler \\
+\end{longtable}
+}
+
+Original grids: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/search_spaces_batch1.json}{batch 1}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/search_spaces_batch2.json}{batch 2}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/search_spaces_batch3.json}{batch 3}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/search_spaces_batch4.json}{batch 4}. Six scaler alternatives were included in the initial non-dummy search. Later polynomial, pruning, architecture, early-stopping and other refinement stages are recorded in \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/DECISIONS.md}{decision history} and \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/FIT_BUDGET.md}{fit accounting}; selected recipes differ from initial grids. Use the exact committed configuration and ledger for reproduction, not only the summary above.\par
+
+Selection objective: maximize mean ten-fold CV Accuracy for classification and minimize mean CV RMSE for regression; lower sample SD breaks equal-objective ties. RB is the positive class. PR AUC is trapezoidal area, reported separately from average precision; per-class metrics use zero-division = 0. See \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/evaluation_metrics.json}{evaluation metrics}.\par
+\begin{equation}\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}.\label{eq:rmse}\end{equation}
+\begin{equation}\mathrm{MacroF1}=\frac{1}{2}\left(F1_{\mathrm{NRB}}+F1_{\mathrm{RB}}\right),\quad F1_c=\frac{2P_cR_c}{P_c+R_c}.\label{eq:f1}\end{equation}
+
+
+\textbf{Student source extract: CV comparability and stability} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q2_STUDENT_NOTES.md}{Q2 notes})\par
+
+\begin{quote}\small
+1. Changing the folds would have made the trained models incomparable if we had used different folds.\par
+2. We needed to select a metric, and we chose this one so that we could use all the folds in model selection.\par
+3. If something is to be designed to address the remaining error, it makes more sense to choose a more stable model. If the standard deviation were larger, the distribution would spread out and controlling the errors would become more difficult.\par
+\end{quote}
+
+\reviewnote{Student review: CV within the 70\% training partition, not 85\%.}
+Split 70/15/15, 10-fold training-only CV, seed 42. Source: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/split.json}{split}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/split/split_summary.json}{split summary}. Final local evidence log: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/logs/qsar_final_test_20261208T172005Z.txt}{QSAR run}: Python 3.12.15, torch 2.10.0+cpu, NumPy 2.3.5, pandas 2.2.3, sklearn 1.9.1; 149 software tests passed, 20 warnings. 10,869 historical real fits; no new final-test fits. Do not claim all fits used exactly this environment without checking historical logs. \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/FIT_BUDGET.md}{Fit accounting}.\par
+
+\FloatBarrier
+\section{Results and interpretation}
+\subsection{Q2 and Q4 classification}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0826\linewidth}>{\raggedright\arraybackslash}p{0.1821\linewidth}>{\raggedright\arraybackslash}p{0.1360\linewidth}>{\raggedright\arraybackslash}p{0.1457\linewidth}>{\raggedright\arraybackslash}p{0.1993\linewidth}>{\raggedright\arraybackslash}p{0.1643\linewidth}@{}}
+\caption{Cross-validation and validation performance}\label{tab:7}\\
+\toprule
+\textbf{Model} & \textbf{CV accuracy (\%)} & \textbf{CV SD (pp)} & \textbf{CV Macro F1} & \textbf{Val. accuracy (\%)} & \textbf{Val. Macro F1} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{CV accuracy (\%)} & \textbf{CV SD (pp)} & \textbf{CV Macro F1} & \textbf{Val. accuracy (\%)} & \textbf{Val. Macro F1} \\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & 66.31 & 0.47 & 0.3987 & 66.46 & 0.3992 \\
+LR & 86.97 & 3.10 & 0.8555 & 84.81 & 0.8312 \\
+GNB & 76.09 & 5.42 & 0.7561 & 73.42 & 0.7314 \\
+KNN & 85.88 & 4.23 & 0.8374 & 83.54 & 0.8118 \\
+DT & 84.11 & 3.92 & 0.8244 & 76.58 & 0.7431 \\
+RF & 87.37 & 4.27 & 0.8546 & 84.81 & 0.8263 \\
+AB & 86.55 & 3.85 & 0.8470 & 82.28 & 0.7993 \\
+GB & 87.78 & 4.17 & 0.8592 & 87.97 & 0.8632 \\
+\end{longtable}
+}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1126\linewidth}>{\raggedright\arraybackslash}p{0.1284\linewidth}>{\raggedright\arraybackslash}p{0.1284\linewidth}>{\raggedright\arraybackslash}p{0.1284\linewidth}>{\raggedright\arraybackslash}p{0.1284\linewidth}>{\raggedright\arraybackslash}p{0.1435\linewidth}>{\raggedright\arraybackslash}p{0.1284\linewidth}@{}}
+\caption{Classwise validation metrics}\label{tab:8}\\
+\toprule
+\textbf{Model} & \textbf{NRB P} & \textbf{NRB R} & \textbf{RB P} & \textbf{RB R} & \textbf{ROC AUC} & \textbf{PR AUC} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{NRB P} & \textbf{NRB R} & \textbf{RB P} & \textbf{RB R} & \textbf{ROC AUC} & \textbf{PR AUC} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & 0.6646 & 1.0000 & 0.0000 & 0.0000 & 0.5000 & 0.6677 \\
+LR & 0.8932 & 0.8762 & 0.7636 & 0.7925 & 0.8870 & 0.7407 \\
+GNB & 0.9565 & 0.6286 & 0.5618 & 0.9434 & 0.8952 & 0.8307 \\
+KNN & 0.8624 & 0.8952 & 0.7755 & 0.7170 & 0.8815 & 0.8257 \\
+DT & 0.8400 & 0.8000 & 0.6379 & 0.6981 & 0.7847 & 0.5696 \\
+RF & 0.8716 & 0.9048 & 0.7959 & 0.7358 & 0.9123 & 0.8705 \\
+AB & 0.8598 & 0.8762 & 0.7451 & 0.7170 & 0.8897 & 0.8234 \\
+GB & 0.8981 & 0.9238 & 0.8400 & 0.7925 & 0.9125 & 0.8642 \\
+\end{longtable}
+}
+Figures and tables: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/validation_confusion.svg}{validation\_\allowbreak{}confusion.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/roc.svg}{roc.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/pr.svg}{pr.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/validation_metrics.svg}{validation\_\allowbreak{}metrics.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/imbalance_comparison.svg}{imbalance\_\allowbreak{}comparison.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/oversampling_summary.csv}{oversampling\_\allowbreak{}summary.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/error_cases.csv}{error\_\allowbreak{}cases.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q2/classification_evidence/error_feature_context.csv}{error\_\allowbreak{}feature\_\allowbreak{}context.csv}.\par
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-02.pdf}
+\caption{Validation confusion matrices}\label{fig:02}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-03.pdf}
+\caption{Validation ROC}\label{fig:03}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-04.pdf}
+\caption{Validation PR}\label{fig:04}
+\end{figure}
+
+\textbf{Student source extract: metric relevance} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q2_STUDENT_NOTES.md}{Q2 notes})\par
+
+\begin{quote}\small
+3. I would say Macro F1, because this is a classification dataset, so metrics derived from the confusion matrix are more important. Furthermore, the dataset has an uneven distribution.\par
+\end{quote}
+
+\textbf{Student source extract: imbalance observation} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q2_STUDENT_NOTES.md}{Q2 notes})\par
+
+\begin{quote}\small
+1. It appears that, with the information generated by random oversampling during sampling, the model started detecting the class more aggressively. This probably increased recall, but precision seems to have decreased because it also captured more false cases near the boundary.\par
+\end{quote}
+
+\textbf{Student source extract: proposed improvements} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q2_STUDENT_NOTES.md}{Q2 notes})\par
+
+\begin{quote}\small
+\textbf{English translation of improvement proposal:} I would adjust the thresholds after performing some sensitivity analysis. I would both penalize uncertainty more and introduce a probability threshold. In addition, I would change the solver. I would try more parameter values for C and regularization. Overall, however, the problem seems close to being solvable by adjusting the thresholds.\par
+\end{quote}
+
+\reviewnote{Student: review the 12 error case assignments and their technical qualifications.}
+Q4 tree controls and paths: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/controlled_complexity.csv}{controlled\_\allowbreak{}complexity.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/decision_tree_small.svg}{decision\_\allowbreak{}tree\_\allowbreak{}small.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/decision_paths.csv}{decision\_\allowbreak{}paths.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/decision_tree_complexity.svg}{decision\_\allowbreak{}tree\_\allowbreak{}complexity.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/random_forest_complexity.svg}{random\_\allowbreak{}forest\_\allowbreak{}complexity.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/adaboost_complexity.svg}{adaboost\_\allowbreak{}complexity.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/gradient_boosting_complexity.svg}{gradient\_\allowbreak{}boosting\_\allowbreak{}complexity.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/model_comparison.csv}{model\_\allowbreak{}comparison.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/feature_importance_top.svg}{feature\_\allowbreak{}importance\_\allowbreak{}top.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/tree_mdi_comparison.svg}{tree\_\allowbreak{}mdi\_\allowbreak{}comparison.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q4/tree_ensemble_evidence/feature_importance.csv}{feature\_\allowbreak{}importance.csv}.\par
+
+
+\textbf{Paired training-only random oversampling intervention (mean CV metrics; delta row is oversampled minus original).}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2768\linewidth}>{\raggedright\arraybackslash}p{0.0885\linewidth}>{\raggedright\arraybackslash}p{0.0885\linewidth}>{\raggedright\arraybackslash}p{0.1255\linewidth}>{\raggedright\arraybackslash}p{0.1039\linewidth}>{\raggedright\arraybackslash}p{0.1185\linewidth}>{\raggedright\arraybackslash}p{0.0963\linewidth}@{}}
+\caption{Training-only random oversampling intervention}\label{tab:9}\\
+\toprule
+\textbf{Arm} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{NRB precision} & \textbf{NRB recall} & \textbf{RB precision} & \textbf{RB recall} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Arm} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{NRB precision} & \textbf{NRB recall} & \textbf{RB precision} & \textbf{RB recall} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+original & 0.8697 & 0.8555 & 0.9082 & 0.8935 & 0.7990 & 0.8228 \\
+oversampled & 0.8506 & 0.8391 & 0.9244 & 0.8443 & 0.7408 & 0.8635 \\
+paired\_\allowbreak{}delta\_\allowbreak{}oversampled\_\allowbreak{}minus\_\allowbreak{}original & -0.0191 & -0.0165 & 0.0162 & -0.0491 & -0.0582 & 0.0407 \\
+\end{longtable}
+}
+
+
+
+\textbf{Recorded student error classifications (Q2e; 12 validation cases).}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0566\linewidth}>{\raggedright\arraybackslash}p{0.0746\linewidth}>{\raggedright\arraybackslash}p{0.0999\linewidth}>{\raggedright\arraybackslash}p{0.0918\linewidth}>{\raggedright\arraybackslash}p{0.1963\linewidth}>{\raggedright\arraybackslash}p{0.1078\linewidth}>{\raggedright\arraybackslash}p{0.2710\linewidth}@{}}
+\caption{Student-classified Logistic Regression validation errors}\label{tab:10}\\
+\toprule
+\textbf{Case} & \textbf{Actual} & \textbf{Predicted} & \textbf{P(RB)} & \textbf{Most deviant descriptor} & \textbf{Training z} & \textbf{Student category} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Case} & \textbf{Actual} & \textbf{Predicted} & \textbf{P(RB)} & \textbf{Most deviant descriptor} & \textbf{Training z} & \textbf{Student category} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+E002 & NRB & RB & 0.607052 & F01[N-N] & 8.32 & Possible outlier or extrapolation \\
+E003 & RB & NRB & 0.027663 & SpMax\_\allowbreak{}L & 1.89 & High-confidence incorrect prediction \\
+E004 & NRB & RB & 0.505911 & nCRX3 & 4.19 & Close to decision boundary \\
+E005 & RB & NRB & 0.357431 & HyWi\_\allowbreak{}B(m) & -1.05 & Possible outlier or extrapolation \\
+E007 & RB & NRB & 0.298695 & J\_\allowbreak{}Dz(e) & 0.97 & High-confidence incorrect prediction \\
+E009 & NRB & RB & 0.545855 & nHDon & 2.45 & Close to decision boundary \\
+E010 & NRB & RB & 0.994956 & nHDon & 4.05 & High-confidence incorrect prediction \\
+E012 & NRB & RB & 1 & nCIR & 92.04 & Possible outlier or extrapolation \\
+E013 & RB & NRB & 0.429718 & B03[C-Cl] & 2.41 & Close to decision boundary \\
+E019 & NRB & RB & 0.99065 & F01[N-N] & 8.32 & High-confidence incorrect prediction \\
+E020 & RB & NRB & 0.455428 & SdssC & 1.9 & Close to decision boundary \\
+E021 & RB & NRB & 0.001138 & B01[C-Br] & 4.54 & High-confidence incorrect prediction \\
+\end{longtable}
+}
+
+
+\subsection{Q4 decision paths (row L2 normalized)}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0439\linewidth}>{\raggedright\arraybackslash}p{0.0710\linewidth}>{\raggedright\arraybackslash}p{0.1119\linewidth}>{\raggedright\arraybackslash}p{0.1009\linewidth}>{\raggedright\arraybackslash}p{0.1708\linewidth}>{\raggedright\arraybackslash}p{0.1275\linewidth}>{\raggedright\arraybackslash}p{0.1275\linewidth}>{\raggedright\arraybackslash}p{0.1326\linewidth}@{}}
+\caption{Decision paths and support sizes}\label{tab:11}\\
+\toprule
+\textbf{Path} & \textbf{Depth} & \textbf{Predicted class} & \textbf{Train support} & \textbf{Train predicted-class count} & \textbf{Validation support} & \textbf{Validation correct} & \textbf{Validation accuracy} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Path} & \textbf{Depth} & \textbf{Predicted class} & \textbf{Train support} & \textbf{Train predicted-class count} & \textbf{Validation support} & \textbf{Validation correct} & \textbf{Validation accuracy} \\
+\midrule\endhead
+\midrule\multicolumn{8}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+P01 & 8 & RB & 188 & 169 & 41 & 32 & 0.7805 \\
+P02 & 8 & NRB & 72 & 72 & 19 & 17 & 0.8947 \\
+P03 & 4 & NRB & 118 & 118 & 19 & 19 & 1.0000 \\
+\end{longtable}
+}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-05.pdf}
+\caption{Selected tree}\label{fig:05}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-06.pdf}
+\caption{Random Forest complexity}\label{fig:06}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-07.pdf}
+\caption{Feature importance}\label{fig:07}
+\end{figure}
+
+\textbf{Student source extract: ensemble and cost observations} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q4_STUDENT_NOTES.md}{Q4 notes})\par
+
+\begin{quote}\small
+\textbf{4(c):} As the number of trees and depth increase, even if the model learns all small relationships, performance will no longer improve after a point if there is nothing left to learn. Such a large gap already looks somewhat like overfitting, but this was the best we could obtain while working on it.\par
+\par
+\textbf{4(d):} The difference is error propagation. In one, even if you correct an error, you do not know what will happen to another error. When separately trained trees are combined, they each decide according to their learned relationships, so the interface needs to be set well. The system may also be blind regarding feature correlation.\par
+\par
+\textbf{4(e.1):} Moving from DT to Random Forest is rather problematic: training is almost 30 times more expensive but accuracy improves by 10 points. GB seems the most reasonable here.\par
+\end{quote}
+
+\textbf{Recorded student path labels:} P01 underfit; P02 overfit but acceptable; P03 good. See the Q4 notes for support-size qualifications.\par
+
+\textbf{Latest student comment (verbatim):}\par
+\begin{quote}\small
+knka feature sırası değiştiğinde aynı şekilde hesaplama adımlarının da sırası değişiyor bunu yaparken de CV yapmadan yorum yapamam mesela veya datada her CV foldda featurların bütün permütasyonlarını eklicez böylece bu sıraya olan bağımlılığı azaltıcaz eğitimde bu konuda yorumum bu şekilde.\par
+\end{quote}
+
+\reviewnote{Student review: feature-order sensitivity is a different proposed experiment from measured within-column permutation importance. Second misleading importance mechanism is not established by this comment.}
+
+
+
+\textbf{Controlled tree and ensemble complexity comparisons (matched anchor recipes).}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0939\linewidth}>{\raggedright\arraybackslash}p{0.2266\linewidth}>{\raggedright\arraybackslash}p{0.1196\linewidth}>{\raggedright\arraybackslash}p{0.1971\linewidth}>{\raggedright\arraybackslash}p{0.1657\linewidth}>{\raggedright\arraybackslash}p{0.1071\linewidth}@{}}
+\caption{Controlled ensemble complexity comparisons}\label{tab:12}\\
+\toprule
+\textbf{Model} & \textbf{Axis} & \textbf{Setting} & \textbf{Train accuracy} & \textbf{CV accuracy} & \textbf{CV SD} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Axis} & \textbf{Setting} & \textbf{Train accuracy} & \textbf{CV accuracy} & \textbf{CV SD} \\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+DT & criterion & entropy & 0.9493 & 0.8248 & 0.0441 \\
+DT & criterion & gini & 0.9476 & 0.8316 & 0.0509 \\
+DT & max\_\allowbreak{}depth & 3 & 0.8039 & 0.7774 & 0.0533 \\
+DT & max\_\allowbreak{}depth & 10 & 0.9476 & 0.8316 & 0.0509 \\
+DT & min\_\allowbreak{}samples\_\allowbreak{}leaf & 1 & 0.9476 & 0.8316 & 0.0509 \\
+DT & min\_\allowbreak{}samples\_\allowbreak{}leaf & 5 & 0.9221 & 0.8247 & 0.0413 \\
+DT & min\_\allowbreak{}samples\_\allowbreak{}split & 2 & 0.9760 & 0.8235 & 0.0435 \\
+DT & min\_\allowbreak{}samples\_\allowbreak{}split & 10 & 0.9476 & 0.8316 & 0.0509 \\
+RF & n\_\allowbreak{}estimators & 50 & 1.0000 & 0.8723 & 0.0362 \\
+RF & n\_\allowbreak{}estimators & 100 & 1.0000 & 0.8737 & 0.0331 \\
+RF & max\_\allowbreak{}depth & 5 & 0.9333 & 0.8534 & 0.0462 \\
+RF & max\_\allowbreak{}depth & None & 1.0000 & 0.8737 & 0.0331 \\
+RF & max\_\allowbreak{}features & 0.5 & 1.0000 & 0.8737 & 0.0331 \\
+RF & max\_\allowbreak{}features & sqrt & 1.0000 & 0.8615 & 0.0404 \\
+AB & n\_\allowbreak{}estimators & 50 & 0.8748 & 0.8370 & 0.0332 \\
+AB & n\_\allowbreak{}estimators & 100 & 0.8922 & 0.8438 & 0.0426 \\
+AB & learning\_\allowbreak{}rate & 0.1 & 0.8323 & 0.8126 & 0.0373 \\
+AB & learning\_\allowbreak{}rate & 1 & 0.8922 & 0.8438 & 0.0426 \\
+GB & n\_\allowbreak{}estimators & 50 & 0.9503 & 0.8642 & 0.0359 \\
+GB & n\_\allowbreak{}estimators & 100 & 0.9805 & 0.8683 & 0.0440 \\
+GB & learning\_\allowbreak{}rate & 0.05 & 0.9488 & 0.8601 & 0.0397 \\
+GB & learning\_\allowbreak{}rate & 0.1 & 0.9805 & 0.8683 & 0.0440 \\
+GB & max\_\allowbreak{}depth & 1 & 0.8729 & 0.8357 & 0.0390 \\
+GB & max\_\allowbreak{}depth & 3 & 0.9805 & 0.8683 & 0.0440 \\
+\end{longtable}
+}
+
+
+
+\textbf{Tree model comparisons; fit time from the validation refit, inference on 158 validation rows.}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0744\linewidth}>{\raggedright\arraybackslash}p{0.1641\linewidth}>{\raggedright\arraybackslash}p{0.0948\linewidth}>{\raggedright\arraybackslash}p{0.1641\linewidth}>{\raggedright\arraybackslash}p{0.1481\linewidth}>{\raggedright\arraybackslash}p{0.1044\linewidth}>{\raggedright\arraybackslash}p{0.1481\linewidth}@{}}
+\caption{Tree model comparison and timing}\label{tab:13}\\
+\toprule
+\textbf{Model} & \textbf{Fold train acc.} & \textbf{CV acc.} & \textbf{Validation acc.} & \textbf{Validation F1} & \textbf{Fit (s)} & \textbf{Inference (s)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Fold train acc.} & \textbf{CV acc.} & \textbf{Validation acc.} & \textbf{Validation F1} & \textbf{Fit (s)} & \textbf{Inference (s)} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+LR & 0.9428 & 0.8697 & 0.8481 & 0.8312 & 0.235607 & 0.003105 \\
+DT & 0.9241 & 0.8411 & 0.7658 & 0.7431 & 0.013263 & 0.001746 \\
+RF & 0.9860 & 0.8737 & 0.8481 & 0.8263 & 0.341411 & 0.016741 \\
+AB & 0.9512 & 0.8655 & 0.8228 & 0.7993 & 0.853944 & 0.061704 \\
+GB & 0.9798 & 0.8778 & 0.8797 & 0.8632 & 0.285675 & 0.001909 \\
+\end{longtable}
+}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-08.pdf}
+\caption{decision tree complexity}\label{fig:08}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-09.pdf}
+\caption{adaboost complexity}\label{fig:09}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-10.pdf}
+\caption{gradient boosting complexity}\label{fig:10}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-11.pdf}
+\caption{tree mdi comparison}\label{fig:11}
+\end{figure}
+
+\subsection{Q3 regression}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2295\linewidth}>{\raggedright\arraybackslash}p{0.1954\linewidth}>{\raggedright\arraybackslash}p{0.1010\linewidth}>{\raggedright\arraybackslash}p{0.0918\linewidth}>{\raggedright\arraybackslash}p{0.3043\linewidth}@{}}
+\caption{Regression validation performance}\label{tab:14}\\
+\toprule
+\textbf{Model} & \textbf{Validation RMSE (MW)} & \textbf{MAE (MW)} & \textbf{R²} & \textbf{Aggregation} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Validation RMSE (MW)} & \textbf{MAE (MW)} & \textbf{R²} & \textbf{Aggregation} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & 17.3295 & 14.8483 & -0.0172 & single\_\allowbreak{}full\_\allowbreak{}training\_\allowbreak{}pipeline \\
+OLS & 4.3135 & 3.3586 & 0.9370 & single\_\allowbreak{}full\_\allowbreak{}training\_\allowbreak{}pipeline \\
+Ridge & 4.4178 & 3.5053 & 0.9339 & single\_\allowbreak{}full\_\allowbreak{}training\_\allowbreak{}pipeline \\
+Lasso & 4.4175 & 3.5050 & 0.9339 & single\_\allowbreak{}full\_\allowbreak{}training\_\allowbreak{}pipeline \\
+TRADE\_\allowbreak{}05 & 4.0783 & 3.0667 & 0.9436 & mean\_\allowbreak{}of\_\allowbreak{}10\_\allowbreak{}snapshot\_\allowbreak{}metrics \\
+TRADE\_\allowbreak{}05\_\allowbreak{}mean\_\allowbreak{}descriptive & 4.0014 & 2.9993 & 0.9458 & equal\_\allowbreak{}weight\_\allowbreak{}snapshot\_\allowbreak{}mean\_\allowbreak{}prediction \\
+\end{longtable}
+}
+TRADE\_\allowbreak{}05 mean of 10 snapshot metrics is primary; mean prediction ensemble is descriptive only. Distinguish full-training classical estimators vs MLP fold snapshots.\par
+Training distributions: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/training_statistics.csv}{training\_\allowbreak{}statistics.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/training_histograms.svg}{training\_\allowbreak{}histograms.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/training_correlation.svg}{training\_\allowbreak{}correlation.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/training_boxplots.svg}{training\_\allowbreak{}boxplots.svg}.\par
+Complexity and regularization: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ols_complexity.svg}{ols\_\allowbreak{}complexity.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ridge_alpha_cv.svg}{ridge\_\allowbreak{}alpha\_\allowbreak{}cv.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/lasso_alpha_cv.svg}{lasso\_\allowbreak{}alpha\_\allowbreak{}cv.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ridge_coefficient_norm.svg}{ridge\_\allowbreak{}coefficient\_\allowbreak{}norm.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/lasso_coefficient_norm.svg}{lasso\_\allowbreak{}coefficient\_\allowbreak{}norm.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/coefficient_summary.csv}{coefficient\_\allowbreak{}summary.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/historical_complexity.csv}{historical\_\allowbreak{}complexity.csv}.\par
+Residual evidence: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/largest_validation_residuals.csv}{largest\_\allowbreak{}validation\_\allowbreak{}residuals.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/residual_feature_context.csv}{residual\_\allowbreak{}feature\_\allowbreak{}context.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/residual_bin_summary.csv}{residual\_\allowbreak{}bin\_\allowbreak{}summary.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/TRADE_05_mean_descriptive_actual_vs_predicted.svg}{TRADE\_\allowbreak{}05\_\allowbreak{}mean\_\allowbreak{}descriptive\_\allowbreak{}actual\_\allowbreak{}vs\_\allowbreak{}predicted.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/TRADE_05_mean_descriptive_residual.svg}{TRADE\_\allowbreak{}05\_\allowbreak{}mean\_\allowbreak{}descriptive\_\allowbreak{}residual.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ordinary_least_squares_actual_vs_predicted.svg}{ordinary\_\allowbreak{}least\_\allowbreak{}squares\_\allowbreak{}actual\_\allowbreak{}vs\_\allowbreak{}predicted.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ordinary_least_squares_residual.svg}{ordinary\_\allowbreak{}least\_\allowbreak{}squares\_\allowbreak{}residual.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ridge_actual_vs_predicted.svg}{ridge\_\allowbreak{}actual\_\allowbreak{}vs\_\allowbreak{}predicted.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/ridge_residual.svg}{ridge\_\allowbreak{}residual.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/lasso_actual_vs_predicted.svg}{lasso\_\allowbreak{}actual\_\allowbreak{}vs\_\allowbreak{}predicted.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/lasso_residual.svg}{lasso\_\allowbreak{}residual.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/dummy_regressor_actual_vs_predicted.svg}{dummy\_\allowbreak{}regressor\_\allowbreak{}actual\_\allowbreak{}vs\_\allowbreak{}predicted.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q3/regression_evidence/dummy_regressor_residual.svg}{dummy\_\allowbreak{}regressor\_\allowbreak{}residual.svg}.\par
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-12.pdf}
+\caption{Training correlations}\label{fig:12}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-13.pdf}
+\caption{OLS complexity}\label{fig:13}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-14.pdf}
+\caption{Lasso coefficients}\label{fig:14}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-15.pdf}
+\caption{Validation residuals}\label{fig:15}
+\end{figure}
+
+\textbf{Student source extract: complexity and coefficients} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q3_STUDENT_NOTES.md}{Q3 notes})\par
+
+\begin{quote}\small
+3(c): A model more complex than the relationships in the data logically learns more minor numerical relationships beyond the existing physical relationship, and loses generalization power in terms of information. Here we could say overfitting has begun at degree three, but relatively rather than absolutely. All three models can perform on the data, but degree three can be considered more overfitted relative to the others. We had already taken actions in the training algorithm to prevent overfitting, so this is a change in the level of the tradeoff.\par
+\par
+3(d): When a coefficient becomes zero, it also zeroes its corresponding term, thereby limiting its contribution to prediction. For highly correlated features, this can prevent large and meaningless changes in the target merely because of that correlation, but it should not prevent potentially useful information transfer either.\par
+\end{quote}
+
+\textbf{Student source extract: residual hypothesis} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q3_STUDENT_NOTES.md}{Q3 notes})\par
+
+\begin{quote}\small
+\textbf{English translation:} Although the SD values do not seem very large, what may have happened in these errors is that weights activated by the features may have taken the result very far from the true value. Among the possibilities, I see that even if features in validation do not appear outside the feature bounds, the result may deviate considerably due to some impossible correlations. Looking at the feature z scores, some features also seem to affect each other too much. This explains why the error is relatively large despite the models giving close predictions. My interpretations hold if the examples here are the same instance evaluated by models trained with different CV folds.\par
+\end{quote}
+
+\reviewnote{Student review: corrections to Lasso RMSE direction, residual sign and causal hypotheses remain separate.}
+
+
+
+\textbf{CCPP training-only descriptive statistics (6,630 observations).}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1222\linewidth}>{\raggedright\arraybackslash}p{0.1110\linewidth}>{\raggedright\arraybackslash}p{0.1222\linewidth}>{\raggedright\arraybackslash}p{0.0993\linewidth}>{\raggedright\arraybackslash}p{0.1110\linewidth}>{\raggedright\arraybackslash}p{0.1222\linewidth}>{\raggedright\arraybackslash}p{0.2102\linewidth}@{}}
+\caption{CCPP training-only statistics}\label{tab:15}\\
+\toprule
+\textbf{Variable} & \textbf{Unit} & \textbf{Mean} & \textbf{SD} & \textbf{Min} & \textbf{Max} & \textbf{IQR outlier count} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Unit} & \textbf{Mean} & \textbf{SD} & \textbf{Min} & \textbf{Max} & \textbf{IQR outlier count} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+AT & deg C & 19.691 & 7.440 & 1.810 & 37.110 & 0 \\
+V & cm Hg & 54.355 & 12.737 & 25.360 & 81.560 & 0 \\
+AP & mbar & 1013.200 & 5.940 & 992.890 & 1033.300 & 67 \\
+RH & percent & 73.206 & 14.456 & 25.890 & 100.000 & 9 \\
+PE & MW & 454.308 & 17.051 & 420.260 & 495.760 & 0 \\
+\end{longtable}
+}
+
+
+
+\textbf{Ridge and Lasso coefficient diagnostics.}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1221\linewidth}>{\raggedright\arraybackslash}p{0.1392\linewidth}>{\raggedright\arraybackslash}p{0.1221\linewidth}>{\raggedright\arraybackslash}p{0.1556\linewidth}>{\raggedright\arraybackslash}p{0.2154\linewidth}>{\raggedright\arraybackslash}p{0.1556\linewidth}@{}}
+\caption{Regularization coefficient diagnostics}\label{tab:16}\\
+\toprule
+\textbf{Model} & \textbf{Alpha} & \textbf{Terms} & \textbf{L2 norm} & \textbf{Exact zeros} & \textbf{CV RMSE} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Alpha} & \textbf{Terms} & \textbf{L2 norm} & \textbf{Exact zeros} & \textbf{CV RMSE} \\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+ridge & 0.01 & 14 & 13.9496 & 0 & 4.2368 \\
+ridge & 0.1 & 14 & 13.9486 & 0 & 4.2368 \\
+ridge & 1.0 & 14 & 13.9388 & 0 & 4.2368 \\
+ridge & 10.0 & 14 & 13.8439 & 0 & 4.2371 \\
+lasso & 0.0001 & 14 & 13.9490 & 0 & 4.2368 \\
+lasso & 0.001 & 14 & 13.9422 & 0 & 4.2368 \\
+lasso & 0.01 & 14 & 13.8922 & 1 & 4.2369 \\
+lasso & 0.1 & 14 & 13.6496 & 3 & 4.2564 \\
+\end{longtable}
+}
+
+
+
+\textbf{Largest validation residuals (fixed MLP snapshots, descriptive mean prediction).}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0828\linewidth}>{\raggedright\arraybackslash}p{0.1687\linewidth}>{\raggedright\arraybackslash}p{0.2594\linewidth}>{\raggedright\arraybackslash}p{0.1902\linewidth}>{\raggedright\arraybackslash}p{0.2209\linewidth}@{}}
+\caption{Largest validation residuals}\label{tab:17}\\
+\toprule
+\textbf{Case} & \textbf{Actual (MW)} & \textbf{Mean prediction (MW)} & \textbf{Residual (MW)} & \textbf{Snapshot SD (MW)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Case} & \textbf{Actual (MW)} & \textbf{Mean prediction (MW)} & \textbf{Residual (MW)} & \textbf{Snapshot SD (MW)} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+R01 & 443.73 & 484.671 & 40.941 & 0.905 \\
+R02 & 445.98 & 469.747 & 23.767 & 0.524 \\
+R03 & 421.57 & 444.309 & 22.739 & 1.415 \\
+R04 & 448.69 & 469.884 & 21.194 & 0.617 \\
+R05 & 490.96 & 477.42 & -13.54 & 0.762 \\
+R06 & 489.54 & 476.133 & -13.407 & 0.741 \\
+R07 & 462.41 & 449.613 & -12.797 & 0.843 \\
+R08 & 453.26 & 442.086 & -11.174 & 0.815 \\
+R09 & 460.61 & 471.544 & 10.934 & 0.981 \\
+R10 & 457.81 & 447.152 & -10.658 & 0.784 \\
+\end{longtable}
+}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-16.pdf}
+\caption{training histograms}\label{fig:16}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-17.pdf}
+\caption{training boxplots}\label{fig:17}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-18.pdf}
+\caption{ridge alpha cv}\label{fig:18}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-19.pdf}
+\caption{lasso alpha cv}\label{fig:19}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-20.pdf}
+\caption{ridge coefficient norm}\label{fig:20}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-21.pdf}
+\caption{TRADE 05 mean descriptive actual vs predicted}\label{fig:21}
+\end{figure}
+
+\FloatBarrier
+\section{Error analysis, robustness, uncertainty, and limitations}
+
+\subsection{Fixed corruption design}
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3039\linewidth}>{\raggedright\arraybackslash}p{0.6541\linewidth}@{}}
+\caption{Fixed corruption protocol}\label{tab:18}\\
+\toprule
+\textbf{Axis} & \textbf{Levels and scope} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Axis} & \textbf{Levels and scope} \\
+\midrule\endhead
+\midrule\multicolumn{2}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Gaussian noise & 0, 0.01, 0.05, 0.1, 0.2, 0.5, 1 times training SD; 17 float descriptors \\
+Missingness & 0, 1, 5, 10, 20, 30, 50 percent of all 41 feature cells; training median for float and mode for integer \\
+Outliers & 0, 1, 2, 3, 5, 10 times training SD; 5 percent of float cells; random signed shift \\
+Shared randomness & Seed 42; same 158 validation examples and perturbations for all models \\
+Combination & Noise, outliers, then missingness and imputation; no clipping; no refit \\
+\end{longtable}
+}
+
+All 294 combinations: one clean, 17 single-family, 96 two-family and 180 three-family settings. Configuration: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/robustness.json}{robustness protocol}. The approved relative score is 100 times corrupted Macro-F1 divided by clean Macro-F1. The overall score averages single-, pair-, and triple-interaction mean retentions with equal weight; subfamilies within the single and pair groups have equal weight. Zero clean F1 makes the ratio undefined.\par
+\begin{equation}R(m,s)=100\frac{\mathrm{MacroF1}(m,s)}{\mathrm{MacroF1}(m,\mathrm{clean})},\quad R_{\mathrm{overall}}=\frac{R_{\mathrm{single}}+R_{\mathrm{pair}}+R_{\mathrm{triple}}}{3}.\label{eq:robustness}\end{equation}
+
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0939\linewidth}>{\raggedright\arraybackslash}p{0.1970\linewidth}>{\raggedright\arraybackslash}p{0.2728\linewidth}>{\raggedright\arraybackslash}p{0.2266\linewidth}>{\raggedright\arraybackslash}p{0.1317\linewidth}@{}}
+\caption{Validation robustness scores}\label{tab:19}\\
+\toprule
+\textbf{Model} & \textbf{Clean Macro F1} & \textbf{Relative retention (\%)} & \textbf{Mean corrupted F1} & \textbf{Worst F1} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Clean Macro F1} & \textbf{Relative retention (\%)} & \textbf{Mean corrupted F1} & \textbf{Worst F1} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & 0.3992 & 100.0000 & 0.3992 & 0.3992 \\
+LR & 0.8312 & 88.7946 & 0.7174 & 0.5163 \\
+GNB & 0.7314 & 97.0771 & 0.7029 & 0.6172 \\
+KNN & 0.8118 & 96.7517 & 0.7763 & 0.6039 \\
+DT & 0.7431 & 87.9729 & 0.6351 & 0.4762 \\
+RF & 0.8263 & 94.6756 & 0.7690 & 0.6295 \\
+AB & 0.7993 & 97.2231 & 0.7622 & 0.6063 \\
+GB & 0.8632 & 91.1055 & 0.7656 & 0.5741 \\
+\end{longtable}
+}
+\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/robustness_summary.csv}{Robustness summary}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/robustness_noise.svg}{robustness\_\allowbreak{}noise.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/robustness_missing.svg}{robustness\_\allowbreak{}missing.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/robustness_outlier.svg}{robustness\_\allowbreak{}outlier.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/bootstrap_pairs.csv}{bootstrap\_\allowbreak{}pairs.csv}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/bootstrap_intervals.svg}{bootstrap\_\allowbreak{}intervals.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/robustness_selection_evidence/corruption_audit.csv}{corruption\_\allowbreak{}audit.csv}.\par
+294 corruption scenarios, 2352 model-scenario evaluations; 2000 shared paired validation-row resamples, 28 pair comparisons, pointwise 95\% intervals (not multiplicity-corrected).\par
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-22.pdf}
+\caption{Noise robustness}\label{fig:22}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-23.pdf}
+\caption{Missingness robustness}\label{fig:23}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-24.pdf}
+\caption{Outlier robustness}\label{fig:24}
+\end{figure}
+
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2197\linewidth}>{\raggedright\arraybackslash}p{0.2197\linewidth}>{\raggedright\arraybackslash}p{0.1578\linewidth}>{\raggedright\arraybackslash}p{0.1578\linewidth}>{\raggedright\arraybackslash}p{0.1671\linewidth}@{}}
+\caption{Paired bootstrap intervals (GB minus comparator)}\label{tab:20}\\
+\toprule
+\textbf{GB minus comparator} & \textbf{Macro F1 difference} & \textbf{95\% CI lower} & \textbf{95\% CI upper} & \textbf{Contains zero} \\
+\midrule\endfirsthead
+\toprule
+\textbf{GB minus comparator} & \textbf{Macro F1 difference} & \textbf{95\% CI lower} & \textbf{95\% CI upper} & \textbf{Contains zero} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & 0.4639 & 0.3937 & 0.5239 & False \\
+LR & 0.0320 & -0.0138 & 0.0778 & True \\
+GNB & 0.1317 & 0.0561 & 0.2111 & False \\
+KNN & 0.0514 & 0.0140 & 0.0961 & False \\
+DT & 0.1201 & 0.0527 & 0.1911 & False \\
+RF & 0.0369 & -0.0014 & 0.0824 & True \\
+AB & 0.0638 & 0.0203 & 0.1105 & False \\
+\end{longtable}
+}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-25.pdf}
+\caption{Paired bootstrap intervals}\label{fig:25}
+\end{figure}
+
+\reviewnote{Student: write CI interpretation and limitations; previous robustness choices and Dummy critique are recorded in Q5 notes.}
+
+\FloatBarrier
+\section{Final model-selection rationale and test-set evaluation}
+Original frozen decision evidence:\par
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1859\linewidth}>{\raggedright\arraybackslash}p{0.3699\linewidth}>{\raggedright\arraybackslash}p{0.3902\linewidth}@{}}
+\caption{Original weighted model ranking}\label{tab:21}\\
+\toprule
+\textbf{Model} & \textbf{Original rank} & \textbf{Original score} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Original rank} & \textbf{Original score} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+GB & 1 & 0.5839 \\
+LR & 2 & 0.5466 \\
+Dummy & 3 & 0.5466 \\
+RF & 4 & 0.5404 \\
+AB & 5 & 0.5342 \\
+KNN & 6 & 0.5000 \\
+GNB & 7 & 0.4658 \\
+DT & 8 & 0.2826 \\
+\end{longtable}
+}
+Original GB wins 9/11, after pre-test supplemental eligibility check GB wins 11/11 among eligible candidates; original scores unchanged. \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/eligibility_review.json}{Eligibility review and threshold reference}. \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/qsar_final_test_freeze.json}{Selection freeze}. Preserve chronology: supplemental eligibility rule after development results, before test.\par
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0850\linewidth}>{\raggedright\arraybackslash}p{0.1664\linewidth}>{\raggedright\arraybackslash}p{0.1371\linewidth}>{\raggedright\arraybackslash}p{0.0878\linewidth}>{\raggedright\arraybackslash}p{0.1294\linewidth}>{\raggedright\arraybackslash}p{0.1053\linewidth}>{\raggedright\arraybackslash}p{0.1870\linewidth}@{}}
+\caption{Final classification test metrics}\label{tab:22}\\
+\toprule
+\textbf{Model} & \textbf{Test accuracy (\%)} & \textbf{Test Macro F1} & \textbf{ROC AUC} & \textbf{RB Precision} & \textbf{RB Recall} & \textbf{Selected before test} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Test accuracy (\%)} & \textbf{Test Macro F1} & \textbf{ROC AUC} & \textbf{RB Precision} & \textbf{RB Recall} & \textbf{Selected before test} \\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Dummy & 66.46 & 0.3992 & 0.5000 & 0.0000 & 0.0000 & False \\
+LR & 86.71 & 0.8516 & 0.8906 & 0.7963 & 0.8113 & False \\
+GNB & 75.95 & 0.7556 & 0.8928 & 0.5882 & 0.9434 & False \\
+KNN & 89.24 & 0.8763 & 0.9263 & 0.8750 & 0.7925 & False \\
+DT & 77.85 & 0.7527 & 0.7969 & 0.6667 & 0.6792 & False \\
+RF & 87.34 & 0.8552 & 0.9412 & 0.8367 & 0.7736 & False \\
+AB & 86.71 & 0.8438 & 0.9219 & 0.8636 & 0.7170 & False \\
+GB & 84.81 & 0.8244 & 0.9245 & 0.8085 & 0.7170 & True \\
+\end{longtable}
+}
+Figures: \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/qsar_final_test/test_comparison.svg}{test\_\allowbreak{}comparison.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/qsar_final_test/test_confusion.svg}{test\_\allowbreak{}confusion.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/qsar_final_test/test_roc.svg}{test\_\allowbreak{}roc.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/qsar_final_test/test_pr.svg}{test\_\allowbreak{}pr.svg}.\par
+Selected before test: GB. Highest observed test Accuracy/Macro F1: KNN. Highest observed ROC AUC: RF. No reselection or tuning.\par
+CCPP final test: TRADE\_\allowbreak{}05 AdamW, mean and sample SD of ten fixed snapshots (1,421 observations per snapshot), RMSE 3.9023 ± 0.0693 MW, MAE 2.9352 ± 0.0588 MW, R² 0.9477 ± 0.0019. \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/trade05_final_test/summary.csv}{Regression final test summary}; \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/trade05_final_test/test_fold_pooled_actual_vs_predicted.svg}{test\_\allowbreak{}fold\_\allowbreak{}pooled\_\allowbreak{}actual\_\allowbreak{}vs\_\allowbreak{}predicted.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/trade05_final_test/test_fold_pooled_residual.svg}{test\_\allowbreak{}fold\_\allowbreak{}pooled\_\allowbreak{}residual.svg}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/test/trade05_final_test/ensemble_metrics.csv}{ensemble\_\allowbreak{}metrics.csv}. CCPP test only selected MLP snapshots, not other regression candidates. Both test sets consumed, no repeat.\par
+Student's latest statement (verbatim): "eh genel hata şu son seçim metric hesaplamasında olmuş o kısmı daha iyi yapmamız lazım sınav sorusu cevabından bağımsız bunu geliştirelim gelecekte de kullanırız her türlü. Şimdi o zaman eksik yorumları sentezleyip raporu yazmaya başlayalım"\par
+\subsection{Selection component evidence}
+
+The recorded weighting ratio for Accuracy, relative robustness, interpretability, cost and implementation simplicity is 10:7:3:2:1. For each criterion, rank all eight classifiers with average ties and compute utility (8 − rank)/7. Cost utility is the equal average of training and inference rank utilities. The raw interpretability and implementation-difficulty rubric is in \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/rank_scoring_proposal.json}{rank scoring config}. The supplementary eligibility criterion is strictly greater than 0.50 for both precision and recall of both classes, using CV mean point estimates only. No change to original utilities. The candidate selection remains Gradient Boosting.\par
+\begin{equation}U_k=\frac{8-r_k}{7},\quad S=\frac{10U_A+7U_R+3U_I+2U_C+U_S}{23}.\label{eq:score}\end{equation}
+
+
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.0850\linewidth}>{\raggedright\arraybackslash}p{0.0937\linewidth}>{\raggedright\arraybackslash}p{0.1068\linewidth}>{\raggedright\arraybackslash}p{0.1430\linewidth}>{\raggedright\arraybackslash}p{0.0649\linewidth}>{\raggedright\arraybackslash}p{0.1068\linewidth}>{\raggedright\arraybackslash}p{0.1314\linewidth}>{\raggedright\arraybackslash}p{0.1543\linewidth}@{}}
+\caption{Selection criterion utilities and timings}\label{tab:23}\\
+\toprule
+\textbf{Model} & \textbf{Accuracy U} & \textbf{Robustness U} & \textbf{Interp. U} & \textbf{Cost U} & \textbf{Simplicity U} & \textbf{Train median (s)} & \textbf{Inference median (s)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Accuracy U} & \textbf{Robustness U} & \textbf{Interp. U} & \textbf{Cost U} & \textbf{Simplicity U} & \textbf{Train median (s)} & \textbf{Inference median (s)} \\
+\midrule\endhead
+\midrule\multicolumn{8}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+GB & 1.0000 & 0.2857 & 0.1429 & 0.4286 & 0.1429 & 0.256591 & 0.000985 \\
+LR & 0.7143 & 0.1429 & 0.9286 & 0.4286 & 0.7857 & 0.229702 & 0.001519 \\
+Dummy & 0.0000 & 1.0000 & 0.9286 & 1.0000 & 0.7857 & 0.000678 & 0.000092 \\
+RF & 0.8571 & 0.4286 & 0.1429 & 0.1429 & 0.1429 & 0.310499 & 0.007899 \\
+AB & 0.5714 & 0.8571 & 0.1429 & 0.0000 & 0.1429 & 0.817737 & 0.029674 \\
+KNN & 0.4286 & 0.5714 & 0.4286 & 0.5714 & 0.7857 & 0.001585 & 0.002922 \\
+GNB & 0.1429 & 0.7143 & 0.6429 & 0.7857 & 0.7857 & 0.007120 & 0.000453 \\
+DT & 0.2857 & 0.0000 & 0.6429 & 0.6429 & 0.4286 & 0.009187 & 0.000624 \\
+\end{longtable}
+}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-26.pdf}
+\caption{Weighted scores}\label{fig:26}
+\end{figure}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-27.pdf}
+\caption{Final test comparison}\label{fig:27}
+\end{figure}
+
+\textbf{Student source extract: weight justification} (\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/Q5_STUDENT_NOTES.md}{Q5 notes})\par
+
+\begin{quote}\small
+\textbf{English rendering of student meaning:} Since this was the student's first ML study of this scale, they prioritized predictive performance in the selection weights. They thought some other concerns could be addressed through a surrounding program or harness and constraints, but the model itself must provide predictive value, so accuracy received the largest weight; robustness was also important.\par
+\end{quote}
+
+\reviewnote{Student: complete discussion of selection-criterion critique and observed test ranking; keep selection frozen.}
+
+
+
+\textbf{Frozen weight sensitivity and supplemental eligibility analysis.}\par
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2801\linewidth}>{\raggedright\arraybackslash}p{0.1997\linewidth}>{\raggedright\arraybackslash}p{0.1997\linewidth}>{\raggedright\arraybackslash}p{0.2545\linewidth}@{}}
+\caption{Weight sensitivity and supplementary eligibility}\label{tab:24}\\
+\toprule
+\textbf{Scenario} & \textbf{Original winner} & \textbf{Eligible winner} & \textbf{Eligible winner score} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Scenario} & \textbf{Original winner} & \textbf{Eligible winner} & \textbf{Eligible winner score} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+baseline & GB & GB & 0.5839 \\
+accuracy\_\allowbreak{}minus20 & Dummy & GB & 0.5442 \\
+accuracy\_\allowbreak{}plus20 & GB & GB & 0.6171 \\
+robustness\_\allowbreak{}minus20 & GB & GB & 0.6032 \\
+robustness\_\allowbreak{}plus20 & Dummy & GB & 0.5667 \\
+interpretability\_\allowbreak{}minus20 & GB & GB & 0.5957 \\
+interpretability\_\allowbreak{}plus20 & GB & GB & 0.5726 \\
+cost\_\allowbreak{}minus20 & GB & GB & 0.5866 \\
+cost\_\allowbreak{}plus20 & GB & GB & 0.5812 \\
+simplicity\_\allowbreak{}minus20 & GB & GB & 0.5877 \\
+simplicity\_\allowbreak{}plus20 & GB & GB & 0.5800 \\
+\end{longtable}
+}
+
+
+Eligibility reference: Worth, A.; Lapenna, S.; Lo Piparo, E.; Mostrag-Szlichtyng, A.; Serafimova, R. (2011). \emph{A Framework for assessing in silico Toxicity Predictions: Case Studies with selected Pesticides}. European Commission Joint Research Centre, EUR 24705 EN. DOI: 10.2788/29048. Location: section 1.4.2, printed p. 9 (PDF page 11). The implemented four-metric gate was a student-requested design amendment before the test, not a regulatory standard.\par
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-28.pdf}
+\caption{Test confusion matrices}\label{fig:28}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-29.pdf}
+\caption{Test ROC}\label{fig:29}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.52\textheight,keepaspectratio]{figures/fig-30.pdf}
+\caption{Test PR}\label{fig:30}
+\end{figure}
+
+
+\FloatBarrier
+\section{LLM Usage Disclosure}
+\reviewnote{STUDENT TEXT: use actual usage log, prompts and tools, acknowledge gaps; do not claim complete historical verbatim records.}
+\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/LLM_USAGE_LOG.md}{Usage log}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/PROMPT_RESPONSE_ARCHIVE.md}{archive}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/internal/PROMPT_ARCHIVE_AUDIT_20261123.md}{archive audit}.\par
+
+\FloatBarrier
+\section{References and reproducibility appendix (commands, links, configurations)}
+
+\noindent 1. Mansouri, K., Ringsted, T., Ballabio, D., Todeschini, R., \& Consonni, V. (2013). \emph{QSAR biodegradation} [Dataset]. UCI Machine Learning Repository. \href{https://doi.org/10.24432/C5H60M}{DOI}.\par
+\noindent 2. Tüfekci, P. \& Kaya, H. (2014). \emph{Combined Cycle Power Plant} [Dataset]. UCI Machine Learning Repository. \href{https://doi.org/10.24432/C5002N}{DOI}.\par
+\noindent 3. Worth, A.; Lapenna, S.; Lo Piparo, E.; Mostrag-Szlichtyng, A.; Serafimova, R. (2011). \emph{A Framework for assessing in silico Toxicity Predictions: Case Studies with selected Pesticides}. European Commission Joint Research Centre, EUR 24705 EN. \href{https://doi.org/10.2788/29048}{DOI}.\par
+\noindent 4. \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/notes/L07_ENSEMBLE_LEARNING.md}{CENG 463 Lecture 07 course notes} and \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/labs/LAB_INDEX.md}{Lab index}. Review original instructor materials for final reference formatting.\par
+
+Repository: \href{https://github.com/Coder-BerkayC/Masters_Courses/tree/main/Machine_Learning/Midterm_Take_Home}{Masters\_\allowbreak{}Courses / Machine\_\allowbreak{}Learning / Midterm\_\allowbreak{}Take\_\allowbreak{}Home}. Instructor access must be confirmed separately. Source snapshot: 8799502748a4b84b6bbb5a7b274c9f5a8917a8ce. Both final test sets are consumed; reproduction must not automatically reopen either test set. Classification and regression notebook packaging remains pending.\par
+
+
+\reviewnote{STUDENT: complete source references, validate citations and required formatting.}
+\href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/data/DATA_SOURCES.md}{Data sources}, eligibility literature citation in \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/results/q5/eligibility_review.json}{review}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/DECISIONS.md}{experiment decisions}, \href{https://github.com/Coder-BerkayC/Masters_Courses/blob/f6a49423c56b969b80203e435a7c3d17ed087100/Machine_Learning/Midterm_Take_Home/configs/fit_budget.json}{budget}.\par
+\reviewnote{TODO technical packaging: two reproducibility notebooks, data access instructions, relative paths, immutable hashes, no private test rows or access bypass, source revision and dependency versions; verify before export. No new submission or public upload.}
+
+
+\FloatBarrier
+\end{document}

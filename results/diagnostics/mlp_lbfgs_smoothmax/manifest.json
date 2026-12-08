@@ -1,0 +1,109 @@
+{
+  "source_commit": "eb55c99648d92a39b3b93ef9389cb7350f6898ae",
+  "plan_sha256": "69d16e721d0077cac7d17642a16504018f273cbf381233efcba80b13b193576c",
+  "recipe": "TRADE_05",
+  "fold": 0,
+  "original_fit_key": "f02632b8e37672ffd068f1d447b80ed3acdb501cf4a0a0254b684a6796ed909f",
+  "initial_checksum": "6895999ce9f156d46e87a2b110a406c3a199fb679bc178d1a344a070becdd695",
+  "historical_ledger_sha256": "b6e0711b88709b347738272062e3d5d6a36e26d3fa0f483de5b3bdbbb0a34653",
+  "historical_completed_fits": 10820,
+  "partial_continuation_fits": 1,
+  "new_completed_fits": 0,
+  "checkpoint_sha256": "e50941c18ef0e463d59810c4fa3306703c22eb0419a2f4b17218bb78c34b9b9b",
+  "checkpoint_step": 100,
+  "checkpoint_local_path": "scratch/real_cv/mlp_lbfgs_smoothmax/TRADE_05_fold00/checkpoint_0100.pt",
+  "steps": 100,
+  "gradient_rows": 5967,
+  "excluded_cv_rows": 663,
+  "group_sizes": [
+    1989,
+    1989,
+    1989
+  ],
+  "group_ids_sha256": [
+    "f4a32f3107d8cd4d75439fe57aa6bdce9ddff020d3ff373041af032076ba3ebd",
+    "897613cf074d11ceb041edd73871fde70ae7c5b324c25b0b6d937d412caaaf1c",
+    "fefc256424bec5b493de8405cb183819a14d66b433577d1e1e08abf68d7e7d3c"
+  ],
+  "gradient_preflight": {
+    "autograd_directional_derivative": 4.421728757484876,
+    "checks": [
+      {
+        "h": 1e-05,
+        "finite_difference": 4.421752093219933,
+        "abs_error": 2.3335735057194995e-05
+      },
+      {
+        "h": 1e-06,
+        "finite_difference": 4.421728757475485,
+        "abs_error": 9.390710431489424e-12
+      },
+      {
+        "h": 1e-07,
+        "finite_difference": 4.421728757586507,
+        "abs_error": 1.0163159203102623e-10
+      }
+    ],
+    "weights_restored": true
+  },
+  "initial": {
+    "step": 0,
+    "train_rmse_MW": 3.838840115073584,
+    "objective": 1.0,
+    "gradient_norm": 4.421728757484876,
+    "weight_delta_l2": 0.0,
+    "closure_evals": 0,
+    "lr_used": 1.0,
+    "seconds": 0.0,
+    "group_1_mse": 13.987945757260865,
+    "group_1_ratio": 1.0,
+    "group_1_weight": 0.3333333333333333,
+    "group_2_mse": 14.623443792702668,
+    "group_2_ratio": 1.0,
+    "group_2_weight": 0.3333333333333333,
+    "group_3_mse": 15.598690737330962,
+    "group_3_ratio": 1.0,
+    "group_3_weight": 0.3333333333333333,
+    "lr_next": 1.0,
+    "lr_reduced": false,
+    "bad_steps": 0
+  },
+  "endpoint": {
+    "step": 100,
+    "train_rmse_MW": 3.5144268183156204,
+    "objective": 0.8379625071328846,
+    "gradient_norm": 0.12905582517167047,
+    "weight_delta_l2": 0.04861338908124307,
+    "closure_evals": 2,
+    "lr_used": 1.0,
+    "seconds": 0.024809904862195253,
+    "group_1_mse": 11.655174775246806,
+    "group_1_ratio": 0.8332299093451113,
+    "group_1_weight": 0.3255382614295627,
+    "group_2_mse": 12.185107340076664,
+    "group_2_ratio": 0.8332583974615628,
+    "group_2_weight": 0.3255846345916997,
+    "group_3_mse": 13.213305468564695,
+    "group_3_ratio": 0.8470778535882159,
+    "group_3_weight": 0.34887710397873756,
+    "lr_next": 1.0,
+    "lr_reduced": false,
+    "bad_steps": 0
+  },
+  "cv_initial_rmse_MW": 3.8365366399888523,
+  "cv_endpoint_rmse_MW": 3.736146392327706,
+  "cv_gradient_access": false,
+  "cv_scheduler_access": false,
+  "closure_evals": 201,
+  "diagnostic_backward_evals": 101,
+  "preflight_backward_evals": 1,
+  "effective_weight_updates": 100,
+  "lr_reductions": 0,
+  "elapsed_seconds": 2.7379804449155927,
+  "replay_max_abs_MW": 0.0,
+  "development_validation": "NOT_ACCESSED",
+  "final_test": "LOCKED",
+  "files": {
+    "history.csv": "56886f046d174315a0e814ce8a8be002c9b9a72548b6e5183f37e1eb7737442b"
+  }
+}

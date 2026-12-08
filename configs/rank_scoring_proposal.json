@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "created_on": "2026-11-23",
+  "status": "student approved G1.12 rank scoring and rubric; no results generated",
+  "stage": "G1.12",
+  "scope": "eight QSAR classification model families including dummy, one CV-selected configuration per family",
+  "preserved_approved": {
+    "normalization": "rank",
+    "weights_integer_ratio": [
+      10,
+      7,
+      3,
+      2,
+      1
+    ],
+    "weight_criterion_order": [
+      "cv_accuracy",
+      "relative_robustness",
+      "interpretability",
+      "compute_cost",
+      "implementation_simplicity"
+    ],
+    "device": "cpu_only",
+    "fit_cap": 9000,
+    "planned_upper_bound": 8398,
+    "actual_fits": 0
+  },
+  "candidate_options": {
+    "rank_tie_method": [
+      "average",
+      "min"
+    ],
+    "cost_train_inference_shares": [
+      {
+        "train": 0.5,
+        "inference": 0.5
+      },
+      {
+        "train": 0.25,
+        "inference": 0.75
+      },
+      {
+        "train": 0.75,
+        "inference": 0.25
+      }
+    ],
+    "weight_sensitivity_relative_perturbation": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "final_score_tie_rule": [
+      "accuracy_then_robustness",
+      "robustness_then_accuracy"
+    ]
+  },
+  "rank_rule_proposed": "For each criterion, rank all 8 models best=1; average rank ties, utility=(8-rank)/7. Higher utility better. For cost, separately rank lower median training and prediction wall times, combine rank utilities by selected shares. Use canonical model key only if all frozen tie criteria equal.",
+  "relative_robustness_score": "approved previous G1.09 R_overall across 294 scenarios; zero clean Macro-F1 yields undefined, no fabricated utility; invalid candidates flagged",
+  "scoring_formula": "S=(10U_acc+7U_rob+3U_interp+2U_cost+U_simple)/23",
+  "model_rubric_proposal": {
+    "scale": "interpretability: 1 opaque, 5 highly transparent; implementation difficulty: 1 easiest, 5 hardest. Higher simplicity utility from ascending difficulty rank.",
+    "defaults": [
+      {
+        "model": "logistic_regression",
+        "label": "Logistic Regression",
+        "interpretability": 5,
+        "implementation_difficulty": 1
+      },
+      {
+        "model": "gaussian_nb",
+        "label": "Gaussian NB",
+        "interpretability": 4,
+        "implementation_difficulty": 1
+      },
+      {
+        "model": "knn",
+        "label": "KNN",
+        "interpretability": 3,
+        "implementation_difficulty": 1
+      },
+      {
+        "model": "decision_tree",
+        "label": "Decision Tree",
+        "interpretability": 4,
+        "implementation_difficulty": 2
+      },
+      {
+        "model": "random_forest",
+        "label": "Random Forest",
+        "interpretability": 2,
+        "implementation_difficulty": 3
+      },
+      {
+        "model": "adaboost",
+        "label": "AdaBoost",
+        "interpretability": 2,
+        "implementation_difficulty": 3
+      },
+      {
+        "model": "gradient_boosting",
+        "label": "Gradient Boosting",
+        "interpretability": 2,
+        "implementation_difficulty": 3
+      },
+      {
+        "model": "dummy_classifier",
+        "label": "Dummy Classifier",
+        "interpretability": 5,
+        "implementation_difficulty": 1
+      }
+    ]
+  },
+  "cost_measurement_proposal": {
+    "training": "median of measured CPU fit wall times for CV-selected candidate across the fixed 10 fold fits, no extra training for timing",
+    "inference": "median wall time per fixed 158 validation examples over 10 repeated predict calls with same fitted train-only candidate; no extra fits",
+    "instrumentation": "record per-fold times, inference repetitions, selected scaler and candidate key, thread settings, environment; record CPU only"
+  },
+  "sensitivity_proposal": {
+    "method": "change one approved base weight at a time by +/- chosen relative fraction, hold other four raw weights fixed, renormalize; 10 perturbed weight vectors plus baseline",
+    "reported": "winner per vector, winner stability fraction, component score table and ties",
+    "no_retraining": true
+  },
+  "prerequisites": [
+    "student approval of exact scoring, tie, cost and rubric options",
+    "metric calculation and provenance implementation",
+    "freeze before scoring and before final test",
+    "avoid comparing candidate ranking based on test results"
+  ],
+  "fit_budget_delta": 0,
+  "approved_on": "2026-11-23",
+  "student_approved": {
+    "rank_tie_method": "average",
+    "rank_utility": "(8-rank)/7",
+    "model_count": 8,
+    "cost_training_weight": 0.5,
+    "cost_inference_weight": 0.5,
+    "training_time_source": "existing_cv_fits",
+    "inference_time_method": "median of 10 repeated predictions on fixed 158 validation rows using same CPU-fitted finalist",
+    "rubric": [
+      {
+        "model": "logistic_regression",
+        "interpretability": 5,
+        "implementation_difficulty": 1
+      },
+      {
+        "model": "gaussian_nb",
+        "interpretability": 4,
+        "implementation_difficulty": 1
+      },
+      {
+        "model": "knn",
+        "interpretability": 3,
+        "implementation_difficulty": 1
+      },
+      {
+        "model": "decision_tree",
+        "interpretability": 4,
+        "implementation_difficulty": 2
+      },
+      {
+        "model": "random_forest",
+        "interpretability": 2,
+        "implementation_difficulty": 3
+      },
+      {
+        "model": "adaboost",
+        "interpretability": 2,
+        "implementation_difficulty": 3
+      },
+      {
+        "model": "gradient_boosting",
+        "interpretability": 2,
+        "implementation_difficulty": 3
+      },
+      {
+        "model": "dummy_classifier",
+        "interpretability": 5,
+        "implementation_difficulty": 1
+      }
+    ],
+    "sensitivity": {
+      "type": "one_at_a_time",
+      "relative_change": 0.2,
+      "scenarios": 11,
+      "renormalize": true
+    },
+    "final_score_tie_rule": "classification_cv_accuracy_then_relative_robustness",
+    "criteria_weights_ratio": [
+      10,
+      7,
+      3,
+      2,
+      1
+    ],
+    "additional_fits": 0
+  },
+  "technical_ranking_details": {
+    "tie_average": "for tied values, assign arithmetic mean of rank positions (1 best, 8 worst)",
+    "direction": {
+      "cv_accuracy": "higher",
+      "relative_robustness": "higher",
+      "interpretability": "higher",
+      "training_time": "lower",
+      "inference_time": "lower",
+      "implementation_difficulty": "lower"
+    },
+    "cost_utility": "0.5 * U_median_training_time + 0.5 * U_median_inference_time",
+    "implementation_simplicity": "(8 - ascending_rank_of_difficulty)/7",
+    "ranking_precision": "use unrounded values, canonical model ID if all approved tie-breaks equal",
+    "normalization": "do not minmax metric values; use rank utility only",
+    "sensitivity": "vary one raw approved weight by 0.8 or 1.2 while keeping other raw weights fixed, re-normalize all five, 10 alternative scenarios + one baseline; preserve fixed rubric",
+    "zero_clean_macro_f1": "undefined relative robustness score must be flagged, not silently replaced"
+  }
+}

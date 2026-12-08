@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "recorded_on": "2026-12-07",
+  "student_authorization": "tamamdır hazırla bakalım (approval of Q3 evidence package described immediately before this message)",
+  "prior": "5ec0276db8e38b0f8261fe8d6a4d8cb7209b7785",
+  "ccpp": {
+    "train": 6630,
+    "validation": 1421,
+    "features": [
+      "AT",
+      "V",
+      "AP",
+      "RH"
+    ],
+    "target": "PE",
+    "units": [
+      "deg C",
+      "cm Hg",
+      "mbar",
+      "percent",
+      "MW"
+    ],
+    "seed": 42,
+    "split_manifest_sha256": "7b53cf0e190666e0de63cbe2800adc6d6e919691311dec808856c2cbf6b2c8e7"
+  },
+  "models": [
+    {
+      "name": "dummy_regressor",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "dummy_regressor",
+        "params": {},
+        "scaler": "passthrough"
+      },
+      "candidate_id": "6a04ac4048b118c6409d59b19fc4b7bffc1e553c92553db94c892651f417a1ca",
+      "fold_keys": [
+        "f0a5d78e26feb616f2a710d4ad3a5516917090f421a7decf3a722e15cbfa3b71",
+        "2b35d60f1fbe3ac9e6d49971a188eed81a2590f1ff8df2aa3de04ce47a0af560",
+        "814d4bc6ff905d6751eb92b12b1ad2f6a5ee2f26cf830503d218e2706e15988f",
+        "d70c866d786f42b09190e58ce51dffbd5ceb41bd740501778de54975ef71704f",
+        "47df6c9c2964f1735fec7eb1d15680ede4f1b83923454c0be5920808ef363fcf",
+        "a660b1ec1210aad2d6d225cc6c54d9b12234a963140d3b8b1f7c59652d82d8f7",
+        "428a5bc05976f191f2f62932e7f4f2f85730b486ed434426ed2ed594999dbe9f",
+        "7a27163d0fd4a70323cbd2fadf3f552246ec4c1a75d8ce5c4af6955e579e77d8",
+        "dc954082935a9212cf7b805307939a841ffdc2702f2688a3b394717c19f068e1",
+        "b20c84220abfe78119136ef46e5379fed0d4a98d4233d491e64fc1634856265f"
+      ]
+    },
+    {
+      "name": "ordinary_least_squares",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "ordinary_least_squares",
+        "params": {},
+        "preprocessing": {
+          "degree": 3,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        },
+        "scaler": "standardization"
+      },
+      "candidate_id": "b5fe8f5935559da1d4c76e19030b4d7d23484531ca3911d0f3c7e5301a4a579a",
+      "fold_keys": [
+        "92798a7a763c98266251a9464dfa2c5c29c759bc68480fdf68893539a065ab99",
+        "d5dee18192ca907363adacaa56915eaba39fb588bf58d05695e1903e76b9e611",
+        "66694800a0aeabb13e08f76bb30fab551d3b7f439b0d49651cbb979b38a9eb2a",
+        "ecbc074e96186e0de8e3eb8cae28af2ce69650503e4673184456475ee57052fa",
+        "5558a8acc886d5c84632d09e98135f2e24f3dbc0c1424ceefb21c3bbe26f21ea",
+        "7db47300b9e75f0d78e8a480b86a0104bd4e2e2e38205b77db176f32a78a7bb7",
+        "52ea59d76cc2a1310eb1424c236735d00c0da3850728720cba951486971bea50",
+        "4ee3d7b2f5e065b29adbd72b855b20780f53b01ba8c18b2dd841108c913f6d56",
+        "a296e8ca3311a2b35be282de61a1dc2993ac004a2e61f20df0dada68f32ae898",
+        "08490d3fb44654abff05498b6f709684c64697fe9a3bc50cb7bacff8d2bd6815"
+      ]
+    },
+    {
+      "name": "ridge",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "ridge",
+        "params": {
+          "alpha": 1
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        },
+        "scaler": "standardization"
+      },
+      "candidate_id": "972a2c2d2819de0897a1b0fad2ad19c507e1d4460ababbc8ff9fdd32f9d6c38d",
+      "fold_keys": [
+        "bbf2b981d37cc82afd240a5b6fabf0a3f8b04fefc75001a12d3d032a9aa240ec",
+        "dc3ef3b5407bca40105ca02db6e96b030908de0044d2fa95f7928479cd33f303",
+        "18121cff88d37d693298758e770e9ec6aa47bef06c28726e719675002861e9ed",
+        "255ceb9ea76ccc8ffa623badccba799273cad316a52675c9c0a8b71631649619",
+        "5a04842e648e0742a29bc74d5d9895b2ffe52f3f7291003d89c69b86afd24418",
+        "5275a118cb3540ce9cb2aa3bd5753ea5c8d2af3e291055dc637d69689b3f99bb",
+        "23732f14480077634f6ccb012f7c61bba9fb298016e1ccfe849a6cc868c75107",
+        "052909e8e57fdd7db58466c03f84b9f1e388467f42565b7421f957e067886671",
+        "12a0ee38434c8e0f5f41030c0f145b348663fd0798d78e2ab0e553be3770490d",
+        "63517537705db40a24a8c63178c4d14be599a12355a61af0b63de6722053d301"
+      ]
+    },
+    {
+      "name": "lasso",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "lasso",
+        "params": {
+          "alpha": 0.0001
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        },
+        "scaler": "standardization"
+      },
+      "candidate_id": "2e2eb2820cdd455de3ec749c7ea5638a67a40af41093c93e17e2c6f91dff580b",
+      "fold_keys": [
+        "6d7b994b4287313ea21a96ee46b13da8363451a4c0d82bbc5bbc75dd5ca46794",
+        "1d2b60f71993dbd7f2e300af57a0a19fa6043e0b58eaed90d2d12d6ab1747805",
+        "9d1c5566506d82c0353895a3428951b72a86a5d0e424949df78f8e9e201458b9",
+        "463698d016a2b8694c1acbd1cface5cef72e33e74ac5276cdfba81f971f3712d",
+        "d86f6f16ed3fdd62dc8de043e6ce9b01ea331b4ce2473327126b4a1625f1d364",
+        "fe6103f0a9044ec1e9a7afd595dc92675893c37edc6050a619f574d998a5dce0",
+        "4838645db10ad913f50edb1999fb229a7a5bb57d00ddb0c63a7c36a07f12e4ed",
+        "90b8f6c46f4f93779432ee551dc057caf344b1d176ed1f503b809ed95a54767d",
+        "8038b57f70b5e76705b3e748cf5f61eb500ccf04367ab1923b1d38da5730731d",
+        "91ef02f37908e557a9bcdc5cff5d05897297bc13e5045ba5f22b52fcbe47eed7"
+      ]
+    }
+  ],
+  "ridge_reuse": {
+    "commit": "655dc081efc9ae2f84022b1e33c26e8d40a435b7",
+    "cache": "scratch/real_cv/q1_leakage/valid_ridge.joblib",
+    "sha256": "79e35e7281bfb90bb67d2de6667758f4401816b7be9e173b9ccd0cfb6b5daa98",
+    "invalid_arm_forbidden": true
+  },
+  "mlp": {
+    "recipe": "TRADE_05 original AdamW",
+    "report_commit": "a41f5580b79942198cdd9db1fb8a0f907af91045",
+    "snapshots": 10,
+    "refits": 0,
+    "primary": "mean and sample SD of ten snapshot metrics",
+    "residual_ranking": "descriptive mean prediction across ten frozen snapshots, not new candidate selection; rank unique validation rows by absolute prediction-minus-actual residual"
+  },
+  "coefficient_paths": {
+    "ridge": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "lasso": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "degree": 2,
+    "representation": "same standardization, polynomial expansion, second standardization",
+    "scope": "full training only coefficient diagnostics for six remaining already CV-evaluated alpha settings; no independent validation scores for diagnostic variants; no selection change",
+    "exact_zero_and_abs_tol": 1e-8
+  },
+  "audit": {
+    "partition": "train only",
+    "histogram_bins": 30,
+    "outlier_rule": "1.5 IQR fences, descriptive no deletion",
+    "high_correlation_abs_r": 0.8
+  },
+  "new_fits": 9,
+  "validation_refits": 3,
+  "coefficient_diagnostic_fits": 6,
+  "old_completed": 10860,
+  "conditional_completed": 10869,
+  "old_remaining": 138,
+  "conditional_remaining": 135,
+  "conditional_projection": 11004,
+  "scope": "fixed evaluation, no new selection or tuning; Q3c polynomial degree complexity and historical MLP curves, no additional MLP learning-size experiment",
+  "test_access": "NONE_QSAR_LOCKED_CCPP_CONSUMED",
+  "cpu_threads": 4
+}

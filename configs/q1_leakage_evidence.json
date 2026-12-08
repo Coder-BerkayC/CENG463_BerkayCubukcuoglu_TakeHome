@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "approval_source": "configs/g113_experiment_controls_proposal.json student_approved.leakage",
+  "student_prompt": "sırayla soruları tamamlayalım o zaman dediğin gibi Q1de eksikler için gerekli testleri bana bi anlat nasıl yapcaz sonra hazırlayıp sonuçlarını inceleyelim",
+  "dataset": "ccpp",
+  "candidate_source": "results/cv/non_mlp_selected_candidates.json",
+  "candidate_id": "972a2c2d2819de0897a1b0fad2ad19c507e1d4460ababbc8ff9fdd32f9d6c38d",
+  "alpha": 1,
+  "degree": 2,
+  "valid": "first StandardScaler fits train X only",
+  "invalid": "first StandardScaler fits train and validation X; subsequent polynomial and expanded scaler fit train only, Ridge fits train only",
+  "train_rows": 6630,
+  "validation_rows": 1421,
+  "new_fits": 2,
+  "historical_completed": 10840,
+  "conditional_completed": 10842,
+  "prior_remaining": 158,
+  "conditional_remaining": 156,
+  "projection": 10998,
+  "test_access": "none; CCPP previously consumed; QSAR remains locked",
+  "selection": "invalid arm diagnostic only; no changes to any selected recipe",
+  "publication": "aggregate metrics/scaler parameters, audit and sampling tables and protocol diagram; no raw rows"
+}

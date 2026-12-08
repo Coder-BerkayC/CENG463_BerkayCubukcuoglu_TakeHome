@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="900" height="460" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#222">
+<text x="450.00" y="30.00" font-size="18" text-anchor="middle" fill="#222">Paired 10-fold CV: Logistic Regression</text>
+<line x1="70.00" y1="375.00" x2="860.00" y2="375.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="60.00" y="379.00" font-size="11" text-anchor="end" fill="#222">0.00</text>
+<line x1="70.00" y1="313.00" x2="860.00" y2="313.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="60.00" y="317.00" font-size="11" text-anchor="end" fill="#222">0.24</text>
+<line x1="70.00" y1="251.00" x2="860.00" y2="251.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="60.00" y="255.00" font-size="11" text-anchor="end" fill="#222">0.48</text>
+<line x1="70.00" y1="189.00" x2="860.00" y2="189.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="60.00" y="193.00" font-size="11" text-anchor="end" fill="#222">0.72</text>
+<line x1="70.00" y1="127.00" x2="860.00" y2="127.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="60.00" y="131.00" font-size="11" text-anchor="end" fill="#222">0.96</text>
+<line x1="70.00" y1="65.00" x2="860.00" y2="65.00" stroke="#e5e5e5" stroke-width="1"/>
+<text x="60.00" y="69.00" font-size="11" text-anchor="end" fill="#222">1.20</text>
+<line x1="70.00" y1="65.00" x2="70.00" y2="375.00" stroke="#333" stroke-width="1"/>
+<line x1="70.00" y1="375.00" x2="860.00" y2="375.00" stroke="#333" stroke-width="1"/>
+<rect x="107.00" y="150.33" width="40.00" height="224.67" fill="#3b6490" stroke="none"/>
+<line x1="127.00" y1="158.34" x2="127.00" y2="142.33" stroke="#222" stroke-width="1"/>
+<line x1="122.00" y1="158.34" x2="132.00" y2="158.34" stroke="#222" stroke-width="1"/>
+<line x1="122.00" y1="142.33" x2="132.00" y2="142.33" stroke="#222" stroke-width="1"/>
+<rect x="149.00" y="155.26" width="40.00" height="219.74" fill="#ca842d" stroke="none"/>
+<line x1="169.00" y1="163.92" x2="169.00" y2="146.60" stroke="#222" stroke-width="1"/>
+<line x1="164.00" y1="163.92" x2="174.00" y2="163.92" stroke="#222" stroke-width="1"/>
+<line x1="164.00" y1="146.60" x2="174.00" y2="146.60" stroke="#222" stroke-width="1"/>
+<text x="149.00" y="398.00" font-size="12" text-anchor="middle" fill="#222">Accuracy</text>
+<rect x="265.00" y="153.99" width="40.00" height="221.01" fill="#3b6490" stroke="none"/>
+<line x1="285.00" y1="162.52" x2="285.00" y2="145.46" stroke="#222" stroke-width="1"/>
+<line x1="280.00" y1="162.52" x2="290.00" y2="162.52" stroke="#222" stroke-width="1"/>
+<line x1="280.00" y1="145.46" x2="290.00" y2="145.46" stroke="#222" stroke-width="1"/>
+<rect x="307.00" y="158.25" width="40.00" height="216.75" fill="#ca842d" stroke="none"/>
+<line x1="327.00" y1="167.23" x2="327.00" y2="149.26" stroke="#222" stroke-width="1"/>
+<line x1="322.00" y1="167.23" x2="332.00" y2="167.23" stroke="#222" stroke-width="1"/>
+<line x1="322.00" y1="149.26" x2="332.00" y2="149.26" stroke="#222" stroke-width="1"/>
+<text x="307.00" y="398.00" font-size="12" text-anchor="middle" fill="#222">Macro F1</text>
+<rect x="423.00" y="153.31" width="40.00" height="221.69" fill="#3b6490" stroke="none"/>
+<line x1="443.00" y1="161.21" x2="443.00" y2="145.40" stroke="#222" stroke-width="1"/>
+<line x1="438.00" y1="161.21" x2="448.00" y2="161.21" stroke="#222" stroke-width="1"/>
+<line x1="438.00" y1="145.40" x2="448.00" y2="145.40" stroke="#222" stroke-width="1"/>
+<rect x="465.00" y="154.40" width="40.00" height="220.60" fill="#ca842d" stroke="none"/>
+<line x1="485.00" y1="163.28" x2="485.00" y2="145.53" stroke="#222" stroke-width="1"/>
+<line x1="480.00" y1="163.28" x2="490.00" y2="163.28" stroke="#222" stroke-width="1"/>
+<line x1="480.00" y1="145.53" x2="490.00" y2="145.53" stroke="#222" stroke-width="1"/>
+<text x="465.00" y="398.00" font-size="12" text-anchor="middle" fill="#222">Balanced acc.</text>
+<rect x="581.00" y="144.18" width="40.00" height="230.82" fill="#3b6490" stroke="none"/>
+<line x1="601.00" y1="152.71" x2="601.00" y2="135.65" stroke="#222" stroke-width="1"/>
+<line x1="596.00" y1="152.71" x2="606.00" y2="152.71" stroke="#222" stroke-width="1"/>
+<line x1="596.00" y1="135.65" x2="606.00" y2="135.65" stroke="#222" stroke-width="1"/>
+<rect x="623.00" y="156.88" width="40.00" height="218.12" fill="#ca842d" stroke="none"/>
+<line x1="643.00" y1="167.69" x2="643.00" y2="146.07" stroke="#222" stroke-width="1"/>
+<line x1="638.00" y1="167.69" x2="648.00" y2="167.69" stroke="#222" stroke-width="1"/>
+<line x1="638.00" y1="146.07" x2="648.00" y2="146.07" stroke="#222" stroke-width="1"/>
+<text x="623.00" y="398.00" font-size="12" text-anchor="middle" fill="#222">NRB recall</text>
+<rect x="739.00" y="162.43" width="40.00" height="212.57" fill="#3b6490" stroke="none"/>
+<line x1="759.00" y1="170.84" x2="759.00" y2="154.03" stroke="#222" stroke-width="1"/>
+<line x1="754.00" y1="170.84" x2="764.00" y2="170.84" stroke="#222" stroke-width="1"/>
+<line x1="754.00" y1="154.03" x2="764.00" y2="154.03" stroke="#222" stroke-width="1"/>
+<rect x="781.00" y="151.93" width="40.00" height="223.07" fill="#ca842d" stroke="none"/>
+<line x1="801.00" y1="165.70" x2="801.00" y2="138.16" stroke="#222" stroke-width="1"/>
+<line x1="796.00" y1="165.70" x2="806.00" y2="165.70" stroke="#222" stroke-width="1"/>
+<line x1="796.00" y1="138.16" x2="806.00" y2="138.16" stroke="#222" stroke-width="1"/>
+<text x="781.00" y="398.00" font-size="12" text-anchor="middle" fill="#222">RB recall</text>
+<rect x="260.00" y="430.00" width="18.00" height="10.00" fill="#3b6490" stroke="none"/>
+<text x="286.00" y="440.00" font-size="13" text-anchor="start" fill="#222">Original</text>
+<rect x="480.00" y="430.00" width="18.00" height="10.00" fill="#ca842d" stroke="none"/>
+<text x="506.00" y="440.00" font-size="13" text-anchor="start" fill="#222">Oversampled</text>
+<text x="450.00" y="420.00" font-size="11" text-anchor="middle" fill="#222">Error bars: sample SD across ten folds</text>
+</g>
+</svg>

@@ -1,0 +1,358 @@
+{
+  "source_evidence_commit": "3b253ac4c848773eb9a680622ed7acc38b795b80",
+  "models": [
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "dummy_classifier",
+        "params": {},
+        "scaler": "passthrough"
+      },
+      "candidate_id": "99e71bb247d9854508798d4d47c0eff274f8d33b07c41c1048651fa981d7645e",
+      "fold_keys": [
+        "5afef7a51ee5047c387eb5db4746e168fa87bfc47b45519dee4136a54946a6ac",
+        "824588f1394d8c4109a97a6d052c11105efa0336bc1d62df4d528ec4984c60aa",
+        "c368c037e3d648a353635bf75941c9fda797e0cd690e6afaccbebdc9394417a2",
+        "651c9369b5afc7a91d90eef161135aacca7f202b4bafba9edc92e45c926c8f31",
+        "81742b77d90709778a6db61054e2a4e114353da0abed960f1cba6298ed54484e",
+        "583bbadcdcd3719c9b14479a4bbc2ac46ab72ba09fdc5fefe9e7c8f2998d7466",
+        "186211095e45d9d96e4d1978c9b488359f4a6586b17b545b5e78dd9f123c0136",
+        "db934f71aca5e9268ad500d74be8ac00783b44e051a585d0191dc55b839822d9",
+        "891a258bd7f952e346d12de4fc2985e86fbe45c47c19f229e0a8e4a9d941130b",
+        "dc31d15d2853fdcfba0e381b96b8eecda5cac0b0632ac8ed8824fb2dfadb7396"
+      ],
+      "name": "dummy_classifier",
+      "phase": "baseline"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "logistic_regression",
+        "params": {
+          "C": 0.1,
+          "solver_regularization": {
+            "l1_ratio": 0,
+            "solver": "liblinear"
+          }
+        },
+        "preprocessing": {
+          "degree": 2,
+          "include_bias": false,
+          "interaction_only": false,
+          "kind": "polynomial",
+          "order": "standard_scaler_then_polynomial_then_standard_scaler"
+        },
+        "scaler": "standardization"
+      },
+      "candidate_id": "f559ab3ecbda7f5046055077ccf7fe1e1f3cc1cacae8afba9896b0746b96abed",
+      "fold_keys": [
+        "c03aab49856cf1139234c8b14852c1d4af1dc057d2bc4ca883947b20340ce355",
+        "f0f6650a2f184f82fe28462cc46ab02fa19cb20aed002279bcb4e1bfee0c252b",
+        "c6e8f11f82b90696f43700efe3bdb75ea78a15594a38712300cd70dd4f9b93dc",
+        "4592395c128501208c3fcfa6e3145d3846608914446a4aba25d87fa1c3e43b54",
+        "b84d3e1eb10511be1dce7962c897ac568cf8d97e2dc44ec0daa85c3f186c45d8",
+        "30102bec30168cdfca5bdceda13425ca9ac6e14ad13ae6cb96d08d38b637389c",
+        "b00828fdd158dbdf613af8b975a2bf1eb86d605c0ebbe84f73cf22f0ea13df40",
+        "027728e83aa108acb39773b9d65ee0fff083226b9fc6ccbbb68edce999bbf906",
+        "8ef567633251785ef61c1f60bb3cb27a7833abd95058ddaff196f5e6a6531082",
+        "7940949d30a16d96ae231fa519e2280b479edf68177b3f08dffb6bebf18095c7"
+      ],
+      "name": "logistic_regression",
+      "phase": "refinement_round1"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "gaussian_nb",
+        "params": {
+          "var_smoothing": 0.0001
+        },
+        "scaler": "robust_iqr"
+      },
+      "candidate_id": "213bf333feeebd8a459616f47174d0ac2d4a25dee3ed221e8c0e821e168f68f9",
+      "fold_keys": [
+        "27cb8d964f46c64cdda0b7b852a4d577f6ccb8e52f075568065b7a64a96a6156",
+        "6a3ac8f83ec48ff4c5d4d60120c4501e8b6173bf3d390d2f863e9ec043cccd25",
+        "6d572b16261d62303c8c2374e0582a20a89efa52725570b52d4f867537a06723",
+        "bed22f8c2651d0f050035f2eaaf50e7c0a113fafadb99e669044c36727faa03a",
+        "2ad2d36baca31c269d07042f46afb1af4a4a13d92e4a625e2f49b9c1c5a7beaf",
+        "599be44906aefc1df954b2b39c225591c7c03fc529124bd1a816671798754ace",
+        "1ea63de83d3ee64d0aa7f2ff652a92c6bfe9ea5692036139cf4e4f624e23ecb8",
+        "88167b5c0335245e944aea272d4a0be2aa82283ca762f4ef7f5ca427edbb91a2",
+        "a1432ab41c1a5231ca2c43d41accee575af37bd3edefa2730c489d7e7bcf3e4d",
+        "1e4dd480c3fa781fb177723cf54c9d36fdb75950de167510dc96bd17d92223d8"
+      ],
+      "name": "gaussian_nb",
+      "phase": "refinement_round2"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "knn",
+        "params": {
+          "n_neighbors": 6,
+          "p": 1,
+          "weights": "uniform"
+        },
+        "scaler": "mean_normalization"
+      },
+      "candidate_id": "efb01699f189dba688d7592ce0cb11b6d0448be527d030b87161962cd26301f0",
+      "fold_keys": [
+        "f8237aece6145272910da8e49fc185fb89f79d9129e2fad35342fe6fdd26dfdb",
+        "cb426afd72dc90f8c31854f72c21fdf0264b735d84c1f718f67161c4f9c1f77b",
+        "6be5c5986a17e92e68ee995d01271b4951ec0564b52b03930f8b264c4ba0df1f",
+        "c1f7eef0e6ac78b339d46a5106af484a8a352d916f8d7492d5f5758ccc12ef2e",
+        "3c1d90de5eb203ab1d837fa82a4dac40975bd33d235bbda7155fc43f2f2f2e8d",
+        "48a18a0b6cb5c8e2b68d14c6ab68a837869635c0e18ce9911ba4f54bfbbf4614",
+        "86b69ba15e9f51fdf95c117d2eb20e4f2fe84bc5d880a034f2e1d726cfabf435",
+        "1ec735e1ca08dfbe0c63697d4aef96600c686d5489c40f1ee75cfbf1c8f64a4d",
+        "cf294465e464f0f9448a1a05fd0e61c90bddb52ecd0ecc17644ef19b39b804ce",
+        "fcf98c4a66e6f454698aed1b4b990e42617d8c86af2fb8fc810751d3ceb0fae8"
+      ],
+      "name": "knn",
+      "phase": "refinement_round2"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "decision_tree",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 8,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10
+        },
+        "scaler": "unit_vector_l2"
+      },
+      "candidate_id": "0525841824d82500eaeafe19114f413a93ebf1192a4fe9246ac2c3aa815674e2",
+      "fold_keys": [
+        "52c526e60ce9a4e4e21d7c460191f175513cd09dcd9a798a2f1013c11a7cb4f5",
+        "54e390a15bdd6089eb4c46009c9f1a9c4d8edf989fae3d5411ef45737bd2fc1e",
+        "3d1cd26df00ee61229d063d3076fd78d93f7f9d76c0108342316284040d02719",
+        "418cff38f34b32c4be6b394d9fd6f923459c4c1031843e30705797b486313211",
+        "8982acd9b3d498f906fed6b8972e6b08331f329830011f004f406e9268c8d619",
+        "d293fd76d54da5afccf0c74007e4b578bb19512e1a93e6ab152e0320317781f9",
+        "b00ac5dcd5c9bcc08f5a0b13eb4a5238a60e2821de777e1fea1130f04da7a5e6",
+        "d5b58cc587eb3ec8d8993f5f5f1781308b4e58fcce0b46b806f5eeb0603fbdc1",
+        "c21846a2205b5069c71947a8a0ed3429f8e4a0c0b07ba124cf304da21eb87731",
+        "325a481029975900bbd657a7473204482f1a9cf16e5046c4d247b001065046e7"
+      ],
+      "name": "decision_tree",
+      "phase": "refinement_round2"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "random_forest",
+        "params": {
+          "max_depth": 9,
+          "max_features": 0.5,
+          "n_estimators": 100
+        },
+        "scaler": "unit_vector_l2"
+      },
+      "candidate_id": "1a081f6c0ca83dcd64e7012681677c7e116f14b178f07241b69a63764b66e7ea",
+      "fold_keys": [
+        "28310ffc5163bbeb611ac8b980165b3f3f7365b4cf24573e0aee995aa6eecc3a",
+        "57006349cd02b4f5370d68c40ec39bbce2191371845a35fefd2c2ec53257d24c",
+        "2ed35483df241780d8065c4f10fd97f0004bc085bc4cc052c17dca04a93e5a7e",
+        "f43cbb603acb740e22de6d537dedd66faba60a2afc9acbe8407437b0624b2256",
+        "b3784e22166dcf212740096bc26a6353070543ae48fbce01b010205a99c4b2d3",
+        "b63ce83a735f5591add8c7ba8303ed7c39595d23cc4bac8dff41a2d02637310c",
+        "e248538f336478061f8ff4701fd304fbbd8a93cfc73a10ca5e57e2d13a3d4d45",
+        "9715d1509d534a28cc8b1cc04df96298df70bb17d92689bfb25a172c9c3dd775",
+        "144891f388d413a00aefcaaca6d4d28686159da36c08f1850722cb395d76f284",
+        "c0fdfbb98346314f7ad283474a72ec9abeecf7536e0cc79a535e9864463c179d"
+      ],
+      "name": "random_forest",
+      "phase": "refinement_round1"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "adaboost",
+        "params": {
+          "estimator__max_depth": 2,
+          "learning_rate": 0.5,
+          "n_estimators": 200
+        },
+        "scaler": "unit_vector_l2"
+      },
+      "candidate_id": "bb9d3bc0606524437e0b3cc152fb1f1336697e02b9d6e802bbb915fea4924cf9",
+      "fold_keys": [
+        "45f83fd5f1343d99de66ac6ba2f4d1caa15fdb7ffd4f64a3ab6adb997b08d553",
+        "6312de0dd4e4ffdc8b1b75fb2513eef0b070a4cf111122d620ad53b18bbb10df",
+        "474091600186602eca0e59155232c969003d0c8140ea5a9d3191b80500027f6c",
+        "02aeeedea6ccfc61d804baddde32f6fc6c7f10ff4e58ef7c134777b9d2f8c3f5",
+        "8c2b52ebb5bcac86d61fb2b225188f5a081b8f6303601d45bcc5b9dedfa08bcc",
+        "51382c972584f89f7c0ec0047a5c6039e21d1ab7215d5a4a1b850881def0499c",
+        "b5139c1df0a613221f0cb810e5a09dfe42d73d5f22d8cf81ffe23b61c78cb0c8",
+        "582dbfed69bf72f376c42a881c70f9a5673db4a87828e89fb20d006bc129aebb",
+        "6935860acc0d955048cc33601c77a41ded7e0987963fdffc26a9801160c5f697",
+        "2782932076ca9dc953a24f500aa591207ee918e5fb3ff983ca01c77c2ce1266e"
+      ],
+      "name": "adaboost",
+      "phase": "refinement_round2"
+    },
+    {
+      "candidate": {
+        "dataset": "qsar",
+        "model": "gradient_boosting",
+        "params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "subsample": 0.7
+        },
+        "scaler": "unit_vector_l2"
+      },
+      "candidate_id": "c3c60e792e2fe082409974e1329427db255e137b18ac8738bd4385b9e73ef103",
+      "fold_keys": [
+        "92156bc7523d5333a4ead19749c6893e364ed80a09098abe089aaf419113025b",
+        "f5e3b8097e962746c4dd0c12e6aee354f0e693d49d49270bf16219b541274a02",
+        "60591793f7b3d0ff64a3bcfe8ac97cb2c0709a8f3c680c0983c92f335fc14f5a",
+        "fb3308a30e371a76ae0f77d6a709989b86ddc7d0d84ff725cf14e1739bd04f71",
+        "245e3d2bd82a599231b802e1225f630b324eb121733ab6cd8ed17a2ff611e2c8",
+        "3f768111ccd59fa8f397f5ba31f61e17e989bbcc5219b0de58e60c21ee8f96f1",
+        "b40c5398a2f7fa4b3499bc1d29326a238f82fca688ce2f6bae457d46a8806b0e",
+        "01c8e5ef11f7ec065d63a881ddbf9a2ab971cec5d80d06e12ca2da208ad3783e",
+        "30d22f3dc6fbba50a9390cf140839f88cf57ace43c714fce9b41a2f3ce9063a1",
+        "8b38c5644316fb2b9f822cc981c46a92d2b60cdb1d8081f76b0c872b1a3df108"
+      ],
+      "name": "gradient_boosting",
+      "phase": "refinement_round1"
+    }
+  ],
+  "local_pipeline_sha256": {
+    "dummy_classifier": "95fe2c4a490d3f21cd8d9a654d7eb1941cb4fafc645358401a0a273055434b6c",
+    "logistic_regression": "6acf61c0b09f7e34150666ea861bfab7c2d8a33ca61029b12e90050e65947c59",
+    "gaussian_nb": "e379f52ef001ad4b4108b4cdc61fdc6ea616e026234dbdab511df40b8e13d0c9",
+    "knn": "7f1291a406a14f2a09aa7d5ded329cc777c3ce688558679af8ee935b928d9e8a",
+    "decision_tree": "66f2c5c376920cef568952886b837079b0c9412a80ebc983473e162391f9f10a",
+    "random_forest": "b7b16638de5a3f29bc9cf01c336f5fb0a7dff0308b6d783cd44451e04b57276f",
+    "adaboost": "a954c95907948351e8d81afef44ef38dcd8c4e187edcb1f1abd8cefd03a6057b",
+    "gradient_boosting": "dd09e7d2f7b53173df12c34463a3bc0c3b5439520578b1b81218a69422745ed3"
+  },
+  "criteria": [
+    "accuracy",
+    "robustness",
+    "interpretability",
+    "cost",
+    "simplicity"
+  ],
+  "weights_ratio": [
+    10,
+    7,
+    3,
+    2,
+    1
+  ],
+  "rank_ties": "average",
+  "score_ties": "CV accuracy, relative robustness, canonical model key",
+  "rubric": [
+    {
+      "model": "logistic_regression",
+      "interpretability": 5,
+      "implementation_difficulty": 1
+    },
+    {
+      "model": "gaussian_nb",
+      "interpretability": 4,
+      "implementation_difficulty": 1
+    },
+    {
+      "model": "knn",
+      "interpretability": 3,
+      "implementation_difficulty": 1
+    },
+    {
+      "model": "decision_tree",
+      "interpretability": 4,
+      "implementation_difficulty": 2
+    },
+    {
+      "model": "random_forest",
+      "interpretability": 2,
+      "implementation_difficulty": 3
+    },
+    {
+      "model": "adaboost",
+      "interpretability": 2,
+      "implementation_difficulty": 3
+    },
+    {
+      "model": "gradient_boosting",
+      "interpretability": 2,
+      "implementation_difficulty": 3
+    },
+    {
+      "model": "dummy_classifier",
+      "interpretability": 5,
+      "implementation_difficulty": 1
+    }
+  ],
+  "cost": [
+    {
+      "model": "dummy_classifier",
+      "cv_fit_seconds_median": 0.0006779748946428299,
+      "inference_seconds_median_10": 9.167310781776905e-05
+    },
+    {
+      "model": "logistic_regression",
+      "cv_fit_seconds_median": 0.22970169340260327,
+      "inference_seconds_median_10": 0.0015192970167845488
+    },
+    {
+      "model": "gaussian_nb",
+      "cv_fit_seconds_median": 0.0071199319791048765,
+      "inference_seconds_median_10": 0.00045253895223140717
+    },
+    {
+      "model": "knn",
+      "cv_fit_seconds_median": 0.0015846302267163992,
+      "inference_seconds_median_10": 0.002921976149082184
+    },
+    {
+      "model": "decision_tree",
+      "cv_fit_seconds_median": 0.0091870641335845,
+      "inference_seconds_median_10": 0.0006243197713047266
+    },
+    {
+      "model": "random_forest",
+      "cv_fit_seconds_median": 0.310499474639073,
+      "inference_seconds_median_10": 0.007899368414655328
+    },
+    {
+      "model": "adaboost",
+      "cv_fit_seconds_median": 0.8177372035570443,
+      "inference_seconds_median_10": 0.02967365738004446
+    },
+    {
+      "model": "gradient_boosting",
+      "cv_fit_seconds_median": 0.2565907465759665,
+      "inference_seconds_median_10": 0.0009846705943346024
+    }
+  ],
+  "thread_limit": 4,
+  "robustness": {
+    "seed": 42,
+    "training_sd_ddof": 1,
+    "mask_count_rounding": "nearest integer, half up",
+    "mode_tie": "smallest value",
+    "mask_policy": "nested common cell permutations; fixed noise deviates and signed outlier mask across severities and models",
+    "range_policy": "leave and log against training min/max; synthetic perturbation not verified physical uncertainty",
+    "score": "equal mean single/pair/triple retention, equal subfamily weights, uncapped"
+  },
+  "bootstrap": {
+    "seed": 42,
+    "resamples": 2000,
+    "index_digest": "9544202a8bf81ba73ee67b007e835299b9ef5071f7d07b6c6f50695a3585c267",
+    "sampling_unit": "validation row",
+    "interval": "95% percentile pointwise, not multiplicity adjusted"
+  },
+  "winner_by_approved_rule": "gradient_boosting",
+  "winner_stability_count": 9,
+  "sensitivity_scenarios": 11,
+  "final_test_authorized": false,
+  "final_test_policy": "separate explicit freeze and authorization; no test-driven tuning"
+}

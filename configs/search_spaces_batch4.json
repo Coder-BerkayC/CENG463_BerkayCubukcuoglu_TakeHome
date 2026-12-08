@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "approved_on": "2026-11-20",
+  "status": "student-approved batch 4; not executed",
+  "shared": {
+    "search": "Optuna BruteForceSampler",
+    "scalers": 6,
+    "folds": 10,
+    "scope": "CCPP training only"
+  },
+  "models": {
+    "mlp_regressor": {
+      "estimator": "PyTorch MLP via sklearn-compatible regression adapter",
+      "grid": {
+        "hidden_architectures": [
+          [
+            16
+          ],
+          [
+            32,
+            16
+          ],
+          [
+            64,
+            32
+          ]
+        ],
+        "activation": [
+          "ReLU",
+          "Tanh",
+          "Sigmoid",
+          "SiLU"
+        ]
+      },
+      "optimizer_grids": {
+        "AdamW": {
+          "grid": {
+            "lr": [
+              0.001,
+              0.003
+            ],
+            "weight_decay": [
+              0
+            ],
+            "batch_size": [
+              64,
+              128
+            ]
+          },
+          "fixed": {
+            "epochs": 300,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-8,
+            "amsgrad": false,
+            "scheduler": null,
+            "shuffle": true
+          }
+        },
+        "LBFGS": {
+          "grid": {
+            "lr": [
+              0.5,
+              0.1
+            ]
+          },
+          "fixed": {
+            "max_iter": 200,
+            "history_size": 100,
+            "batch_size": "full",
+            "line_search_fn": "strong_wolfe",
+            "tolerance_grad": 1e-7,
+            "tolerance_change": 1e-9,
+            "max_eval": null,
+            "optimizer_step_calls": 1,
+            "weight_decay": 0
+          }
+        }
+      },
+      "fixed": {
+        "input_size": 4,
+        "output_size": 1,
+        "output_activation": "linear",
+        "initialization": "activation_aware",
+        "loss": "MSE",
+        "target_scaling": "standardization",
+        "dtype": "float64",
+        "seed": 42,
+        "bias": true,
+        "dropout": 0,
+        "batch_normalization": false,
+        "early_stopping": false
+      },
+      "technical_proposal": {
+        "initialization_mapping": {
+          "ReLU": "Kaiming uniform fan_in relu",
+          "Tanh": "Xavier uniform gain 5/3",
+          "Sigmoid": "Xavier uniform gain 1",
+          "SiLU": "Xavier uniform gain 1 (explicit convention; no native SiLU gain assumed)",
+          "output": "Xavier uniform gain 1",
+          "bias": "zeros"
+        },
+        "initialization_mapping_status": "implementation proposal subject to verification/review",
+        "target_scaling": "fit only on optimization training rows; inverse before metrics in MW",
+        "restart": "fresh network, optimizer, RNG per fit",
+        "validation": "evaluate outer fold validation only for scoring/diagnostics, never for weight or epoch selection",
+        "loss_history": "log epoch/optimizer closure diagnostics and final train/validation losses; distinguish LBFGS closure evaluations from optimizer iterations; no validation-driven stopping",
+        "device": null,
+        "adapter": "pending smoke test",
+        "optimizer_note": "torch.optim.LBFGS, not L-BFGS-B; no optimizer parity claim",
+        "runtime": "CPU/GPU decision and measured pilot pending"
+      },
+      "configurations": 72,
+      "cv_fits": 4320,
+      "optimizer_counts": {
+        "AdamW": {
+          "configurations": 48,
+          "cv_fits": 2880
+        },
+        "LBFGS": {
+          "configurations": 24,
+          "cv_fits": 1440
+        }
+      }
+    }
+  },
+  "counts": {
+    "batch_cv_fits": 4320,
+    "project_forecast": 8272,
+    "actual_model_fits": 0
+  }
+}

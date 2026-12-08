@@ -1,0 +1,51 @@
+{
+  "source_commit": "94a2caa58aff584507d6e2dde8e6589aa5c4a5b6",
+  "prior_validation_commit": "bf96980b3bd80648619e690db1d478d014efd82f",
+  "plan_sha256": "b823747601d72b2327035798135c5caa3b2aec222f79d895dda7576d86676fab",
+  "validation_sha256": "dc84c1d0ca338227afb00f1ee8f47f39d81e3b5bd6df3189dd1a59cc674e6169",
+  "validation_ids_sha256": "f4f6e9ea1a67e462f0876380506e39204eec28e00152ddbb67bbc59985e1e860",
+  "ledger_sha256": "b6e0711b88709b347738272062e3d5d6a36e26d3fa0f483de5b3bdbbb0a34653",
+  "historical_fits": 10680,
+  "new_fits": 140,
+  "total_fits": 10820,
+  "snapshot_evaluations": 70,
+  "predictions": 99470,
+  "validation_rows": 1421,
+  "reused_anchors": [
+    "SENS_03",
+    "SENS_11",
+    "SENS_10"
+  ],
+  "final_test": "LOCKED",
+  "tradeoff": {
+    "method": "weighted Euclidean distance to fixed normalized ideal (0,0); lower is better; descriptive ranking, student owns final choice",
+    "weights": {
+      "rmse": 0.5,
+      "gap": 0.5
+    },
+    "bounds": {
+      "rmse": [
+        3.990160802946053,
+        4.39098639574109
+      ],
+      "gap": [
+        0.2104175516106297,
+        0.5978220586269356
+      ]
+    },
+    "clipping": false,
+    "tie": "lower validation RMSE, then recipe ID"
+  },
+  "note": "Development validation; SD over shared validation rows across snapshots, not independent uncertainty. Fixed ideal distance is nonmonotonic outside original bounds; flagged, no clipping or automatic final selection.",
+  "files": {
+    "TRADE_01.svg": "171f511024bd4dc3ada096fc9e197e9d17cf4980fed41346c4caf89b53ac4c1a",
+    "TRADE_02.svg": "f8b495792f1941dc8654bde4e7fb7f0245d954b5e82301454da672866588f199",
+    "TRADE_03.svg": "f92f594be4eb984411430775c4a9c222daeedb8670e11d61f0e36eb896a6b57a",
+    "TRADE_04.svg": "0f604dda12e786362ad810d89f811bcb5375d86e5250939dd2ee421a7f5e5a1f",
+    "TRADE_05.svg": "b0c37edd673d320a452d1a3400fb786f7759b64af224d04e82f6c45d0267731c",
+    "TRADE_06.svg": "e2ab64a88d87a9dc3858ee9716fc9252ecd6fb16c06a6bb200d93fb80af7128b",
+    "TRADE_07.svg": "4216b2c6704034bbc1a6b23f84b4d4a49695ae7bbaac30fc991f9e5387e0a9a2",
+    "fold_metrics.csv": "8ec166e3cea6787d3586063a5f5c2039ce15eb5520da8905c12e51eb99d9e1a3",
+    "summary.csv": "3422308658fc76ca140ab5ed133e69161345e9c2c192902bfc29d1c4afcc3255"
+  }
+}

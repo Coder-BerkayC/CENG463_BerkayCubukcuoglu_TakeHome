@@ -1,0 +1,29 @@
+{
+  "source_commit": "faad651675d34e32234979086870ab4a76d4257e",
+  "plan_sha256": "f2d500b4bb9a3469313a4f19d3806058ad7e8708c5542d0b4b1b20ee052449d7",
+  "input_evidence_commit": "686d5780d58682126f2dc2b47b3cfe0215771bdb",
+  "historical_completed_fits": 10840,
+  "new_fits": 0,
+  "checkpoint_evaluations": 620,
+  "interpolation_interior_evaluations": 180,
+  "perturbation_evaluations": 480,
+  "hessian_sites": 40,
+  "hvp_count": 480,
+  "validation_evaluations": 620,
+  "validation_predictions": 881020,
+  "validation_sha256": "dc84c1d0ca338227afb00f1ee8f47f39d81e3b5bd6df3189dd1a59cc674e6169",
+  "original_ledger_sha256": "b6e0711b88709b347738272062e3d5d6a36e26d3fa0f483de5b3bdbbb0a34653",
+  "continuation_ledger_sha256": "3cb63dc674bca777c7a7d070dea5478c5ff9dd3bf501853dde01daf93f792d80",
+  "intermediate_checkpoint_verification": "identity, history-prefix and metric replay; terminal checksum pinned",
+  "final_test": "LOCKED",
+  "elapsed_seconds": 90.20451862923801,
+  "files": {
+    "checkpoint_folds.csv": "df1757afc2f4fba376887b709a860a12152841e9b3d67e137af8420d41c4b2ba",
+    "checkpoint_ranking.csv": "96b0461407fc5ca9da89b81f58eeb5cf00bc1e2aba6b320b32f5e921e4283787",
+    "hessian.csv": "b0b5748cbfd19477d8677004522c3d632ec709276fb740db70a2efef4ca8f7a3",
+    "interpolation_folds.csv": "8ab2047ad7c72e0fa8cabca5cd4b6992870ea0e1f5d690ecde20c4a42ec64f95",
+    "interpolation_summary.csv": "e96e82d4a36eed548faaff1e203933eb5293e24f482bc853cd44a25c5da30632",
+    "perturbation_folds.csv": "0a8e7dfcd62b7dfaac26bea858738d9d9476df307c7b1db38c72ff5f4cb91802",
+    "perturbation_summary.csv": "4985067742f545e9e1b5b70e73126b2b2bacba170a06f0e0518dd6f57b5aae4d"
+  }
+}

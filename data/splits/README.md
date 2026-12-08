@@ -1,0 +1,2 @@
+# Split manifests
+Generated in verified workstation run on 2026-11-19; partition sizes and hashes reported in results/split/split_summary.json. ID-only CSV manifests record source_row_id and partition (no labels or predictors), with SHA256 in results/split/split_summary.json. Fixed seed 42, stratified QSAR, random CCPP; never change a frozen manifest silently. Training/validation CSVs and held-out test CSVs remain ignored. Do not use the complete prepared CSV for training after split. Test access is procedural, not an enforced security boundary.

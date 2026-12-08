@@ -1,0 +1,28 @@
+{
+  "source_commit": "2a380f775bb0b240137edb267a90a3247bf66f12",
+  "plan_sha256": "4f12d4ed2c29349de868f1900219de59bd05bee2074e2b20009450f59e780c2d",
+  "new_fits": 2,
+  "historical_completed": 10840,
+  "cumulative_completed": 10842,
+  "train_rows": 6630,
+  "validation_rows": 1421,
+  "validation_sha256": "dc84c1d0ca338227afb00f1ee8f47f39d81e3b5bd6df3189dd1a59cc674e6169",
+  "train_sha256": "9ec9d95be907be72ef704017c8874a15f2c7542667ddf54497ee2ed0413a3d55",
+  "historical_ledger_hashes": [
+    "b6e0711b88709b347738272062e3d5d6a36e26d3fa0f483de5b3bdbbb0a34653",
+    "3cb63dc674bca777c7a7d070dea5478c5ff9dd3bf501853dde01daf93f792d80"
+  ],
+  "diagnostic_ledger_sha256": "b198a0fd45275b76badf2f98552670f270247e289c62077a7fb9ec9dfc3484c9",
+  "valid_model_sha256": "79e35e7281bfb90bb67d2de6667758f4401816b7be9e173b9ccd0cfb6b5daa98",
+  "invalid_arm_excluded_from_selection": true,
+  "test_access": "NONE_CCPP_ALREADY_CONSUMED_QSAR_LOCKED",
+  "elapsed_seconds": 0.14141413616016507,
+  "files": {
+    "dataset_audit.csv": "19d7fff86884bb444749e3de5dcae7a517d217982d639415ac322197b5d22f08",
+    "leakage_metrics.csv": "86aef7199132d3e1adf23a04062edd4c828cc14e715ff07c62f78f82da43f3d5",
+    "protocol.svg": "dd26f1431804d150ffdd9c854767eaffbd0bc70fac0486c368a2afb805c188c7",
+    "sampling_comparison.csv": "d44031fdb82fc40ce9be88e7c11358567422dd7f2fe787aac175c81374a82bc8",
+    "scaler_statistics.csv": "4c099d4e153f2ab0a3f00d4f8e87a5d0c563dfbfafbef83d796cc0ad7a221ca6",
+    "validation_delta.csv": "ca9ee2ed1549815460e4914634ce32df590c9bf91676690101fcad6ac2e7d885"
+  }
+}

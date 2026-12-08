@@ -1,0 +1,3 @@
+dataset,raw_rows,clean_rows,features,float_features,integer_features,target,missing_features,missing_targets,duplicates_removed,RH_flagged_removed,conflicting_feature_groups,numeric_parse_failures,infinite_features,train,validation,test,NRB_clean,RB_clean
+qsar,1055,1052,41,17,24,class,0,0,3,0,0,0,0,736,158,158,698,354
+ccpp,9568,9472,4,4,0,PE,0,0,41,55,0,0,0,6630,1421,1421,,

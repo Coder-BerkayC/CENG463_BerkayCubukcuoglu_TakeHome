@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "approved_on": "2026-11-20",
+  "status": "student-approved batch 1; other batches pending; not yet executed",
+  "search": {
+    "engine": "optuna",
+    "sampler": "BruteForceSampler",
+    "strategy": "exhaustive",
+    "seed": 42,
+    "technical_proposal": {
+      "avoid_premature_stop": true,
+      "pruning": false,
+      "verify_complete_unique_candidate_keys": true,
+      "refit": "explicitly budget separately",
+      "version": "verify before run"
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "estimator": "sklearn.linear_model.LogisticRegression",
+      "grid": {
+        "C": [
+          0.1,
+          1,
+          10
+        ],
+        "solver_regularization": [
+          {
+            "solver": "liblinear",
+            "l1_ratio": 1
+          },
+          {
+            "solver": "liblinear",
+            "l1_ratio": 0
+          },
+          {
+            "solver": "lbfgs",
+            "l1_ratio": 0
+          }
+        ]
+      },
+      "fixed": {
+        "max_iter": 5000,
+        "tol": 0.00001,
+        "fit_intercept": true,
+        "random_state": 42,
+        "warm_start": false,
+        "class_weight": null
+      },
+      "technical_defaults": {
+        "dual": false,
+        "intercept_scaling": 1
+      },
+      "configurations": 9,
+      "cv_fits": 540
+    },
+    "gaussian_nb": {
+      "estimator": "sklearn.naive_bayes.GaussianNB",
+      "grid": {
+        "var_smoothing": [
+          1e-11,
+          1e-9,
+          1e-7
+        ]
+      },
+      "fixed": {
+        "priors": null
+      },
+      "configurations": 3,
+      "cv_fits": 180
+    },
+    "knn": {
+      "estimator": "sklearn.neighbors.KNeighborsClassifier",
+      "grid": {
+        "n_neighbors": [
+          3,
+          5,
+          9
+        ],
+        "weights": [
+          "uniform",
+          "distance"
+        ]
+      },
+      "fixed": {
+        "metric": "minkowski",
+        "p": 2,
+        "algorithm": "brute"
+      },
+      "configurations": 6,
+      "cv_fits": 360
+    },
+    "dummy_classifier": {
+      "estimator": "sklearn.dummy.DummyClassifier",
+      "grid": {},
+      "fixed": {
+        "strategy": "prior"
+      },
+      "scaling": "passthrough",
+      "configurations": 1,
+      "cv_fits": 10
+    }
+  },
+  "shared": {
+    "scalers": "six approved transformations for non-dummy; no scaling for dummy",
+    "folds": 10,
+    "seed": 42,
+    "scope": "training only",
+    "version_note": "l1_ratio API verified against sklearn 1.9.1 docs; installed version must be checked"
+  },
+  "counts": {
+    "batch_cv_fits": 1090,
+    "project_forecast": 1612,
+    "actual_model_fits": 0
+  }
+}

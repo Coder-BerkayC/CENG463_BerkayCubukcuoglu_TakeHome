@@ -1,0 +1,166 @@
+{
+  "version": 2,
+  "recorded_on": "2026-11-23",
+  "status": "G1.11 student-approved experimental-control scope and conditional fit budget; technical implementation details and final test authorization pending",
+  "source_requirements": "internal/EXAM_REQUIREMENTS.md",
+  "preserved_prior_choices": {
+    "training_cv_folds": 10,
+    "selection_objectives": {
+      "classification": "accuracy",
+      "regression": "rmse"
+    },
+    "statistical_comparison": "28 pairs x 2000 paired bootstrap; 95% percentile CI",
+    "robustness": "294 scenarios for all eight classifiers",
+    "test": "one untouched pass only after freeze"
+  },
+  "technical_default_options": {
+    "validation_refits": {
+      "proposal": "one CV selected candidate per model family, train on training pool only; evaluate fixed validation; total 8 classification + 5 regression",
+      "candidate_count": 13,
+      "extra_fits_upper_bound": 13,
+      "reason": "CV folds do not produce a whole-training-pool fitted finalist for validation"
+    },
+    "learning_curves": {
+      "models": [
+        "ridge",
+        "mlp_regressor"
+      ],
+      "train_size_fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "cv_folds": 10,
+      "maximum_additional_outer_fits": 100,
+      "possible_exact_reuse_of_full_size_fold_fits": 20,
+      "observed_metrics": [
+        "train",
+        "cv"
+      ],
+      "scope": "train-only, approved winner fixed hyperparameters; Q4 complexity from stored grid/staged results when possible"
+    },
+    "final_test_refits": {
+      "candidate_sets": [
+        {
+          "id": "all_8_classifiers_and_all_5_regressors",
+          "count": 13
+        },
+        {
+          "id": "all_8_classifiers_and_best_regressor",
+          "count": 9
+        },
+        {
+          "id": "four_frozen_q5_classifiers_and_best_regressor",
+          "count": 5
+        }
+      ],
+      "recommended": "all_8_classifiers_and_all_5_regressors",
+      "fit_scope": "retrain frozen hyperparameters on full non-test development training+validation, then once evaluate test and seal artifacts",
+      "test_gate": "explicit student review/authorization before the one-shot test run",
+      "selection_freeze": "all candidates, multi-criteria rubric, tie rules and training recipe saved as immutable manifest before test"
+    },
+    "compute_device": {
+      "recommended": "cpu_first_pilot; GPU only after verified hardware integrity, user approval and measured speedup",
+      "options": [
+        "cpu_only",
+        "verified_cpu_gpu_pilot_then_choose",
+        "gpu_only_after_safety_check"
+      ],
+      "runtime_policy": "track CPU/GPU, dtype, thread count, memory, time and exit codes; no device assumptions"
+    },
+    "budget": {
+      "base_fits": 8272,
+      "validation_refits": 13,
+      "learning_curve_upper_bound": 100,
+      "final_refits": 13,
+      "proposed_total_upper_bound": 8398,
+      "extra_upper_bound": 126,
+      "hard_cap_options": [
+        8400,
+        8500,
+        9000,
+        10000
+      ],
+      "hard_cap_recommended": 9000,
+      "unplanned_failure_retries": "count actual separately; stop before cap; no silent truncation of student-approved full grid"
+    },
+    "outstanding_rubric": {
+      "utility_scales": "document transformation to comparable high-is-better unit interval for all five criteria",
+      "interpretability": "fixed algorithm family rubric, not tuned on observed winner",
+      "cost": "measured training and prediction runtime/compute with fixed protocol; avoid raw unnormalized sum",
+      "complexity": "fixed implementation rubric before actual ranking",
+      "weight_sensitivity": "predefine deterministic shifts/perturbations, report win stability; does not change approved weights"
+    }
+  },
+  "note": "Fit numbers are projected upper bounds, not executed fits; reuse of identical fold keys may lower actual new fits; learning curves, validation/full-dev refits and test access remain unapproved.",
+  "approved_on": "2026-11-23",
+  "student_approved": {
+    "validation_refits": {
+      "classification_models": 8,
+      "regression_models": 5,
+      "total": 13,
+      "training_partition": "fixed train only",
+      "evaluation_partition": "fixed validation only"
+    },
+    "learning_curves": {
+      "models": [
+        "ridge",
+        "mlp_regressor"
+      ],
+      "train_size_fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "cv_folds": 10,
+      "maximum_additional_outer_fits": 100,
+      "selection": "use CV-selected and frozen winning hyperparameters; no extra tuning via curve",
+      "training_partition": "train only"
+    },
+    "final_frozen_models": {
+      "classification_models": 8,
+      "regression_models": 5,
+      "total": 13,
+      "fit_partition": "full non-test development train+validation only after model and decision-rule freeze",
+      "evaluation_partition": "untouched test, one authorized run only"
+    },
+    "compute_device": "cpu_only",
+    "model_selection_score_normalization": "rank",
+    "hard_fit_cap": 9000,
+    "current_base_forecast_fits": 8272,
+    "additional_validation_refits": 13,
+    "additional_learning_curve_fits_upper_bound": 100,
+    "additional_frozen_final_refits": 13,
+    "additional_projected_fits_upper_bound": 126,
+    "total_conditional_projected_fits_upper_bound": 8398,
+    "test_access_gate": "must be explicitly authorized by student after candidate configurations, selection rule, model-selection rubric and experiment code are frozen; G1.11 approval alone is not test authorization"
+  },
+  "budget_accounting": {
+    "baseline": 8272,
+    "additional": 126,
+    "projected": 8398,
+    "cap": 9000,
+    "remaining_capacity": 602,
+    "conditional_classification_leakage_companion_fits": 2,
+    "conditional_projected_if_companion_added": 8400,
+    "conditional_remaining_capacity": 600,
+    "possible_exact_cv_fit_reuse": "up to 20 full-size curve folds only if key equality audited, do not subtract in baseline"
+  },
+  "pending_technical_decisions": [
+    "rank utility mapping and tie methodology for five criteria",
+    "fixed objective interpretability and implementation complexity rubric",
+    "training and inference runtime cost normalization, fixed CPU timing protocol",
+    "weight sensitivity grid and winner stability rule",
+    "precise robustness corruptions and validation range checks",
+    "ROS imbalance intervention exact method and ratio",
+    "leakage model/control exact implementation and Q1 classification companion decision",
+    "PyTorch MLP activation-aware initialization mapping and adapter validation",
+    "dependency/version compatibility and deterministic CPU execution pilot",
+    "final candidate manifest, report-derived required figure and error analysis checks, source provenance",
+    "one-shot final test authorization after freeze"
+  ]
+}

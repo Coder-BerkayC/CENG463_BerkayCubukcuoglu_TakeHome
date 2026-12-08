@@ -1,0 +1,171 @@
+{
+  "version": 2,
+  "recorded_on": "2026-11-23",
+  "status": "student-approved G1.13 controlled experiments; engineering tests and execution not yet completed",
+  "source_evidence": {
+    "feature_schema": "results/audit/qsar_features.csv",
+    "feature_counts": {
+      "total": 41,
+      "float64": 17,
+      "int64": 24
+    },
+    "qsar_split": {
+      "train": 736,
+      "validation": 158,
+      "test": 158
+    },
+    "ccpp_split": {
+      "train": 6630,
+      "validation": 1421,
+      "test": 1421
+    },
+    "source_exams": "internal/EXAM_REQUIREMENTS.md",
+    "test_access": "not authorized"
+  },
+  "fixed_approved_scope": {
+    "robustness": {
+      "methods": [
+        "Gaussian Noise",
+        "Missing Features",
+        "Outlier Injection"
+      ],
+      "scenarios": 294,
+      "models": 8,
+      "macro_f1_relative_score": true
+    },
+    "imbalance": {
+      "only_one_controlled_intervention": true
+    },
+    "leakage": {
+      "regression_acceptable_preference": true,
+      "comparator": "valid vs deliberately invalid preprocessing",
+      "held_out_test_excluded": true
+    }
+  },
+  "proposed_options": {
+    "gaussian_noise_feature_scope": [
+      "float_only_17",
+      "all_numeric_41_unrecommended"
+    ],
+    "noise_scale": "alpha * training_fold_std * shared standard_normal",
+    "outlier_feature_scope": [
+      "float_only_17",
+      "all_numeric_41_unrecommended"
+    ],
+    "outlier_fraction": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "outlier_perturbation": "shared cell mask and signed alpha * training_only_feature_std",
+    "missing_scope": [
+      "all_41",
+      "float_only_17"
+    ],
+    "missing_imputer": [
+      "type_aware_median_float_mode_discrete",
+      "median_all",
+      "training_mean_float_mode_discrete"
+    ],
+    "application_order": [
+      "noise_outlier_missing",
+      "missing_noise_outlier"
+    ],
+    "range_policy": [
+      "leave_and_log",
+      "clip_float_to_training_minmax"
+    ],
+    "randomness": {
+      "seed": 42,
+      "nested_masks": true,
+      "common_corruption_for_all_models": true,
+      "train_only_statistics": true,
+      "validation_only_corruption": true
+    },
+    "imbalance_intervention": {
+      "method": [
+        "random_oversampling_1_to_1",
+        "random_oversampling_0_75",
+        "class_weight_balanced_if_supported"
+      ],
+      "recommended": "random_oversampling_1_to_1",
+      "scope": "each QSAR training CV fold only, same chosen Q2 non-dummy algorithm/hyperparameters/scaler, compare without oversampling, seed42",
+      "budget_extra_fits_already_included": 10
+    },
+    "leakage": {
+      "base": [
+        "ccpp_ridge_standard_scaler_valid_vs_scaler_fit_train_plus_validation_features",
+        "ccpp_ridge_minmax_scaler_valid_vs_scaler_fit_train_plus_validation_features"
+      ],
+      "optional_qsar_companion": [
+        false,
+        true
+      ],
+      "qsar_companion": "selected logistic regression with train-only scaler vs scaler invalidly fitted on train+validation X; train estimator on training rows only",
+      "base_fits_already_included": 2,
+      "qsar_companion_additional_fits": 2,
+      "isolate_from_selection": true
+    }
+  },
+  "budget_scenarios": {
+    "approved_current_projected": 8398,
+    "conditional_if_qsar_companion": 8400,
+    "cap": 9000,
+    "remaining_baseline": 602,
+    "remaining_if_companion": 600
+  },
+  "execution": "not authorized; student must approve chosen technical settings; no model fits yet",
+  "approved_on": "2026-11-23",
+  "student_approved": {
+    "robustness": {
+      "gaussian_noise_feature_scope": "float_only_17",
+      "missing_feature_scope": "all_41",
+      "missing_imputer": "type_aware",
+      "missing_float_imputer": "training_median",
+      "missing_integer_imputer": "training_mode",
+      "outlier_feature_scope": "float_only_17",
+      "outlier_affected_cell_fraction": 0.05,
+      "corruption_order": "noise_outlier_missing",
+      "range_policy": "leave_and_log",
+      "seed": 42,
+      "shared_random_draws_for_all_models": true,
+      "validation_only": true,
+      "all_294_scenarios_preserved": true,
+      "relative_macro_f1_score_preserved": true
+    },
+    "imbalance": {
+      "method": "random_oversampling",
+      "sampling_strategy": "minority_to_majority_1_to_1",
+      "selected_q2_nondummy_candidate": true,
+      "scope": "each training CV fold only",
+      "reference": "same chosen Q2 candidate and scaler with no oversampling",
+      "seed": 42
+    },
+    "leakage": {
+      "dataset": "ccpp",
+      "estimator": "Ridge",
+      "scaler": "StandardScaler",
+      "valid_scaler_fit_scope": "training features only",
+      "invalid_scaler_fit_scope": "training plus validation features only",
+      "estimator_fit_scope": "training rows only in both arms",
+      "target_values_in_scaler": false,
+      "invalid_arm_used_for_selection": false,
+      "qsar_classification_leakage_companion": false
+    },
+    "budget": {
+      "conditional_total": 8398,
+      "cap": 9000,
+      "incremental_fits": 0,
+      "actual_completed_fits": 0
+    }
+  },
+  "technical_notes": {
+    "noise": "use train-only standard deviations, common scenario-seeded latent draws; do not perturb discrete descriptors",
+    "missing": "type-aware imputation values learned on training only, deterministic mode ties; apply selected missingness cells after noise and outlier",
+    "outliers": "5% float eligible cells receive signed deviation proportional to train-only SD and approved sigma level; log out of domain instead of clipping",
+    "randomness": "same corrupted row/cell values for all models, independent of model iteration order, nested masks where possible; QA test scenario fingerprint",
+    "resampling": "RandomOverSampler placement inside training fold and after train-only split, no validation row exposure; with sklearn pipeline wrapping imblearn or equivalent",
+    "leakage": "two holdout fits budgeted earlier; invalid scaler fitted on X train plus X validation only, never y validation; ensure model weights fitted only on X_train, y_train",
+    "status": "no implementation or experiment executed"
+  }
+}

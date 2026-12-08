@@ -1,0 +1,785 @@
+{
+  "version": 1,
+  "date": "2026-11-26",
+  "status": "Student authorized exact early stopping experiment 2026-11-26; implementation and local synthetic gate required",
+  "source": "results/cv/refinement_round2_comparison.json",
+  "scope": {
+    "recipes": 29,
+    "unique_adamw_recipes": 29,
+    "round2_adamw_epoch_variants_collapsed": true,
+    "coverage": "all distinct round-2 AdamW recipes after removing fixed epoch overrides, prior [64,32] reference, plus best historical AdamW recipe for [16] and [32,16]; not all 432 original MLP grid configurations",
+    "lbfgs": "Existing LBFGS results remain eligible in RMSE comparison. LBFGS closure evaluations are not epochs; no AdamW early stopping rule applied to LBFGS."
+  },
+  "recipes": [
+    {
+      "recipe_id": "ES_01",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16,
+            8
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "7fb4f8d37a02a7ee251dc50b033572cb34ca70f5a3dcf0a8387592a4c3e2b761"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_02",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            32,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "cafa8ced7b5a421f9c8bae4445e1b1ab6f49d12627608946acf75f7cd33280a5"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_03",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            24
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "f7f491f209ac70d2dde735d8f500b17787f22fb5d33ee456d24e24ae609e6fc1"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_04",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "e2188e1075771ba5eb0d92badb1ece301cb93d226aba3b98ba3be3fa6ab2ae17"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_05",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            64
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "bf71c917733dc44e091929ca781885344d056687e624e3f68716ab6a02173e5c"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_06",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            96,
+            48
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "8efa1354b5fa5519d87cc1cee06d97f905d72511aae84ccaa91ddc20dc19517e"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_07",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            128,
+            64
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "c74154d69fd983272c91b6d0ceb472693144571758c299a9cbf9a053b1e958dc"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_08",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.00001
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "aa8cb6c1527cf8c76927090266c98c87cae8bfb8da89c144bc6257dfda785d83"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_09",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.0001
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "a0a7fe395e2be25c62125c0b8787679669e866035b68570ff832f03efdd1ff46"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_10",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.001
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "9fdd7834f3fade86d65ce87355864af306cff5f5d00d0a18222a3bb5c82ed5c0",
+        "02ffd42c4670c2467d620ac24431c17c22cc3477ca8b1f82355c415a44740edb"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_11",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.01
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "19c205d0cc99fceac112071928e342f319e385509d1b7bcf6c8a2751c21bd499"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_12",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "2d0566018f0c1245ad1737cdb4d6d6ab9cab513aad1fa568fc359605a4bb6342",
+        "7c60176d2404711a48f653c4df504b21d576216b1daad28ab83ba97e507aa5cc",
+        "1f7a143afc8cbda2d314300ab1a19f978f24531c55f47637d401415d1989c28a",
+        "c6e8e972ab6edfb0248190eb4ccb686bcd1a1f7d61d9009ba7b9b860ba7770b7",
+        "8723c546238734ef29f784141033b88e2008f2386becd6adca62cc6024c2468f"
+      ],
+      "reason": [
+        "round2_adamw_recipe",
+        "fixed96_baseline"
+      ]
+    },
+    {
+      "recipe_id": "ES_13",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.0005,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "87d275d9bbd7dc13f5eb1fcd957c24f46f4299c035978783c2ef03299431df97"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_14",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.0015,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "04fb7224c9d22bfc0339bf69f72b637d2752cfb3c6371e2fea2fcaee2de25f89"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_15",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.002,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "bedc03ce8e1dca9e27188edb2985d33a356cad7039446962106e83bea2c85dd4"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_16",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.005,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "c657f17e18efd5ee10dacb6e3e9afb71fbe59c15d81129d31f402192f5c3b2cc"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_17",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 32,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "1a7a6f4ff92bd1b742d470fdcacb8bdf5d2ab96c0633554c0c16d4731d3a179f"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_18",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 256,
+          "hidden_architectures": [
+            64,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "166f33c088f06036585fe6778879a4257507c070d682c8edb5b2e83ed54c8e10"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_19",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            24
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0.001
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "3d6a2f9c23e40b6dd77fcd31f0c6fcc131d2dcb132c5bc9866e918196f6380a5"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_20",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            96
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "ba594bcbc493a63b5be1f2ec442ba227b68966f4386c931fd974da6cc275855a"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_21",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            48
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "9cf200a03bb293bc846e05dde5706c49941d02500a6b18744629f8018ccae355"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_22",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            32,
+            64
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "bf49b3f95ae6ebbd93805200212f39eb902fec4bd2dae6153caee8685cf0538b"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_23",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            32,
+            32,
+            32
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "b5742c736b984eedb5e3aa167bbca559ba847cc0fcf2dbdd19db516b1ff49a9c"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_24",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            48,
+            32,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "0bb5bb2461c38cc755b7c8615b1b31a8fa6fd8db60a2575269be71f3a00fe2fc"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_25",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16,
+            32,
+            48
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "adfe32f65bc6e4ed5f6e5082fad91c0aa450695a5da2661fd5f721fafc0e3d4a"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_26",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "18554291886da30611e3c957eec14f2af670cb708e549e49e4fce33687629efd"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_27",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "babe3c6f477b2a202ff0fe551b204ac9bb9fb35f46484f00babcb71a9a1d68b4"
+      ],
+      "reason": [
+        "round2_adamw_recipe"
+      ]
+    },
+    {
+      "recipe_id": "ES_28",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "Tanh",
+          "batch_size": 64,
+          "hidden_architectures": [
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "standardization"
+      },
+      "source_candidate_ids": [
+        "1cf510bd529b63817edc086a6866165b25d5899af4dd11dfbfa6267155079d7d"
+      ],
+      "reason": [
+        "best_historical_adamw_for_missing_architecture"
+      ]
+    },
+    {
+      "recipe_id": "ES_29",
+      "candidate": {
+        "dataset": "ccpp",
+        "model": "mlp_regressor",
+        "params": {
+          "activation": "ReLU",
+          "batch_size": 128,
+          "hidden_architectures": [
+            32,
+            16
+          ],
+          "lr": 0.003,
+          "optimizer": "AdamW",
+          "weight_decay": 0
+        },
+        "scaler": "mean_normalization"
+      },
+      "source_candidate_ids": [
+        "694c5ac8ff43b7263d45f44373e0170a2818e29557e16e0c4e8f8b036277b379"
+      ],
+      "reason": [
+        "best_historical_adamw_for_missing_architecture"
+      ]
+    }
+  ],
+  "protocol": {
+    "outer_cv": "Original frozen 10 CCPP training-pool folds, KFold shuffle seed42. No independent validation/test access.",
+    "inner_split": "Within outer training, random 85/15 optimization/early-stop-monitor split, seed42, same row IDs for every candidate; persist IDs and verify no overlap with outer scoring fold.",
+    "preprocessing": "Fit feature scaler and target standardization on inner optimization rows only; transform inner monitor using those statistics. For full outer refit, fit new scaler and target scaler on all outer training rows.",
+    "optimizer": "Preserve exact recipe activation, architecture, AdamW learning rate, batch size, decay, CPU4 threads, float64, initialization and seed. No scheduler change.",
+    "monitor": "Compute full inner training and monitor MSE in original MW^2 after every epoch; persist both curves, and save best monitor checkpoint with independent weights and optimizer state metadata.",
+    "max_epochs": 1000,
+    "patience": 50,
+    "min_delta_MW2": 0.001,
+    "stopping_rule": "Track absolute minimum monitor loss and earliest exact-minimum epoch separately from patience reference. Reset patience only if monitor MSE improves by at least min_delta relative to last significant improvement. Stop when 50 epochs pass without such improvement or reach max_epochs. Restore exact minimum checkpoint for inner diagnostic; report best_epoch, stop_epoch, reason (patience vs max). Distinguish plateau from absolute loss minimum; no claim of convergence at max.",
+    "outer_refit": "Fresh model, fit all outer-training rows for best_epoch determined without outer score access, persist fitted pipeline/scaler/weights and predictions before evaluation; count as a separate fit from inner early-stop search. Score outer CV once for refitted model in original units. Store inner checkpoint and final outer refit checkpoint for reproducible inference, do not retrain for scoring.",
+    "comparison": "Per recipe report 10-fold mean/sample SD RMSE, MSE, MAE, R2, train/CV gap, mean/median/range best and stop epochs, cap hits, parameter counts, runtime. Compare to existing fixed-epoch CV candidates with same approved RMSE objective. Plot each inner train/monitor curve; aggregate only aligned observed epochs and report number of folds contributing, no padded values. Student interprets results.",
+    "downstream": "After chosen MLP recipe, derive fixed final epoch count from median of 10 inner best epochs (integer rounding half up, technical proposal; no independent validation-driven change), or apply the same inner split rule on full training then refit at chosen epoch, subject to student choice before final refit. No holdout access here."
+  },
+  "accounting": {
+    "verified_completed": 9540,
+    "new_inner_search_fits": 290,
+    "new_outer_refits": 290,
+    "new_total": 580,
+    "previous_downstream_fits": 158,
+    "projected_if_approved": 10278,
+    "cumulative_cap": null
+  },
+  "approval_required": [
+    "exact monitoring and patience settings (proposed engineering defaults, not chosen by student)",
+    "code implementation and synthetic local gate before training"
+  ],
+  "approval": {
+    "date": "2026-11-26",
+    "prompt": "yeni fitleri de yapalım bundan sonrası artık devam edebiliriz soru cevapları için paketleri oluşturmaya geçmeye",
+    "approved": true
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "source_commit": "f6a49423c56b969b80203e435a7c3d17ed087100",
+  "source_md": "report/REPORT_ASSEMBLED.md",
+  "tex": "report/report.tex",
+  "sections": 9,
+  "tables": 24,
+  "figures": [
+    {
+      "path": "results/q1/leakage_evidence/protocol.svg",
+      "dest": "fig-01.pdf",
+      "caption": "Q1 protocol",
+      "sha256": "dd26f1431804d150ffdd9c854767eaffbd0bc70fac0486c368a2afb805c188c7"
+    },
+    {
+      "path": "results/q2/classification_evidence/validation_confusion.svg",
+      "dest": "fig-02.pdf",
+      "caption": "Validation confusion matrices",
+      "sha256": "63859ce83d30cdc0a68588eedc14e99dd82fd47066e75975253687efaa8d862b"
+    },
+    {
+      "path": "results/q2/classification_evidence/roc.svg",
+      "dest": "fig-03.pdf",
+      "caption": "Validation ROC",
+      "sha256": "9e58aa15853e47b2f558b6a1d7eaa87e92970b23cad5b83b119cb64c5e21a7a7"
+    },
+    {
+      "path": "results/q2/classification_evidence/pr.svg",
+      "dest": "fig-04.pdf",
+      "caption": "Validation PR",
+      "sha256": "69777d8ad100df5ee166579c0c0edbcfd020a34618f1f3c8b957f8364e45d08b"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/decision_tree_small.svg",
+      "dest": "fig-05.pdf",
+      "caption": "Selected tree",
+      "sha256": "51dec06ec92362e2f4eff4ec61f7dcef330f7f5be8dfdbf8a9c77b6a2c42b094"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/random_forest_complexity.svg",
+      "dest": "fig-06.pdf",
+      "caption": "Random Forest complexity",
+      "sha256": "94fe332b29857866fae1ec6cbdf3bbe55d8c879a6f66a1d53c3ec7a7a3ef3922"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/feature_importance_top.svg",
+      "dest": "fig-07.pdf",
+      "caption": "Feature importance",
+      "sha256": "2670e0ad1c2512c654362a3ab6b5c1b5771078ac9373ecec08028f95ce00c44e"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/decision_tree_complexity.svg",
+      "dest": "fig-08.pdf",
+      "caption": "decision tree complexity",
+      "sha256": "ec4e29048ccdfd50969b79d50c07cc174e6a8c8962952d5ffe277bc349fa5c93"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/adaboost_complexity.svg",
+      "dest": "fig-09.pdf",
+      "caption": "adaboost complexity",
+      "sha256": "3b3a1c5c5213ca83b3cf02568df4ab209fef1f4d84f7eb7194169d00836e5675"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/gradient_boosting_complexity.svg",
+      "dest": "fig-10.pdf",
+      "caption": "gradient boosting complexity",
+      "sha256": "3f5a81d7aaf68a6aeda11ed0ed867c12b1a8cc13a18a05519fed88e57ef2d7a9"
+    },
+    {
+      "path": "results/q4/tree_ensemble_evidence/tree_mdi_comparison.svg",
+      "dest": "fig-11.pdf",
+      "caption": "tree mdi comparison",
+      "sha256": "ec9c455c09b1d39e7e03249ddf283a2638dbc06b1f0259874a9c3609d9638bb1"
+    },
+    {
+      "path": "results/q3/regression_evidence/training_correlation.svg",
+      "dest": "fig-12.pdf",
+      "caption": "Training correlations",
+      "sha256": "ae9358e2296e469283127e086122138970b3d6ab1138478e7831bf31ad10441c"
+    },
+    {
+      "path": "results/q3/regression_evidence/ols_complexity.svg",
+      "dest": "fig-13.pdf",
+      "caption": "OLS complexity",
+      "sha256": "798dd2c4e1cfb5e2077b3bc13c773a946b0b0bb1f8a7752b3a5b5af20948b1b3"
+    },
+    {
+      "path": "results/q3/regression_evidence/lasso_coefficient_norm.svg",
+      "dest": "fig-14.pdf",
+      "caption": "Lasso coefficients",
+      "sha256": "3391212ce83ac17006e837074f9a878c407473f9105df3695b176ac69fc7c534"
+    },
+    {
+      "path": "results/q3/regression_evidence/TRADE_05_mean_descriptive_residual.svg",
+      "dest": "fig-15.pdf",
+      "caption": "Validation residuals",
+      "sha256": "eb22b76c95351ee8ce2b17a821708d332d7fdccab872521c7f2e8cca7601d9b5"
+    },
+    {
+      "path": "results/q3/regression_evidence/training_histograms.svg",
+      "dest": "fig-16.pdf",
+      "caption": "training histograms",
+      "sha256": "850c2c1df6433858ad85c33440e3be7790f37b0fd9a174413435dc93a1cb5ab5"
+    },
+    {
+      "path": "results/q3/regression_evidence/training_boxplots.svg",
+      "dest": "fig-17.pdf",
+      "caption": "training boxplots",
+      "sha256": "2311af89ee580278e5f930f5b1c61e0a5647ed5cc79223acbeb31619b4f1645a"
+    },
+    {
+      "path": "results/q3/regression_evidence/ridge_alpha_cv.svg",
+      "dest": "fig-18.pdf",
+      "caption": "ridge alpha cv",
+      "sha256": "5c8b9bc059466766594ceaba097e80a687380449d88eb6f9e41d36a4e90856d5"
+    },
+    {
+      "path": "results/q3/regression_evidence/lasso_alpha_cv.svg",
+      "dest": "fig-19.pdf",
+      "caption": "lasso alpha cv",
+      "sha256": "fc97547b1c4493ea02abaf5852a8e3e33a5f5e18324da057b2ea7d101fbddd57"
+    },
+    {
+      "path": "results/q3/regression_evidence/ridge_coefficient_norm.svg",
+      "dest": "fig-20.pdf",
+      "caption": "ridge coefficient norm",
+      "sha256": "f7a03002b03326fd1789276679ccecc0d13c63a556ce7b6732b14cef5132e92d"
+    },
+    {
+      "path": "results/q3/regression_evidence/TRADE_05_mean_descriptive_actual_vs_predicted.svg",
+      "dest": "fig-21.pdf",
+      "caption": "TRADE 05 mean descriptive actual vs predicted",
+      "sha256": "21b586f630ad2ad4871672c3be98a1990a2ba76d028168852356eb3efcf4d50b"
+    },
+    {
+      "path": "results/q5/robustness_selection_evidence/robustness_noise.svg",
+      "dest": "fig-22.pdf",
+      "caption": "Noise robustness",
+      "sha256": "f2a4f10109d64f0c9aadfbfdd0c70e926e24001596dabe8e201a6ddeb65c7439"
+    },
+    {
+      "path": "results/q5/robustness_selection_evidence/robustness_missing.svg",
+      "dest": "fig-23.pdf",
+      "caption": "Missingness robustness",
+      "sha256": "cf5cfe4a1869266c8a3a848a0de4a4b232b175da75aa48732e5be919575c3970"
+    },
+    {
+      "path": "results/q5/robustness_selection_evidence/robustness_outlier.svg",
+      "dest": "fig-24.pdf",
+      "caption": "Outlier robustness",
+      "sha256": "4682665d3c432e33944eeab8a940775d6e1704c020c0260a3407d587ad3d39a3"
+    },
+    {
+      "path": "results/q5/robustness_selection_evidence/bootstrap_intervals.svg",
+      "dest": "fig-25.pdf",
+      "caption": "Paired bootstrap intervals",
+      "sha256": "7b7024afeeca7af9688d591de6b708a2a92970afe960ba3ff6fd74b374803c6a"
+    },
+    {
+      "path": "results/q5/robustness_selection_evidence/selection_scores.svg",
+      "dest": "fig-26.pdf",
+      "caption": "Weighted scores",
+      "sha256": "f8e3162c6af55aae1057fa9c362ed3b97fd92ca7bda02f0bbe87071448102ba3"
+    },
+    {
+      "path": "results/test/qsar_final_test/test_comparison.svg",
+      "dest": "fig-27.pdf",
+      "caption": "Final test comparison",
+      "sha256": "57001a57fe66363e9e1e011e9587e7629604cd070e92374a1dcde4170c3696cd"
+    },
+    {
+      "path": "results/test/qsar_final_test/test_confusion.svg",
+      "dest": "fig-28.pdf",
+      "caption": "Test confusion matrices",
+      "sha256": "f28c6bf1049675cba3e600893198137ce10eb08010570c71abe647a35aca758a"
+    },
+    {
+      "path": "results/test/qsar_final_test/test_roc.svg",
+      "dest": "fig-29.pdf",
+      "caption": "Test ROC",
+      "sha256": "d42bd77f2ddf5c0ec94b8a4c080bcc8dfdd0ab693885ade211ae912ad29bd117"
+    },
+    {
+      "path": "results/test/qsar_final_test/test_pr.svg",
+      "dest": "fig-30.pdf",
+      "caption": "Test PR",
+      "sha256": "a3cb12462860b97e1636f02be81e596e08cccaaf48d275e9e4426291bcca762c"
+    }
+  ],
+  "tableCaptions": [
+    {
+      "table": 1,
+      "caption": "Dataset audit and partition sizes",
+      "columns": [
+        "Dataset",
+        "Raw",
+        "Clean",
+        "Features",
+        "Duplicates removed",
+        "RH anomalies removed",
+        "Train",
+        "Validation",
+        "Test"
+      ],
+      "rows": 2
+    },
+    {
+      "table": 2,
+      "caption": "Controlled leakage diagnostic",
+      "columns": [
+        "Leakage arm",
+        "Partition",
+        "First scaler fit rows",
+        "Estimator fit rows",
+        "RMSE (MW)"
+      ],
+      "rows": 4
+    },
+    {
+      "table": 3,
+      "caption": "Class proportion deviations",
+      "columns": [
+        "Sampling",
+        "Partition",
+        "NRB",
+        "RB",
+        "NRB %",
+        "RB %",
+        "Abs. deviation (pp)"
+      ],
+      "rows": 6
+    },
+    {
+      "table": 4,
+      "caption": "Frozen classification recipes",
+      "columns": [
+        "Model",
+        "Scaler",
+        "Explicit parameters",
+        "Additional preprocessing"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 5,
+      "caption": "Selected regression configurations",
+      "columns": [
+        "Model",
+        "Selected configuration"
+      ],
+      "rows": 5
+    },
+    {
+      "table": 6,
+      "caption": "Initial hyperparameter search spaces",
+      "columns": [
+        "Family",
+        "Initial search dimensions"
+      ],
+      "rows": 11
+    },
+    {
+      "table": 7,
+      "caption": "Cross-validation and validation performance",
+      "columns": [
+        "Model",
+        "CV accuracy (%)",
+        "CV SD (pp)",
+        "CV Macro F1",
+        "Val. accuracy (%)",
+        "Val. Macro F1"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 8,
+      "caption": "Classwise validation metrics",
+      "columns": [
+        "Model",
+        "NRB P",
+        "NRB R",
+        "RB P",
+        "RB R",
+        "ROC AUC",
+        "PR AUC"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 9,
+      "caption": "Training-only random oversampling intervention",
+      "columns": [
+        "Arm",
+        "Accuracy",
+        "Macro-F1",
+        "NRB precision",
+        "NRB recall",
+        "RB precision",
+        "RB recall"
+      ],
+      "rows": 3
+    },
+    {
+      "table": 10,
+      "caption": "Student-classified Logistic Regression validation errors",
+      "columns": [
+        "Case",
+        "Actual",
+        "Predicted",
+        "P(RB)",
+        "Most deviant descriptor",
+        "Training z",
+        "Student category"
+      ],
+      "rows": 12
+    },
+    {
+      "table": 11,
+      "caption": "Decision paths and support sizes",
+      "columns": [
+        "Path",
+        "Depth",
+        "Predicted class",
+        "Train support",
+        "Train predicted-class count",
+        "Validation support",
+        "Validation correct",
+        "Validation accuracy"
+      ],
+      "rows": 3
+    },
+    {
+      "table": 12,
+      "caption": "Controlled ensemble complexity comparisons",
+      "columns": [
+        "Model",
+        "Axis",
+        "Setting",
+        "Train accuracy",
+        "CV accuracy",
+        "CV SD"
+      ],
+      "rows": 24
+    },
+    {
+      "table": 13,
+      "caption": "Tree model comparison and timing",
+      "columns": [
+        "Model",
+        "Fold train acc.",
+        "CV acc.",
+        "Validation acc.",
+        "Validation F1",
+        "Fit (s)",
+        "Inference (s)"
+      ],
+      "rows": 5
+    },
+    {
+      "table": 14,
+      "caption": "Regression validation performance",
+      "columns": [
+        "Model",
+        "Validation RMSE (MW)",
+        "MAE (MW)",
+        "R²",
+        "Aggregation"
+      ],
+      "rows": 6
+    },
+    {
+      "table": 15,
+      "caption": "CCPP training-only statistics",
+      "columns": [
+        "Variable",
+        "Unit",
+        "Mean",
+        "SD",
+        "Min",
+        "Max",
+        "IQR outlier count"
+      ],
+      "rows": 5
+    },
+    {
+      "table": 16,
+      "caption": "Regularization coefficient diagnostics",
+      "columns": [
+        "Model",
+        "Alpha",
+        "Terms",
+        "L2 norm",
+        "Exact zeros",
+        "CV RMSE"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 17,
+      "caption": "Largest validation residuals",
+      "columns": [
+        "Case",
+        "Actual (MW)",
+        "Mean prediction (MW)",
+        "Residual (MW)",
+        "Snapshot SD (MW)"
+      ],
+      "rows": 10
+    },
+    {
+      "table": 18,
+      "caption": "Fixed corruption protocol",
+      "columns": [
+        "Axis",
+        "Levels and scope"
+      ],
+      "rows": 5
+    },
+    {
+      "table": 19,
+      "caption": "Validation robustness scores",
+      "columns": [
+        "Model",
+        "Clean Macro F1",
+        "Relative retention (%)",
+        "Mean corrupted F1",
+        "Worst F1"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 20,
+      "caption": "Paired bootstrap intervals (GB minus comparator)",
+      "columns": [
+        "GB minus comparator",
+        "Macro F1 difference",
+        "95% CI lower",
+        "95% CI upper",
+        "Contains zero"
+      ],
+      "rows": 7
+    },
+    {
+      "table": 21,
+      "caption": "Original weighted model ranking",
+      "columns": [
+        "Model",
+        "Original rank",
+        "Original score"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 22,
+      "caption": "Final classification test metrics",
+      "columns": [
+        "Model",
+        "Test accuracy (%)",
+        "Test Macro F1",
+        "ROC AUC",
+        "RB Precision",
+        "RB Recall",
+        "Selected before test"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 23,
+      "caption": "Selection criterion utilities and timings",
+      "columns": [
+        "Model",
+        "Accuracy U",
+        "Robustness U",
+        "Interpretability U",
+        "Cost U",
+        "Simplicity U",
+        "Train median (s)",
+        "Inference median (s)"
+      ],
+      "rows": 8
+    },
+    {
+      "table": 24,
+      "caption": "Weight sensitivity and supplementary eligibility",
+      "columns": [
+        "Scenario",
+        "Original winner",
+        "Eligible winner",
+        "Eligible winner score"
+      ],
+      "rows": 11
+    }
+  ],
+  "engine": "xelatex",
+  "format": "A4 single-column 11pt, draft author review"
+}

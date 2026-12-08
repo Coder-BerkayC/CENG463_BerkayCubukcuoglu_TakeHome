@@ -1,0 +1,2 @@
+model,partition,aggregation,n,mse,rmse,mae,r2,mean_signed_error
+TRADE_05 AdamW,final_test,equal_weight_ensemble_descriptive_only,1421,14.615037995177518,3.8229619400639496,2.8682163164957735,0.9498454764561284,0.2818190357640129

@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "created_on": "2026-11-23",
+  "status": "student-approved G1.14 technical readiness; synthetic-only first pilot; no real model fits",
+  "locked_student_choices": {
+    "cpu_only": true,
+    "seed": 42,
+    "fit_cap": 9000,
+    "forecast": 8398,
+    "full_grid_search": "Optuna BruteForceSampler",
+    "mlp_float64": true,
+    "mlp_optimizer_groups": [
+      "AdamW",
+      "LBFGS"
+    ],
+    "target_standardization": true,
+    "test_set_access_authorized": false
+  },
+  "proposed_decisions": {
+    "pytorch_adapter": [
+      "custom_sklearn_BaseEstimator_RegressorMixin",
+      "skorch"
+    ],
+    "mlp_weight_initialization": [
+      "activation_aware_explicit_mapping",
+      "activation_aware_pytorch_default_mapping"
+    ],
+    "strict_determinism": [
+      "seed42_torch_deterministic_algorithms_cpu",
+      "seed42_reproducible_best_effort_cpu"
+    ],
+    "cpu_thread_count": [
+      1,
+      2,
+      4
+    ],
+    "search_execution": [
+      "serial_one_fit_at_a_time",
+      "bounded_two_workers_if_safe"
+    ],
+    "pilot_scope": [
+      "synthetic_unit_tests_no_real_fit",
+      "approved_one_real_training_fold_then_stop_and_review",
+      "approved_one_fold_per_model_family_then_stop_and_review"
+    ],
+    "failure_policy": [
+      "stop_and_review_on_first_unexpected_exception",
+      "record_and_continue_only_for_known_safe_convergence_warning"
+    ],
+    "artifact_policy": "persist trained model parameters/scale recipe, fold scores, diagnostics, fit-ledger with atomic writes and evidence sync; no raw test labels",
+    "final_test_policy": "separate explicit user approval after immutable frozen candidate/rubric manifest"
+  },
+  "technical_fixed_proposals": {
+    "activation_init": {
+      "ReLU": "Kaiming uniform gain ReLU",
+      "Tanh": "Xavier uniform gain Tanh",
+      "Sigmoid": "Xavier uniform gain 1",
+      "SiLU": "Xavier uniform gain 1 explicitly documented convention; not claimed theoretically optimal",
+      "output": "Xavier uniform gain 1",
+      "bias": "zeros"
+    },
+    "lbfgs": "one optimizer.step(closure) per fit, count closure evaluations, max_iter 200, full batch, no weight decay",
+    "adamw": "approved 300 epochs, minibatches 64/128, CPU float64, fixed seed, target standardized from training only",
+    "optuna": "verify installed BruteForceSampler exhaustive behavior and no-pruning; checkpoint completed candidate/fold keys, no silent pruning; seed42",
+    "data_isolation": "automated test for identical frozen split IDs and no test access",
+    "performance": "run synthetic tests before real data fits; any real pilot consumes hard cap and is logged",
+    "unscaled_control": "existing project forecast +20 depending final approval, no duplicate train fits",
+    "report_boundary": "student alone authors substantive scientific interpretation and analysis"
+  },
+  "budget_effect": "0 additional planned fits if synthetic only; any real pilot not reused consumes actual cap and must be reconciled",
+  "next": "after G1.14 student approval, implement minimal validated interfaces and tests; no full grid until design gates and pilot reviewed",
+  "approved_on": "2026-11-23",
+  "student_approved": {
+    "adapter": "custom_sklearn_BaseEstimator_RegressorMixin",
+    "silu_init": "xavier_uniform_gain_1",
+    "activation_initializations": {
+      "ReLU": "Kaiming uniform fan-in relu",
+      "Tanh": "Xavier uniform gain 5/3",
+      "Sigmoid": "Xavier uniform gain 1",
+      "SiLU": "Xavier uniform gain 1",
+      "output": "Xavier uniform gain 1",
+      "bias": "zeros"
+    },
+    "cpu_only": true,
+    "strict_determinism": true,
+    "cpu_threads": 4,
+    "max_workers": 2,
+    "first_pilot": "synthetic_unit_tests_no_real_fit",
+    "failure_policy": "stop_and_review",
+    "seed": 42,
+    "dtype": "float64",
+    "target_scaling": "standardization_from_training_fold_only",
+    "optuna": "BruteForceSampler full exhaustive, avoid_premature_stop if supported, no pruning",
+    "checkpoint": "atomic",
+    "ledger": "unique candidate and fold key; no duplicate successful fit; count every attempted fit towards hard cap",
+    "preserve_existing_artifacts": true,
+    "test_access_authorized": false,
+    "full_grid_execution_authorized": false
+  }
+}

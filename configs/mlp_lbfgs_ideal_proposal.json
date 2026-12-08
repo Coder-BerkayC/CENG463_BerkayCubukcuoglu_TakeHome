@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-28",
+  "status": "100-step benchmark approved; full continuation pending benchmark review",
+  "student_prompt": "t05 ve sens 11 gerçekten de en uygunları ama nihai seçimi yapmadan önce bu 2sini ideal noktaya converge edicek bir algoritmayla gradient hesabında baya burayı hedeflicek bir hesapla ve şu anki weightleri initial olarak kullanıp further eğitelim L-BFGS kullanalım Adamdan sonra bakalım converge edicek mi bu deney öylesine yapcaz sonuç iyi olursa raporlarız. durma noktası koymadan 3k epoch eğitsin 2sini deplato da yapsa devam etsin",
+  "anchors": [
+    {
+      "recipe": "TRADE_05",
+      "dropout": 0.125,
+      "evidence_commit": "0d13856e8fd40855b613c58f6e489265d0f98ed3"
+    },
+    {
+      "recipe": "SENS_11",
+      "dropout": 0.2,
+      "evidence_commit": "bf96980b3bd80648619e690db1d478d014efd82f"
+    }
+  ],
+  "scope": "exploratory continuation of ten existing outer refit checkpoints for each anchor; not random initialization, no historical weight overwrite, no final test access",
+  "partitions": {
+    "gradient_train": "original snapshot outer training rows",
+    "gradient_proxy": "matching original outer scoring rows, explicitly repurposed as optimization rows; neither post-continuation proxy metric nor original outer fold can be called unbiased CV for new weights",
+    "gradient_union": "all 6630 original training-pool rows per snapshot; frozen original snapshot scaler and target transform",
+    "development_validation": "1421 previously used development-validation rows; no gradients or per-step selection, evaluate all 20 terminal snapshots only after training; use existing epoch-zero published anchor metrics; not fresh independent test",
+    "final_test": "LOCKED"
+  },
+  "loss": {
+    "epsilon_MW2": 1e-12,
+    "rmse_bounds": [
+      3.990160802946053,
+      4.39098639574109
+    ],
+    "gap_bounds": [
+      0.2104175516106297,
+      0.5978220586269356
+    ],
+    "weights": {
+      "rmse": 0.5,
+      "gap": 0.5
+    },
+    "objective": "0.5*relu((R_proxy-R_star)/R_range)^2 + 0.5*relu((R_proxy-R_train-G_star)/G_range)^2 + 1.0*relu((R_train-R_train_initial)/R_range)^2; exact differentiable gradient through both RMSE terms; no detach; anchor guard is soft, not hard constraint",
+    "report": "historical exact unclipped 50/50 ideal distance on development validation with original train subset RMSE for apples-to-apples reference, plus actual full training-pool RMSE, original proxy and train scores; report all outcomes even if worse; no automatic selection"
+  },
+  "optimizer": {
+    "name": "torch.optim.LBFGS",
+    "lr": 1,
+    "max_iter": 1,
+    "max_eval": 25,
+    "history_size": 50,
+    "line_search_fn": "strong_wolfe",
+    "tolerance_grad": 0,
+    "tolerance_change": 0,
+    "external_steps": 3000,
+    "early_stopping": false,
+    "precision": "CPU float64, four threads per fit, up to two workers",
+    "dropout": "disable stochastic masks with eval() throughout closure and evaluation; all parameters trainable, no randomization or reinitialization; new LBFGS optimizer state only",
+    "plateau": "execute all 3000 external steps even if no parameter movement, log actual step deltas/closure evaluations and gradient norm; finite-value/IO/identity failures stop safely, not convergence criterion",
+    "adaptive_lr": {
+      "patience": 10,
+      "factor": 0.5,
+      "min_lr": 0.000001,
+      "relative_improvement": 0.000001,
+      "absolute_improvement": 1e-10,
+      "monitor": "best significant full-batch ideal objective; after 10 consecutive steps without significant decrease halve LR and reset counter; preserve optimizer curvature history; no early stopping"
+    }
+  },
+  "evidence": "replay original CV predictions before any update; save initial/final checksums, full 3001-point training and proxy history per snapshot, gradient norm, weight delta, closure counts, metrics and trajectories; store actual optimizer state and weights locally in distinct namespace, publish aggregate metrics and plots; report endpoint, do not silently restore best epoch",
+  "accounting": {
+    "verified_completed": 10820,
+    "new_continuation_fits": 20,
+    "external_optimizer_steps": 60000,
+    "conditional_after": 10840,
+    "prior_downstream_planned": 158,
+    "conditional_total": 10998,
+    "final_validation_snapshots": 20,
+    "final_validation_predictions": 28420,
+    "cumulative_cap": null
+  },
+  "approval": {
+    "approved": true,
+    "scope": "100-step benchmark only",
+    "full_run_approved": false,
+    "prompt": "tamam ver bakalım bu arada learning rate giderek küçülsün mesela eğer 10 adımda değişiklik veya convergense olmazsa adaptive LR istiyorum ekler misin ?"
+  },
+  "benchmark": {
+    "recipe": "TRADE_05",
+    "fold": 0,
+    "steps": 100,
+    "checkpoint_interval": 10,
+    "validation_access": false,
+    "final_test_access": false,
+    "fit_accounting": "one partial continuation fit, not an additional completed fit; separate checkpoint progress record; main CV ledger unchanged; future continuation starts at 101"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "source_commit": "5b88d35cfb60638d1c9ddc97066dadf70ec59b1b",
+  "freeze_commit": "3e97c3275e69c147bc4e2906f12dc6e4a2eed491",
+  "freeze_sha256": "5db64a938545229656fd5f009c1a8fbc7c19041c21d16dd307307348a3dbccd5",
+  "selected_model": "gradient_boosting",
+  "models_reused": 8,
+  "train_rows": 736,
+  "validation_rows": 158,
+  "test_rows": 158,
+  "new_fits": 0,
+  "cumulative_completed": 10869,
+  "predictions": 1264,
+  "test_passes": 1,
+  "target_loaded_after_predictions_sealed": true,
+  "prediction_sha256": "dbb75b0c49074031bd11b85a6942274114588fde5f3b16990057846753488f80",
+  "private_scored_sha256": "a7fa40f949d5666c797d27e2b74b4e7b8abbbe1e9cd77f3390184baa07b97c93",
+  "test_file_sha256": "301ad4de01521e6d1585e306c64bbb31c45accb32a4b8a9e4b9dc157efda389d",
+  "local_pipeline_sha256": {
+    "dummy_classifier": "95fe2c4a490d3f21cd8d9a654d7eb1941cb4fafc645358401a0a273055434b6c",
+    "logistic_regression": "6acf61c0b09f7e34150666ea861bfab7c2d8a33ca61029b12e90050e65947c59",
+    "gaussian_nb": "e379f52ef001ad4b4108b4cdc61fdc6ea616e026234dbdab511df40b8e13d0c9",
+    "knn": "7f1291a406a14f2a09aa7d5ded329cc777c3ce688558679af8ee935b928d9e8a",
+    "decision_tree": "66f2c5c376920cef568952886b837079b0c9412a80ebc983473e162391f9f10a",
+    "random_forest": "b7b16638de5a3f29bc9cf01c336f5fb0a7dff0308b6d783cd44451e04b57276f",
+    "adaboost": "a954c95907948351e8d81afef44ef38dcd8c4e187edcb1f1abd8cefd03a6057b",
+    "gradient_boosting": "dd09e7d2f7b53173df12c34463a3bc0c3b5439520578b1b81218a69422745ed3"
+  },
+  "ledger_sha256": [
+    "b6e0711b88709b347738272062e3d5d6a36e26d3fa0f483de5b3bdbbb0a34653",
+    "3cb63dc674bca777c7a7d070dea5478c5ff9dd3bf501853dde01daf93f792d80",
+    "b198a0fd45275b76badf2f98552670f270247e289c62077a7fb9ec9dfc3484c9",
+    "a9da6eecc2b9b118428ef5a6b21db53713f52d40d81fff84a16c96eed1896aa0",
+    "917ab24c164122f5fe2fe2e982beebc8a87b62304f05661048aac19b6491fc49"
+  ],
+  "final_test": "CONSUMED_NO_TUNING_NO_REPEAT",
+  "ccpp_test": "PREVIOUSLY_CONSUMED_NOT_ACCESSED",
+  "inference_seconds": 0.10131696192547679,
+  "elapsed_seconds": 0.6290145963430405,
+  "files": {
+    "test_comparison.svg": "57001a57fe66363e9e1e011e9587e7629604cd070e92374a1dcde4170c3696cd",
+    "test_confusion.svg": "f28c6bf1049675cba3e600893198137ce10eb08010570c71abe647a35aca758a",
+    "test_curves.csv": "720671b40eb979ff309174b9997f0538e929f5f6115862b2b2e35bcc2ac4b4ae",
+    "test_metrics.csv": "3235afc6ee48c2c9fcd466ef37904d1ee6e389fcc18ec6d246459ceb03e963fe",
+    "test_pr.svg": "a3cb12462860b97e1636f02be81e596e08cccaaf48d275e9e4426291bcca762c",
+    "test_roc.svg": "d42bd77f2ddf5c0ec94b8a4c080bcc8dfdd0ab693885ade211ae912ad29bd117"
+  }
+}
